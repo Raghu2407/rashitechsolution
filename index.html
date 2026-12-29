@@ -151,26 +151,29 @@
   .demo{background:#071a3d;color:#fff}
   .demo .scene-bg{object-position:62% 50%}
   .demo-shade{position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(4,14,36,.9) 0%,rgba(4,14,36,.68) 42%,rgba(4,14,36,0) 70%)}
-  .demo-copy{max-width:560px}
+  .demo-copy{max-width:600px}
   .demo h2{text-shadow:0 4px 30px rgba(3,10,32,.6)}
   .demo h2 em{font-style:normal;color:var(--yellow)}
-  .demo .lead{color:#c7dcf2;font-size:clamp(15.5px,2vw,18px);line-height:1.6;font-weight:600;margin:16px 0 30px;max-width:30rem}
-  .demo-cards{display:grid;gap:14px;max-width:520px}
-  .demo-card{display:flex;align-items:center;gap:16px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(14px);border-radius:20px;padding:20px 22px;text-decoration:none;box-shadow:0 20px 44px rgba(3,10,32,.35);transition:transform .15s ease,background .15s ease;will-change:transform,opacity}
-  .demo-card:hover{background:rgba(255,255,255,.15);transform:translateY(-2px)}
-  .demo-card .tag{flex:none;background:var(--yellow);color:var(--navy2);font-size:10.5px;font-weight:900;letter-spacing:.09em;border-radius:999px;padding:6px 11px}
-  .demo-card h3{margin:0 0 3px;font-size:20px;letter-spacing:-.01em}
-  .demo-card p{margin:0;color:#b9d2ea;font-size:14px;line-height:1.5;font-weight:600}
-  .demo-card .arrow{margin-left:auto;flex:none;width:44px;height:44px;border-radius:50%;background:var(--blue);display:grid;place-items:center;color:#fff}
+  .demo .lead{color:#c7dcf2;font-size:clamp(15.5px,2vw,18px);line-height:1.6;font-weight:600;margin:14px 0 24px;max-width:32rem}
+  .demo-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:860px}
+  .demo-card{display:flex;align-items:center;gap:14px;background:rgba(6,24,43,.58);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(14px);border-radius:18px;padding:16px 18px;text-decoration:none;box-shadow:0 20px 44px rgba(3,10,32,.35);transition:transform .15s ease,background .15s ease;will-change:transform,opacity}
+  .demo-card:hover{background:rgba(12,38,68,.76);transform:translateY(-2px)}
+  .demo-card .tag{flex:none;background:var(--yellow);color:var(--navy2);font-size:10px;font-weight:900;letter-spacing:.09em;border-radius:999px;padding:5px 10px}
+  .demo-card .tag.client{background:var(--blue2);color:#fff}
+  .demo-card h3{margin:0 0 3px;font-size:18px;letter-spacing:-.01em}
+  .demo-card p{margin:0;color:#cfe0f2;font-size:13px;line-height:1.45;font-weight:600}
+  .demo-card .arrow{margin-left:auto;flex:none;width:40px;height:40px;border-radius:50%;background:var(--blue);display:grid;place-items:center;color:#fff}
   @media(max-width:760px){
     .demo{justify-content:flex-start}
     .demo .scene-bg{object-position:50% 46%}
     .demo-shade{background:linear-gradient(180deg,rgba(4,14,36,.85) 0%,rgba(4,14,36,.35) 34%,rgba(4,14,36,.1) 55%,rgba(4,14,36,.82) 100%)}
-    .demo .scene-inner{padding-top:92px;padding-bottom:max(30px,env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;min-height:100svh}
-    .demo .lead{margin-bottom:0}
-    .demo-cards{margin-top:auto}
-    .demo-card{padding:16px 18px;background:rgba(6,24,43,.84);border-color:rgba(255,255,255,.28)}
-    .demo-card h3{font-size:18px}
+    .demo .scene-inner{padding-top:84px;padding-bottom:max(24px,env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;min-height:100svh}
+    .demo .lead{margin-bottom:14px}
+    .demo-cards{grid-template-columns:1fr;gap:10px;margin-top:auto}
+    .demo-card{padding:12px 14px;background:rgba(6,24,43,.86);border-color:rgba(255,255,255,.28);gap:11px}
+    .demo-card h3{font-size:16.5px}
+    .demo-card p{font-size:12.5px}
+    .demo-card .arrow{width:34px;height:34px}
   }
 
   /* ---------- scene 5 CTA + footer ---------- */
@@ -337,11 +340,21 @@
     <div class="demo-shade" aria-hidden="true"></div>
     <div class="scene-inner">
       <div class="demo-copy">
-        <p class="kicker light kn">ನಮ್ಮ ಕೆಲಸ ನೋಡಿ · Demo Work</p>
+        <p class="kicker light kn">ನಮ್ಮ ಕೆಲಸ ನೋಡಿ · Clients &amp; Demo Work</p>
         <h2>See the <em>work</em></h2>
-        <p class="lead">Live sample work you can open right now — tap through on your phone and feel how fast and clean it is.</p>
+        <p class="lead">Live client websites and sample demos you can open right now — tap through on your phone and feel how fast and clean they are.</p>
       </div>
       <div class="demo-cards">
+        <a class="demo-card" href="https://aadhyatravels.in/" target="_blank" rel="noopener">
+          <span class="tag client">CLIENT</span>
+          <span><h3>Aadhya Travels</h3><p>Car rental and cab service website in Hubli-Dharwad.</p></span>
+          <span class="arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+        </a>
+        <a class="demo-card" href="https://organicaramane.raghoothamrvk7.workers.dev/" target="_blank" rel="noopener">
+          <span class="tag">DEMO</span>
+          <span><h3>Organic Aramane</h3><p>Hubballi organic store — millets, oils, spices &amp; WhatsApp ordering.</p></span>
+          <span class="arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+        </a>
         <a class="demo-card" href="https://splice-n-slice.raghoothamrvk7.workers.dev/" target="_blank" rel="noopener">
           <span class="tag">DEMO</span>
           <span><h3>Spice &amp; Slice</h3><p>Sample business website — the style your business can have.</p></span>
@@ -534,7 +547,7 @@
   gsap.timeline({ scrollTrigger: pinScene(".demo", "+=55%", 3) })
     .fromTo(".demo .scene-bg", { scale: 1.18, yPercent: 3 }, { scale: 1.02, yPercent: -2, ease: "none" }, 0)
     .fromTo(".demo-copy", { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: .3, ease: "power2.out" }, 0)
-    .fromTo(".demo-card", { y: 85, opacity: 0, rotation: function(i){ return i ? 2.0 : -2.0; } },
+    .fromTo(".demo-card", { y: 85, opacity: 0, rotation: function(i){ return i % 2 ? 2.0 : -2.0; } },
       { y: 0, opacity: 1, rotation: 0, duration: .32, stagger: .1, ease: "power2.out" }, .1);
 
   /* SCENE 5 reveal + pulse */
