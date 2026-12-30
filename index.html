@@ -758,54 +758,86 @@
   function setDot(i){
     dots.forEach(function(d, j){ d.classList.toggle("on", i === j); });
   }
-  function pinScene(trigger, end, index){
-    return { trigger: trigger, start: "top top", end: end, pin: true, scrub: .25,
-      anticipatePin: 1, invalidateOnRefresh: true,
-      onToggle: function(self){ if (self.isActive) setDot(index); } };
+
+  /* Active scroll dot tracking (bulletproof at scrollY=0 and after anchor jumps) */
+  var dotSections = [".hero", ".services-scene", ".local", ".demo", ".cta"].map(function(s){
+    return document.querySelector(s);
+  });
+  function updateDot(){
+    var mid = window.innerHeight * 0.45;
+    var best = 0;
+    for (var i = 0; i < dotSections.length; i++){
+      var el = dotSections[i];
+      if (!el) continue;
+      if (el.getBoundingClientRect().top <= mid) best = i;
+    }
+    if (window.scrollY < 40) best = 0;
+    setDot(best);
   }
+  window.addEventListener("scroll", updateDot, { passive: true });
+  window.addEventListener("resize", updateDot, { passive: true });
+  updateDot();
 
-  /* SCENE 1 pinned: image settles, copy drifts up and out */
-  gsap.timeline({ scrollTrigger: pinScene(".hero", "+=55%", 0) })
-    .fromTo(".hero .scene-bg", { scale: 1.12, xPercent: 0 }, { scale: 1.02, xPercent: -2.5, ease: "none" }, 0)
-    .to(".hero-copy", { y: -110, opacity: .12, ease: "none" }, 0)
-    .to(".scroll-cue", { opacity: 0, ease: "none" }, 0);
+  /* SCENE 1 hero: gentle parallax only, never pins or leaves copy faded out */
+  gsap.fromTo(".hero .scene-bg",
+    { scale: 1.08, xPercent: 0 },
+    { scale: 1.02, xPercent: -2, ease: "none",
+      scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
 
-  /* SCENE 2 pinned: headline, then six rows scrub in briskly */
-  var svcTl = gsap.timeline({ scrollTrigger: pinScene(".services-scene", "+=65%", 1) });
-  svcTl.fromTo(".services-scene .kicker, .services-scene h2",
-      { y: 50, opacity: 0 }, { y: 0, opacity: 1, duration: .3, stagger: .08, ease: "power2.out" }, 0)
-    .fromTo(".svc-row",
-      { x: -60, opacity: 0, rotation: -1.0 },
-      { x: 0, opacity: 1, rotation: 0, duration: .35, stagger: .12, ease: "power2.out" }, .12)
-    .fromTo(".svc-row .u",
-      { scaleX: 0 }, { scaleX: 1, duration: .32, stagger: .12, ease: "power2.inOut" }, .22);
+  /* SCENE 2 services: crisp non-pinned reveal */
+  gsap.from(".services-scene .kicker, .services-scene h2", {
+    y: 28, opacity: 0, duration: .38, stagger: .06, ease: "power2.out",
+    scrollTrigger: { trigger: ".services-scene", start: "top 86%", once: true }
+  });
+  gsap.from(".svc-row", {
+    x: -28, opacity: 0, duration: .34, stagger: .05, ease: "power2.out",
+    scrollTrigger: { trigger: ".svc-rows", start: "top 88%", once: true }
+  });
+  gsap.fromTo(".svc-row .u",
+    { scaleX: 0 },
+    { scaleX: 1, duration: .38, stagger: .05, ease: "power2.inOut",
+      scrollTrigger: { trigger: ".svc-rows", start: "top 88%", once: true } });
 
-  /* SCENE 3 pinned: street zoom-out parallax, headline, chips */
-  gsap.timeline({ scrollTrigger: pinScene(".local", "+=60%", 2) })
-    .fromTo(".local .scene-bg", { scale: 1.2, yPercent: -3 }, { scale: 1.02, yPercent: 2, ease: "none" }, 0)
-    .fromTo(".local-head", { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: .3, ease: "power2.out" }, 0)
-    .fromTo(".local-panel", { y: 80, opacity: 0 }, { y: 0, opacity: 1, duration: .35, ease: "power2.out" }, .1)
-    .fromTo(".chips li", { y: 24, opacity: 0, scale: .88 },
-      { y: 0, opacity: 1, scale: 1, duration: .25, stagger: .05, ease: "back.out(2)" }, .2)
-    .fromTo(".offerings li", { opacity: 0 }, { opacity: 1, duration: .2, stagger: .04 }, .35);
+  /* SCENE 3 local: subtle parallax + crisp reveal */
+  gsap.fromTo(".local .scene-bg",
+    { scale: 1.12, yPercent: -2 },
+    { scale: 1.02, yPercent: 2, ease: "none",
+      scrollTrigger: { trigger: ".local", start: "top bottom", end: "bottom top", scrub: true } });
+  gsap.from(".local-head", {
+    y: 30, opacity: 0, duration: .38, ease: "power2.out",
+    scrollTrigger: { trigger: ".local", start: "top 85%", once: true }
+  });
+  gsap.from(".local-panel", {
+    y: 34, opacity: 0, duration: .4, ease: "power2.out",
+    scrollTrigger: { trigger: ".local-panel", start: "top 92%", once: true }
+  });
+  gsap.from(".chips li", {
+    y: 16, opacity: 0, scale: .92, duration: .28, stagger: .04, ease: "back.out(1.6)",
+    scrollTrigger: { trigger: ".local-panel", start: "top 90%", once: true }
+  });
 
-  /* SCENE 4 pinned: phone parallax, cards rise briskly */
-  gsap.timeline({ scrollTrigger: pinScene(".demo", "+=55%", 3) })
-    .fromTo(".demo .scene-bg", { scale: 1.18, yPercent: 3 }, { scale: 1.02, yPercent: -2, ease: "none" }, 0)
-    .fromTo(".demo-copy", { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: .3, ease: "power2.out" }, 0)
-    .fromTo(".demo-card", { y: 85, opacity: 0, rotation: function(i){ return i % 2 ? 2.0 : -2.0; } },
-      { y: 0, opacity: 1, rotation: 0, duration: .32, stagger: .1, ease: "power2.out" }, .1);
+  /* SCENE 4 demo: subtle parallax + crisp card reveal */
+  gsap.fromTo(".demo .scene-bg",
+    { scale: 1.12, yPercent: 2 },
+    { scale: 1.02, yPercent: -2, ease: "none",
+      scrollTrigger: { trigger: ".demo", start: "top bottom", end: "bottom top", scrub: true } });
+  gsap.from(".demo-copy", {
+    y: 28, opacity: 0, duration: .36, ease: "power2.out",
+    scrollTrigger: { trigger: ".demo", start: "top 85%", once: true }
+  });
+  gsap.from(".demo-card", {
+    y: 32, opacity: 0, duration: .36, stagger: .07, ease: "power2.out",
+    scrollTrigger: { trigger: ".demo-cards", start: "top 90%", once: true }
+  });
 
   /* SCENE 5 reveal + pulse */
-  ScrollTrigger.create({ trigger: ".cta", start: "top 65%",
-    onEnter: function(){ setDot(4); }, onEnterBack: function(){ setDot(4); } });
   gsap.from(".cta-copy > *", {
-    y: 44, opacity: 0, duration: .45, stagger: .08, ease: "power3.out",
-    scrollTrigger: { trigger: ".cta", start: "top 80%", once: true }
+    y: 32, opacity: 0, duration: .4, stagger: .06, ease: "power3.out",
+    scrollTrigger: { trigger: ".cta", start: "top 85%", once: true }
   });
   gsap.from(".poster", {
-    y: 64, opacity: 0, rotation: 6, duration: .45, ease: "power3.out",
-    scrollTrigger: { trigger: ".cta", start: "top 80%", once: true }
+    y: 44, opacity: 0, rotation: 5, duration: .42, ease: "power3.out",
+    scrollTrigger: { trigger: ".cta", start: "top 85%", once: true }
   });
   var pulse = gsap.to("#enquiryBtn", {
     scale: 1.045, duration: .8, ease: "sine.inOut", yoyo: true, repeat: -1, paused: true
@@ -818,7 +850,7 @@
     onLeaveBack: function(){ pulse.pause(0); }
   });
   gsap.from(".foot-strip span", {
-    y: 16, opacity: 0, duration: .45, stagger: .07, ease: "power3.out",
+    y: 16, opacity: 0, duration: .4, stagger: .06, ease: "power3.out",
     scrollTrigger: { trigger: ".foot", start: "top 96%", once: true }
   });
 
@@ -838,6 +870,11 @@
   gsap.from(".faq-item", {
     y: 20, opacity: 0, duration: .34, stagger: .05, ease: "power2.out",
     scrollTrigger: { trigger: "#faq", start: "top 88%", once: true }
+  });
+
+  /* Keep ScrollTrigger positions fresh when FAQ accordions toggle */
+  document.querySelectorAll(".faq-item").forEach(function(item){
+    item.addEventListener("toggle", function(){ ScrollTrigger.refresh(); });
   });
 
   window.addEventListener("load", function(){ ScrollTrigger.refresh(); });
