@@ -304,6 +304,33 @@
   .faq-item[open] summary::after{content:"−";background:var(--navy);color:var(--yellow)}
   .faq-item p{margin:0;padding:0 22px 20px;font-size:15px;line-height:1.65;color:#35506b;font-weight:600}
 
+  /* ---------- interactive logo showcase ---------- */
+  .morph-scene{background:linear-gradient(180deg,#081f38 0%,var(--navy2) 100%);color:#fff;padding:clamp(56px,7.5vh,84px) 6vw}
+  .morph-scene h2 em{font-style:normal;color:var(--yellow)}
+  .morph-scene .detail-lead{color:#c7dcf2}
+  .morph-stage{margin-top:28px;background:radial-gradient(600px 280px at 20% 50%,rgba(18,144,255,.14),transparent 65%),#030914;border:1px solid rgba(255,255,255,.14);border-radius:26px;padding:clamp(28px,4vw,44px) clamp(20px,4vw,46px);display:flex;align-items:center;justify-content:center;gap:clamp(24px,4vw,48px);flex-wrap:wrap;box-shadow:0 24px 60px rgba(0,0,0,.38)}
+  .morph-icon{width:168px;height:168px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none;border:0;background:transparent;padding:0;border-radius:20px}
+  .morph-icon:focus-visible{outline:2px solid var(--yellow);outline-offset:4px}
+  .morph-icon svg{width:162px;height:162px;transition:transform .58s cubic-bezier(.22,1,.36,1),opacity .28s ease}
+  .morph-wordmark{transition:opacity .55s ease,transform .55s cubic-bezier(.22,1,.36,1);min-width:0}
+  .morph-wordmark.hidden{opacity:0;transform:translateX(-12px)}
+  .morph-wordmark .mw-title{font-size:clamp(30px,4.5vw,44px);font-weight:900;letter-spacing:.04em;color:#fff;line-height:1.05;margin:0}
+  .morph-wordmark .mw-sub{font-size:clamp(14px,2vw,20px);font-weight:700;letter-spacing:.42em;color:var(--yellow);margin-top:6px}
+  .morph-wordmark .mw-tag{font-size:11.5px;font-weight:700;letter-spacing:.26em;color:#8bb3db;margin-top:10px}
+  .morph-controls{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:20px}
+  .morph-btn{background:rgba(255,255,255,.08);color:#e8f2fc;border:1px solid rgba(255,255,255,.22);padding:10px 18px;border-radius:999px;font-family:inherit;font-weight:700;font-size:13.5px;cursor:pointer;transition:transform .15s ease,background .18s ease,border-color .18s ease}
+  .morph-btn:hover{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.4);transform:translateY(-1px)}
+  .morph-btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+  .morph-btn.primary:hover{background:#095fc2}
+  .morph-status{margin:16px auto 0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;color:#7dd3fc;background:rgba(3,9,20,.85);border:1px solid rgba(56,189,248,.25);padding:9px 18px;border-radius:999px;text-align:center;max-width:620px;width:fit-content}
+  @media(max-width:600px){
+    .morph-stage{flex-direction:column;text-align:center;gap:18px;padding:26px 18px}
+    .morph-icon{width:140px;height:140px}
+    .morph-icon svg{width:136px;height:136px}
+    .morph-wordmark .mw-sub{letter-spacing:.32em}
+    .morph-status{font-size:11.5px;padding:8px 14px;border-radius:14px}
+  }
+
   /* ---------- intro overlay ---------- */
   .intro{display:none}
   html.intro-on{overflow:hidden}
@@ -616,6 +643,32 @@
     </div>
   </section>
 
+  <!-- INTERACTIVE BINARY LOGO -->
+  <section class="detail-band morph-scene" id="brand-identity" aria-label="Interactive Rashi Tech Solutions binary logo">
+    <div class="detail-inner">
+      <p class="kicker light kn">ರಾ · Interactive Brand Mark</p>
+      <h2>Our logo in <em>160-bit binary</em></h2>
+      <p class="detail-lead">Click the icon to rotate and morph between English <strong>R</strong> and Kannada <strong>ರಾ</strong> — every <code>0</code> and <code>1</code> spells out &ldquo;Rashi Tech Solutions&rdquo;.</p>
+      <div class="morph-stage">
+        <button type="button" class="morph-icon" id="morphToggle" title="Click to morph R ↔ ರಾ" aria-label="Click to morph logo between English R and Kannada Raa">
+          <svg id="morphSvg" viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Binary Rashi Tech Solutions icon"></svg>
+        </button>
+        <div class="morph-wordmark" id="morphWordmark">
+          <p class="mw-title">RASHI TECH</p>
+          <div class="mw-sub">SOLUTIONS</div>
+          <div class="mw-tag">WEBSITES &bull; SEO &bull; DIGITAL</div>
+        </div>
+      </div>
+      <div class="morph-controls">
+        <button type="button" class="morph-btn primary" id="morphReplay">Replay Morph</button>
+        <button type="button" class="morph-btn" id="morphR">English R + Dot</button>
+        <button type="button" class="morph-btn" id="morphKN">Kannada ರಾ</button>
+        <button type="button" class="morph-btn" id="morphDecode">Decode Binary</button>
+      </div>
+      <div class="morph-status" id="morphStatus">Binary (160 bits) &rarr; "Rashi Tech Solutions"</div>
+    </div>
+  </section>
+
   <!-- SCENE 5 · CTA -->
   <section class="scene cta" id="enquiry" aria-label="Send an enquiry">
     <div class="scene-inner">
@@ -879,6 +932,225 @@
   });
 
   window.addEventListener("load", function(){ ScrollTrigger.refresh(); });
+})();
+</script>
+<script>
+(function(){
+  var svg = document.getElementById("morphSvg");
+  var wordmark = document.getElementById("morphWordmark");
+  var statusEl = document.getElementById("morphStatus");
+  var section = document.getElementById("brand-identity");
+  if (!svg || !wordmark || !statusEl || !section) return;
+
+  var text = "Rashi Tech Solutions";
+  var bits = Array.from(text).map(function(c){ return c.charCodeAt(0).toString(2).padStart(8, "0"); }).join("");
+  var grid = [
+    ".###....#####..",
+    "#####..#######.",
+    "#####...#######",
+    ".###......#####",
+    "...........####",
+    "...........####",
+    ".######...#####",
+    "##############.",
+    "#############..",
+    "#####..######..",
+    "#####...#####..",
+    "#####....#####.",
+    "#####.....#####",
+    "#####.....#####",
+    "#####......####",
+    "#####......####",
+    ".###........##."
+  ];
+
+  var currentMode = "R";
+  var decodeTimer = null;
+  var bootTimer = null;
+  var seqTimers = [];
+
+  function clearTimers(){
+    clearInterval(decodeTimer);
+    clearInterval(bootTimer);
+    seqTimers.forEach(function(id){ clearTimeout(id); });
+    seqTimers = [];
+  }
+
+  function rowColor(r){
+    if (r < 4) return "#38BDF8";
+    if (r < 8) return "#3B82F6";
+    if (r < 12) return "#8B5CF6";
+    return "#10B981";
+  }
+
+  function renderR(randomize){
+    currentMode = "R";
+    var idx = 0;
+    var nodes = "";
+    for (var r = 0; r < grid.length; r++){
+      for (var c = 0; c < grid[r].length; c++){
+        if (grid[r][c] === "#"){
+          var x = (18 + c * 8.4 + 4.2).toFixed(1);
+          var y = (12 + r * 8.0 + 6.8).toFixed(1);
+          var b = randomize ? (Math.random() > 0.5 ? "1" : "0") : bits[idx];
+          var byteIdx = Math.floor(idx / 8);
+          nodes += '<text data-byte="' + byteIdx + '" x="' + x + '" y="' + y + '" fill="' + rowColor(r) + '">' + b + '</text>';
+          idx++;
+        }
+      }
+    }
+    svg.innerHTML = '<g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.0" font-weight="800" text-anchor="middle">' + nodes + '</g>';
+  }
+
+  function renderKannada(){
+    currentMode = "KN";
+    var rows = "";
+    for (var i = 0; i < 10; i++){
+      rows += '<text x="10" y="' + (30 + i * 11.5) + '" letter-spacing="1.2">' + bits.slice(i * 16, (i + 1) * 16) + '</text>';
+    }
+    svg.innerHTML =
+      '<defs>' +
+        '<linearGradient id="rtKnG" x1="0%" y1="0%" x2="100%" y2="100%">' +
+          '<stop offset="0%" stop-color="#38BDF8"/>' +
+          '<stop offset="50%" stop-color="#8B5CF6"/>' +
+          '<stop offset="100%" stop-color="#10B981"/>' +
+        '</linearGradient>' +
+        '<mask id="rtRaaM">' +
+          '<rect width="160" height="160" fill="#000"/>' +
+          '<text x="80" y="122" font-family="\'Noto Sans Kannada\', \'Kohinoor Kannada\', \'Kannada Sangam MN\', sans-serif" font-size="118" font-weight="800" text-anchor="middle" fill="#FFF">ರಾ</text>' +
+        '</mask>' +
+      '</defs>' +
+      '<text x="80" y="122" font-family="\'Noto Sans Kannada\', \'Kohinoor Kannada\', \'Kannada Sangam MN\', sans-serif" font-size="118" font-weight="800" text-anchor="middle" fill="none" stroke="url(#rtKnG)" stroke-width="1.6" opacity="0.5">ರಾ</text>' +
+      '<g mask="url(#rtRaaM)" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="800" fill="url(#rtKnG)">' + rows + '</g>';
+  }
+
+  function showR(){
+    clearTimers();
+    svg.style.transform = "rotate(0deg) scale(1)";
+    svg.style.opacity = "1";
+    renderR(false);
+    wordmark.classList.remove("hidden");
+    statusEl.textContent = 'English "R + Dot" — 160-bit Binary: "Rashi Tech Solutions"';
+  }
+
+  function showKannada(){
+    clearTimers();
+    svg.style.transform = "rotate(0deg) scale(1)";
+    svg.style.opacity = "1";
+    renderKannada();
+    wordmark.classList.remove("hidden");
+    statusEl.textContent = 'Kannada "ರಾ" — Binary: "Rashi Tech Solutions"';
+  }
+
+  function morphTo(target){
+    svg.style.transform = "rotate(90deg) scale(0.85)";
+    svg.style.opacity = "0.25";
+    var t = setTimeout(function(){
+      if (target === "KN"){
+        svg.style.transform = "rotate(0deg) scale(1)";
+        svg.style.opacity = "1";
+        renderKannada();
+        wordmark.classList.remove("hidden");
+        statusEl.textContent = 'Kannada "ರಾ" — Binary: "Rashi Tech Solutions"';
+      } else {
+        svg.style.transform = "rotate(0deg) scale(1)";
+        svg.style.opacity = "1";
+        renderR(false);
+        wordmark.classList.remove("hidden");
+        statusEl.textContent = 'English "R + Dot" — 160-bit Binary: "Rashi Tech Solutions"';
+      }
+    }, 320);
+    seqTimers.push(t);
+  }
+
+  function decodeBinary(){
+    clearTimers();
+    if (currentMode !== "R"){
+      svg.style.transform = "rotate(0deg) scale(1)";
+      svg.style.opacity = "1";
+      renderR(false);
+      wordmark.classList.remove("hidden");
+    }
+    var nodes = svg.querySelectorAll("text[data-byte]");
+    var orig = Array.from(nodes).map(function(n){ return n.getAttribute("fill"); });
+    var b = 0;
+    statusEl.textContent = "Decoding: ";
+    decodeTimer = setInterval(function(){
+      nodes.forEach(function(n, idx){
+        if (Number(n.getAttribute("data-byte")) === b){
+          n.setAttribute("fill", "#FFFFFF");
+          n.setAttribute("font-size", "9.6");
+        } else {
+          n.setAttribute("fill", orig[idx]);
+          n.setAttribute("font-size", "8.0");
+        }
+      });
+      statusEl.textContent = "Decoding: " + text.slice(0, b + 1);
+      b++;
+      if (b >= text.length){
+        clearInterval(decodeTimer);
+        seqTimers.push(setTimeout(function(){
+          nodes.forEach(function(n, idx){
+            n.setAttribute("fill", orig[idx]);
+            n.setAttribute("font-size", "8.0");
+          });
+          statusEl.textContent = 'Decoded: "Rashi Tech Solutions" (160 bits)';
+        }, 450));
+      }
+    }, 100);
+  }
+
+  function playMorph(){
+    clearTimers();
+    wordmark.classList.add("hidden");
+    statusEl.textContent = "Booting binary stream...";
+    var ticks = 0;
+    bootTimer = setInterval(function(){
+      renderR(true);
+      ticks++;
+      if (ticks >= 7){
+        clearInterval(bootTimer);
+        renderR(false);
+        statusEl.textContent = 'Locked: English "R + Dot"';
+        seqTimers.push(setTimeout(function(){
+          morphTo("KN");
+          seqTimers.push(setTimeout(function(){
+            morphTo("R");
+            seqTimers.push(setTimeout(function(){
+              wordmark.classList.remove("hidden");
+              decodeBinary();
+            }, 450));
+          }, 950));
+        }, 650));
+      }
+    }, 90);
+  }
+
+  renderR(false);
+
+  document.getElementById("morphToggle").addEventListener("click", function(){
+    var next = currentMode === "R" ? "KN" : "R";
+    clearTimers();
+    morphTo(next);
+  });
+  document.getElementById("morphReplay").addEventListener("click", playMorph);
+  document.getElementById("morphR").addEventListener("click", showR);
+  document.getElementById("morphKN").addEventListener("click", showKannada);
+  document.getElementById("morphDecode").addEventListener("click", decodeBinary);
+
+  if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+    var played = false;
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting && !played){
+          played = true;
+          playMorph();
+          io.disconnect();
+        }
+      });
+    }, { threshold: 0.35 });
+    io.observe(section);
+  }
 })();
 </script>
 </body>
