@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
 <meta name="description" content="Rashi Tech Solutions — modern, fast & SEO friendly websites for businesses in Hubli. Websites · SEO · Digital Solutions." />
-<link rel="icon" href="data:," />
+<link rel="icon" type="image/png" href="logo.png" />
+<link rel="apple-touch-icon" href="logo.png" />
 <title>Rashi Tech Solutions — Websites in Hubli</title>
 <script>if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("intro-on");setTimeout(function(){document.documentElement.classList.remove("intro-on")},3000)}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -29,8 +30,8 @@
   .brandbar{position:fixed;top:max(12px,env(safe-area-inset-top,0px));left:14px;right:14px;z-index:60;display:flex;align-items:center;gap:12px;pointer-events:none}
   .brandbar>*{pointer-events:auto}
   .brand{display:flex;align-items:center;gap:10px;text-decoration:none;background:rgba(255,255,255,.88);backdrop-filter:blur(12px);border:1px solid rgba(10,37,64,.08);border-radius:999px;padding:7px 16px 7px 7px;box-shadow:0 10px 28px rgba(6,24,43,.18);min-height:48px;flex:none;white-space:nowrap}
-  .mark{width:36px;height:36px;flex:none;border-radius:11px;background:linear-gradient(135deg,var(--blue2),var(--navy));color:#fff;display:grid;place-items:center;font-weight:900;font-size:20px;position:relative}
-  .mark::after{content:"";position:absolute;right:4px;top:4px;width:5px;height:5px;border-radius:2px;background:var(--yellow)}
+  .mark{width:38px;height:38px;flex:none;border-radius:10px;background:#fff;border:1px solid rgba(10,37,64,.08);display:grid;place-items:center;padding:2px;overflow:hidden;position:relative}
+  .mark img{width:100%;height:100%;object-fit:contain;display:block}
   .brand b{display:block;font-size:15.5px;line-height:1.05;color:var(--navy);letter-spacing:-.01em}
   .brand small{display:block;font-size:9px;letter-spacing:.17em;color:var(--muted);font-weight:700;margin-top:2px}
   .brandbar nav{margin-left:auto;display:flex;align-items:center;gap:8px;min-width:0}
@@ -307,8 +308,8 @@
   .intro{display:none}
   html.intro-on{overflow:hidden}
   html.intro-on .intro{display:flex;position:fixed;inset:0;z-index:100;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;color:#fff;background:radial-gradient(720px 460px at 50% 32%,#144a7d 0%,var(--navy) 55%,var(--navy2) 100%)}
-  .intro-mark{position:relative;width:92px;height:92px;border-radius:24px;background:linear-gradient(135deg,var(--blue2),#084a8f);display:grid;place-items:center;font-weight:900;font-size:54px;box-shadow:0 24px 50px rgba(0,0,0,.35)}
-  .intro-mark::after{content:"";position:absolute;right:11px;top:11px;width:11px;height:11px;border-radius:3px;background:var(--yellow)}
+  .intro-mark{position:relative;width:96px;height:96px;border-radius:24px;background:#fff;display:grid;place-items:center;padding:12px;box-shadow:0 24px 50px rgba(0,0,0,.35)}
+  .intro-mark img{width:100%;height:100%;object-fit:contain;display:block}
   .intro-px{position:absolute;border-radius:3px;background:var(--blue2)}
   .intro-name{margin:26px 0 0;font-size:clamp(30px,7vw,50px);font-weight:900;letter-spacing:-.02em;line-height:1.1;overflow:hidden;padding-bottom:5px}
   .intro-name .iw{display:inline-block;overflow:hidden;padding-bottom:.14em;margin-bottom:-.14em;vertical-align:top}
@@ -328,7 +329,7 @@
 <body>
 
 <div class="intro" id="intro" aria-hidden="true">
-  <div class="intro-mark" id="introMark">R
+  <div class="intro-mark" id="introMark"><img src="logo.png" alt="Rashi Tech Solutions logo" />
     <span class="intro-px" style="left:-26px;top:8px;width:12px;height:12px"></span>
     <span class="intro-px" style="left:-42px;top:28px;width:8px;height:8px;opacity:.75"></span>
     <span class="intro-px" style="left:-24px;top:44px;width:6px;height:6px;opacity:.5"></span>
@@ -341,7 +342,7 @@
 
 <header class="brandbar">
   <a class="brand" href="#top" aria-label="Rashi Tech Solutions — home">
-    <span class="mark" aria-hidden="true">R</span>
+    <span class="mark" aria-hidden="true"><img src="logo.png" alt="" /></span>
     <span><b>Rashi Tech Solutions</b><small>WEBSITES · SEO · DIGITAL SOLUTIONS</small></span>
   </a>
   <nav aria-label="Page sections">
