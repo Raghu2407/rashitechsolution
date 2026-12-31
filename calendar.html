@@ -138,27 +138,29 @@
   .icon-btn:hover{border-color:var(--accent);color:var(--accent)}
   .month-select{border:1.5px solid var(--line);background:#f6f9fd;color:var(--primary);font-family:inherit;font-weight:800;font-size:13px;padding:7px 10px;border-radius:11px;cursor:pointer}
 
-  /* Monthly Hubli-Dharwad Spotlight Card (BELOW month title, ABOVE weekday row!) */
-  .spot-card{margin:0 0 14px;border-radius:16px;border:1.5px solid rgba(11,111,224,.22);background:linear-gradient(135deg,#f0f7ff 0%,#ffffff 60%,#fffbeb 100%);padding:10px 12px;display:flex;align-items:center;gap:12px;min-width:0}
-  .spot-art{width:118px;height:76px;border-radius:12px;overflow:hidden;flex:none;box-shadow:0 4px 12px rgba(6,24,43,.14);background:#0a2540}
+  /* Full-width Wall-Calendar Hero Image Banner (ABOVE month title, like a classic wall calendar!) */
+  .spot-card{position:relative;margin:0 0 16px;border-radius:18px;overflow:hidden;box-shadow:0 12px 30px rgba(6,24,43,.16);background:#0a2540;aspect-ratio:16 / 6.2;min-height:190px;max-height:290px;width:100%}
+  .spot-art{position:absolute;inset:0;width:100%;height:100%}
   .spot-art canvas{width:100%;height:100%;display:block}
-  .spot-body{flex:1;min-width:0}
-  .spot-kicker{font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin:0 0 2px}
-  .spot-name{font-size:14.5px;font-weight:900;color:var(--primary);margin:0 0 2px;line-height:1.2}
-  .spot-desc{font-size:11.5px;font-weight:600;color:var(--muted);margin:0 0 6px;line-height:1.3}
+  .spot-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,24,43,.04) 0%,rgba(6,24,43,.18) 46%,rgba(6,24,43,.84) 100%);display:flex;align-items:flex-end;justify-content:space-between;gap:14px;padding:14px 16px}
+  .spot-body{flex:1;min-width:0;color:#fff}
+  .spot-kicker{font-size:10.5px;font-weight:900;text-transform:uppercase;letter-spacing:.1em;color:var(--highlight);margin:0 0 3px;text-shadow:0 1px 4px rgba(0,0,0,.45)}
+  .spot-name{font-size:clamp(16px,2.2vw,22px);font-weight:900;color:#fff;margin:0 0 2px;line-height:1.18;text-shadow:0 2px 8px rgba(0,0,0,.5)}
+  .spot-desc{font-size:12px;font-weight:600;color:#dbe9f6;margin:0 0 8px;line-height:1.3;text-shadow:0 1px 4px rgba(0,0,0,.4)}
   .spot-links{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-  .spot-links a{font-size:10.5px;font-weight:800;text-decoration:none;padding:3px 9px;border-radius:999px;background:var(--primary);color:#fff;white-space:nowrap}
-  .spot-links a.alt{background:#e6f1ff;color:var(--accent)}
-  .spot-qr-wrap{flex:none;display:flex;flex-direction:column;align-items:center;gap:2px}
-  .spot-qr{width:58px;height:58px;border-radius:8px;background:#fff;padding:3px;border:1px solid rgba(10,37,64,.14);display:grid;place-items:center}
+  .spot-links a{font-size:11px;font-weight:800;text-decoration:none;padding:5px 11px;border-radius:999px;background:var(--highlight);color:#06182b;white-space:nowrap;box-shadow:0 3px 10px rgba(0,0,0,.22)}
+  .spot-links a.alt{background:rgba(255,255,255,.2);color:#fff;border:1px solid rgba(255,255,255,.45);backdrop-filter:blur(6px)}
+  .spot-qr-wrap{flex:none;display:flex;flex-direction:column;align-items:center;gap:3px}
+  .spot-qr{width:64px;height:64px;border-radius:10px;background:#fff;padding:4px;box-shadow:0 6px 18px rgba(0,0,0,.35);display:grid;place-items:center}
   .spot-qr canvas{width:100%;height:100%;display:block;image-rendering:pixelated}
-  .spot-qr-cap{font-size:8.5px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+  .spot-qr-cap{font-size:9px;font-weight:800;color:#fff;text-transform:uppercase;letter-spacing:.05em;text-shadow:0 1px 4px rgba(0,0,0,.5)}
   @media(max-width:600px){
-    .spot-card{flex-wrap:wrap;padding:9px 10px;gap:9px}
-    .spot-art{width:88px;height:60px}
+    .spot-card{aspect-ratio:16 / 9;min-height:165px;border-radius:14px;margin-bottom:12px}
+    .spot-overlay{padding:10px 12px;gap:10px}
     .spot-qr-wrap{display:none}
-    .spot-name{font-size:13px}
-    .spot-desc{font-size:11px;margin-bottom:4px}
+    .spot-name{font-size:15.5px}
+    .spot-desc{font-size:11px;margin-bottom:6px}
+    .spot-links a{font-size:10.5px;padding:4px 9px}
   }
 
   .cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
@@ -365,30 +367,32 @@
     <!-- 12 Months View -->
     <div class="month-layout" id="monthView">
       <div class="month-main">
+        <!-- Full-Width Wall-Calendar Image Banner (ABOVE January 2027!) -->
+        <div class="spot-card" id="spotCard" aria-label="Hubli-Dharwad place of the month">
+          <div class="spot-art"><canvas id="spotCanvas" width="960" height="372"></canvas></div>
+          <div class="spot-overlay">
+            <div class="spot-body">
+              <p class="spot-kicker" id="spotKicker">Explore Hubli-Dharwad · Place of the Month</p>
+              <p class="spot-name" id="spotName">Parasgad Fort, Saundatti</p>
+              <p class="spot-desc" id="spotDesc">Historic hill fort overlooking Malaprabha valley &amp; Ramatheertha.</p>
+              <div class="spot-links">
+                <a id="spotMapLink" href="#" target="_blank" rel="noopener">Open in Maps →</a>
+                <a class="alt" href="https://ottamtechlocations.raghoothamrvk7.workers.dev/" target="_blank" rel="noopener" id="spotAllLink">All 63 Spots</a>
+              </div>
+            </div>
+            <div class="spot-qr-wrap">
+              <div class="spot-qr" title="Scan to open OttamTech Locations"><canvas id="spotQr" width="60" height="60"></canvas></div>
+              <span class="spot-qr-cap" id="spotQrCap">Scan Place</span>
+            </div>
+          </div>
+        </div>
+
         <div class="month-nav">
           <h2 id="monthTitle">January 2027</h2>
           <div class="month-nav-btns">
             <button type="button" class="icon-btn" id="prevMonth" aria-label="Previous month">‹</button>
             <select class="month-select" id="monthSelect" aria-label="Select month"></select>
             <button type="button" class="icon-btn" id="nextMonth" aria-label="Next month">›</button>
-          </div>
-        </div>
-
-        <!-- Monthly Hubli-Dharwad Heritage Spotlight (RIGHT BELOW January 2027, ABOVE Sun-Sat!) -->
-        <div class="spot-card" id="spotCard" aria-label="Hubli-Dharwad place of the month">
-          <div class="spot-art"><canvas id="spotCanvas" width="236" height="152"></canvas></div>
-          <div class="spot-body">
-            <p class="spot-kicker" id="spotKicker">Explore Hubli-Dharwad · Place of the Month</p>
-            <p class="spot-name" id="spotName">Parasgad Fort, Saundatti</p>
-            <p class="spot-desc" id="spotDesc">Historic hill fort overlooking Malaprabha valley &amp; Ramatheertha.</p>
-            <div class="spot-links">
-              <a id="spotMapLink" href="#" target="_blank" rel="noopener">Open in Maps →</a>
-              <a class="alt" href="https://ottamtechlocations.raghoothamrvk7.workers.dev/" target="_blank" rel="noopener" id="spotAllLink">All 63 Spots</a>
-            </div>
-          </div>
-          <div class="spot-qr-wrap">
-            <div class="spot-qr" title="Scan to open on Google Maps / OttamTech Locations"><canvas id="spotQr" width="60" height="60"></canvas></div>
-            <span class="spot-qr-cap" id="spotQrCap">Scan Place</span>
           </div>
         </div>
 
@@ -1189,81 +1193,85 @@
     ctx.fillStyle = "#f4f8fc";
     ctx.fillRect(0, 0, W, H);
 
-    /* Header */
-    var grad = ctx.createLinearGradient(0, 0, W, 196);
+    /* Compact Branded Top Bar */
+    var grad = ctx.createLinearGradient(0, 0, W, 124);
     grad.addColorStop(0, t.primary);
     grad.addColorStop(1, t.dark);
     ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, W, 196);
+    ctx.fillRect(0, 0, W, 124);
     ctx.fillStyle = t.highlight;
-    ctx.fillRect(0, 189, W, 7);
+    ctx.fillRect(0, 118, W, 6);
 
     ctx.fillStyle = "#ffffff";
-    roundRect(ctx, 52, 38, 118, 118, 20);
+    roundRect(ctx, 52, 22, 80, 80, 14);
     ctx.fill();
     if (logoImg){
       var iw = logoImg.naturalWidth || 1, ih = logoImg.naturalHeight || 1;
-      var sc = Math.min(98 / iw, 98 / ih);
-      ctx.drawImage(logoImg, 52 + (118 - iw * sc) / 2, 38 + (118 - ih * sc) / 2, iw * sc, ih * sc);
+      var sc = Math.min(66 / iw, 66 / ih);
+      ctx.drawImage(logoImg, 52 + (80 - iw * sc) / 2, 22 + (80 - ih * sc) / 2, iw * sc, ih * sc);
     }
 
     ctx.fillStyle = "#ffffff";
-    ctx.font = "900 40px Archivo, 'Noto Sans Kannada', Arial, sans-serif";
+    ctx.font = "900 32px Archivo, 'Noto Sans Kannada', Arial, sans-serif";
     ctx.textAlign = "left";
-    ctx.fillText(state.brand.name, 192, 92);
+    ctx.fillText(state.brand.name, 148, 60);
     ctx.fillStyle = t.highlight;
-    ctx.font = "700 20px Archivo, 'Noto Sans Kannada', Arial, sans-serif";
-    ctx.fillText(state.brand.tagline, 192, 128);
+    ctx.font = "700 17px Archivo, 'Noto Sans Kannada', Arial, sans-serif";
+    ctx.fillText(state.brand.tagline, 148, 88);
 
     ctx.textAlign = "right";
-    ctx.fillStyle = "#ffffff";
-    ctx.font = "900 34px Archivo, 'Noto Sans Kannada', Arial, sans-serif";
-    ctx.fillText(ms[m], W - 52, 92);
+    ctx.fillStyle = "#dbe9f6";
+    ctx.font = "700 18px Archivo, Arial, sans-serif";
+    ctx.fillText(state.brand.phone, W - 52, 60);
     ctx.fillStyle = "#cfe2f5";
-    ctx.font = "700 22px Archivo, Arial, sans-serif";
-    ctx.fillText("2027", W - 52, 126);
+    ctx.font = "600 15px Archivo, Arial, sans-serif";
+    ctx.fillText(state.brand.website || "rashitechsolution.in", W - 52, 86);
 
-    /* Hubli-Dharwad Spotlight Strip (below header/month, above Sun-Sat!) */
-    var sy = 216;
-    ctx.fillStyle = "#ffffff";
-    roundRect(ctx, 52, sy, W - 104, 134, 18);
-    ctx.fill();
-    ctx.strokeStyle = "rgba(11,111,224,0.25)";
-    ctx.lineWidth = 2;
-    ctx.stroke();
-
-    drawSpotArtwork(ctx, spot, 66, sy + 12, 182, 110);
+    /* FULL-WIDTH WALL-CALENDAR HERO BANNER IMAGE (ABOVE month title!) */
+    var sy = 146, sh = 300;
+    drawSpotArtwork(ctx, spot, 52, sy, W - 104, sh);
+    ctx.save();
+    roundRect(ctx, 52, sy, W - 104, sh, 20);
+    ctx.clip();
+    var ov = ctx.createLinearGradient(0, sy + sh * 0.35, 0, sy + sh);
+    ov.addColorStop(0, "rgba(6,24,43,0.02)");
+    ov.addColorStop(1, "rgba(6,24,43,0.86)");
+    ctx.fillStyle = ov;
+    ctx.fillRect(52, sy, W - 104, sh);
 
     ctx.textAlign = "left";
-    ctx.fillStyle = t.accent;
+    ctx.fillStyle = t.highlight;
     ctx.font = "900 15px Archivo, 'Noto Sans Kannada', Arial, sans-serif";
-    ctx.fillText(state.lang === "kn" ? "ಹುಬ್ಬಳ್ಳಿ-ಧಾರವಾಡ · ಈ ತಿಂಗಳ ಸ್ಥಳ" : "EXPLORE HUBLI-DHARWAD · PLACE OF THE MONTH", 268, sy + 40);
-    ctx.fillStyle = t.primary;
-    ctx.font = "900 24px Archivo, 'Noto Sans Kannada', Arial, sans-serif";
-    ctx.fillText(state.lang === "kn" ? spot.kn : spot.en, 268, sy + 72);
-    ctx.fillStyle = "#4b6278";
-    ctx.font = "600 17px Archivo, 'Noto Sans Kannada', Arial, sans-serif";
-    ctx.fillText(state.lang === "kn" ? spot.descKn : spot.desc, 268, sy + 102);
+    ctx.fillText(state.lang === "kn" ? "ಹುಬ್ಬಳ್ಳಿ-ಧಾರವಾಡ · ಈ ತಿಂಗಳ ಸ್ಥಳ" : "EXPLORE HUBLI-DHARWAD · PLACE OF THE MONTH", 82, sy + sh - 78);
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "900 32px Archivo, 'Noto Sans Kannada', Arial, sans-serif";
+    ctx.fillText(state.lang === "kn" ? spot.kn : spot.en, 82, sy + sh - 44);
+    ctx.fillStyle = "#dbe9f6";
+    ctx.font = "600 18px Archivo, 'Noto Sans Kannada', Arial, sans-serif";
+    ctx.fillText(state.lang === "kn" ? spot.descKn : spot.desc, 82, sy + sh - 18);
 
     var sqC = document.createElement("canvas");
     sqC.width = 96; sqC.height = 96;
     drawQrOnCanvas(sqC, OTTAM_URL, "#0a2540");
-    ctx.fillStyle = "#f4f8fc";
-    roundRect(ctx, W - 166, sy + 12, 100, 100, 10);
+    ctx.fillStyle = "#ffffff";
+    roundRect(ctx, W - 180, sy + sh - 122, 102, 102, 12);
     ctx.fill();
-    ctx.drawImage(sqC, W - 162, sy + 16, 92, 92);
+    ctx.drawImage(sqC, W - 175, sy + sh - 117, 92, 92);
+    ctx.restore();
+
+    /* Centered Bold Month Title RIGHT BELOW the banner image! */
     ctx.textAlign = "center";
-    ctx.fillStyle = "#4b6278";
-    ctx.font = "800 10px Archivo, Arial, sans-serif";
-    ctx.fillText("SCAN SPOT", W - 116, sy + 124);
+    ctx.fillStyle = t.primary;
+    ctx.font = "900 44px Archivo, 'Noto Sans Kannada', Arial, sans-serif";
+    ctx.fillText(ms[m].toUpperCase() + " 2027", W / 2, 502);
 
     /* Weekday Headers */
-    var startX = 52, startY = 368, gridW = W - 104, cellW = gridW / 7, cellH = 122;
+    var startX = 52, startY = 528, gridW = W - 104, cellW = gridW / 7, cellH = 104;
     ctx.textAlign = "center";
-    ctx.font = "900 20px Archivo, 'Noto Sans Kannada', Arial, sans-serif";
+    ctx.font = "900 19px Archivo, 'Noto Sans Kannada', Arial, sans-serif";
     ds.forEach(function(dw, idx){
       ctx.fillStyle = idx === 0 ? "#dc2626" : "#4b6278";
-      ctx.fillText(dw, startX + idx * cellW + cellW / 2, startY + 24);
+      ctx.fillText(dw, startX + idx * cellW + cellW / 2, startY + 22);
     });
 
     var list = filteredHolidays();
@@ -1272,7 +1280,7 @@
     var dim = new Date(2027, m + 1, 0).getDate();
     var monthItems = [];
 
-    var gy = startY + 40;
+    var gy = startY + 38;
     for (var d = 1; d <= dim; d++){
       var idx = firstDay + d - 1;
       var col = idx % 7;
@@ -1307,18 +1315,18 @@
         var lbl = hName(hs[0]);
         if (lbl.length > 22) lbl = lbl.slice(0, 20) + "…";
         ctx.fillStyle = t.accent;
-        roundRect(ctx, cx + 8, cy + 48, cw - 16, 48, 8);
+        roundRect(ctx, cx + 8, cy + 44, cw - 16, 44, 8);
         ctx.fill();
         ctx.fillStyle = "#ffffff";
-        ctx.font = "800 13px Archivo, 'Noto Sans Kannada', Arial, sans-serif";
-        wrapText(ctx, lbl, cx + 14, cy + 67, cw - 28, 17, 2);
+        ctx.font = "800 12.5px Archivo, 'Noto Sans Kannada', Arial, sans-serif";
+        wrapText(ctx, lbl, cx + 14, cy + 62, cw - 28, 16, 2);
       }
     }
 
     /* Holidays list box */
-    var ly = gy + 6 * cellH + 22;
+    var ly = gy + 6 * cellH + 18;
     ctx.fillStyle = "#ffffff";
-    roundRect(ctx, 52, ly, W - 104, 336, 18);
+    roundRect(ctx, 52, ly, W - 104, 302, 18);
     ctx.fill();
     ctx.strokeStyle = "rgba(10,37,64,0.12)";
     ctx.lineWidth = 1.5;
@@ -1326,14 +1334,14 @@
 
     ctx.textAlign = "left";
     ctx.fillStyle = t.primary;
-    ctx.font = "900 23px Archivo, 'Noto Sans Kannada', Arial, sans-serif";
-    ctx.fillText(ms[m] + " 2027 — " + (state.lang === "kn" ? "ಪ್ರಮುಖ ರಜೆಗಳು" : "Key Holidays"), 80, ly + 42);
+    ctx.font = "900 22px Archivo, 'Noto Sans Kannada', Arial, sans-serif";
+    ctx.fillText(ms[m] + " 2027 — " + (state.lang === "kn" ? "ಪ್ರಮುಖ ರಜೆಗಳು" : "Key Holidays"), 80, ly + 38);
 
-    ctx.font = "700 18px Archivo, 'Noto Sans Kannada', Arial, sans-serif";
+    ctx.font = "700 17.5px Archivo, 'Noto Sans Kannada', Arial, sans-serif";
     var maxShow = Math.min(monthItems.length, 12);
     for (var i = 0; i < maxShow; i++){
       var hx = i < 6 ? 80 : 610;
-      var hy = ly + 86 + (i % 6) * 40;
+      var hy = ly + 78 + (i % 6) * 36;
       var dn = monthItems[i].d.slice(8, 10);
       ctx.fillStyle = t.accent;
       ctx.fillText(dn + " " + sm[m], hx, hy);
