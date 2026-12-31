@@ -1,0 +1,690 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Free AI-Style Happy New Year 2027 Wish &amp; Image Maker — Rashi Tech Solutions</title>
+<meta name="description" content="Instantly generate personalized Happy New Year 2027 messages and festive greeting card images (English &amp; Kannada) for WhatsApp, Instagram &amp; Facebook. Free, private &amp; instant — add your name, business, or logo!" />
+<link rel="canonical" href="https://rashitechsolution.in/newyear.html" />
+<meta property="og:title" content="Free Happy New Year 2027 Wish &amp; Image Maker — Rashi Tech Solutions" />
+<meta property="og:description" content="Create custom Happy New Year 2027 messages and HD greeting card images in seconds. English &amp; Kannada supported!" />
+<meta property="og:image" content="https://rashitechsolution.in/logo.png" />
+<link rel="icon" type="image/png" href="logo.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Caveat:wght@700&family=Noto+Sans+Kannada:wght@500;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --primary:#0a2540;
+    --primary-dark:#06182b;
+    --accent:#0b6fe0;
+    --accent-bright:#1290ff;
+    --highlight:#ffd21f;
+    --ink:#0f172a;
+    --muted:#51657a;
+    --line:#dbe7f3;
+    --bg:#eef4fb;
+    --card:#ffffff;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;max-width:100%;overflow-x:hidden}
+  body{
+    font-family:Archivo,'Noto Sans Kannada',system-ui,-apple-system,sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.45;
+  }
+
+  /* Header */
+  .topbar{background:var(--primary-dark);border-bottom:1px solid rgba(255,255,255,.1);position:sticky;top:0;z-index:40}
+  .topbar-inner{max-width:1180px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .brand-link{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;min-width:0}
+  .mark{width:38px;height:38px;border-radius:10px;background:#fff;padding:4px;display:grid;place-items:center;flex:none}
+  .mark img{width:100%;height:100%;object-fit:contain;display:block}
+  .brand-meta b{display:block;font-size:14px;font-weight:900;white-space:nowrap}
+  .brand-meta small{display:block;font-size:10px;font-weight:700;color:var(--highlight);letter-spacing:.08em;white-space:nowrap}
+  .top-nav{display:flex;align-items:center;gap:8px;flex:none}
+  .nav-pill{border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff;font-size:12.5px;font-weight:800;padding:7px 12px;border-radius:999px;text-decoration:none;white-space:nowrap}
+  .nav-pill:hover{background:rgba(255,255,255,.16)}
+  .nav-pill.gold{background:var(--highlight);border-color:var(--highlight);color:var(--primary-dark)}
+  @media(max-width:600px){
+    .hide-sm{display:none}
+    .brand-meta small{display:none}
+    .brand-meta b{font-size:13px}
+    .topbar-inner{padding:10px 12px;gap:8px}
+    .nav-pill{font-size:11.5px;padding:6px 10px}
+  }
+
+  /* Hero */
+  .hero{
+    background:linear-gradient(135deg,var(--primary-dark) 0%,var(--primary) 62%,#0b4a8c 100%);
+    color:#fff;
+    padding:28px 16px 34px;
+    text-align:center;
+    border-bottom:4px solid var(--highlight);
+  }
+  .hero-badge{
+    display:inline-flex;align-items:center;gap:6px;
+    background:rgba(255,210,31,.16);border:1px solid rgba(255,210,31,.55);
+    color:var(--highlight);font-size:11.5px;font-weight:900;letter-spacing:.08em;
+    text-transform:uppercase;padding:5px 12px;border-radius:999px;margin-bottom:10px;
+  }
+  .hero h1{margin:0;font-size:clamp(24px,4vw,38px);font-weight:900;line-height:1.12;letter-spacing:-.02em}
+  .hero h1 span{color:var(--highlight)}
+  .hero p{margin:10px auto 0;max-width:640px;font-size:14px;color:#dbe9f6;font-weight:600}
+
+  /* Main Layout */
+  .wrap{max-width:1180px;margin:-18px auto 48px;padding:0 16px}
+  .studio{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:20px;align-items:start}
+  @media(max-width:920px){.studio{grid-template-columns:minmax(0,1fr)}}
+
+  .panel{
+    background:var(--card);border:1px solid var(--line);border-radius:22px;
+    padding:20px;box-shadow:0 14px 36px rgba(6,24,43,.08);min-width:0;
+  }
+  .panel-title{margin:0 0 14px;font-size:17px;font-weight:900;color:var(--primary);display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .panel-title small{font-size:11px;font-weight:800;color:var(--accent);background:#e7f2ff;padding:3px 9px;border-radius:999px}
+
+  .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .field{min-width:0}
+  .field.full{grid-column:1 / -1}
+  .field label{display:block;font-size:12px;font-weight:800;color:var(--primary);margin-bottom:5px}
+  .field input,.field select,.field textarea{
+    width:100%;max-width:100%;min-width:0;
+    border:1.5px solid var(--line);border-radius:12px;
+    background:#f9fcff;color:var(--ink);
+    font-family:inherit;font-size:13.5px;font-weight:600;
+    padding:10px 12px;outline:none;transition:border-color .15s ease;
+  }
+  .field input[type="file"]{padding:8px 10px;font-size:12.5px}
+  .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--accent);background:#fff}
+  .field textarea{min-height:92px;resize:vertical;line-height:1.45}
+  @media(max-width:560px){.form-grid{grid-template-columns:minmax(0,1fr)}}
+
+  /* Theme Swatches */
+  .themes{display:flex;flex-wrap:wrap;gap:9px;align-items:center;padding-top:2px}
+  .theme-btn{
+    display:inline-flex;align-items:center;gap:6px;
+    border:2px solid var(--line);background:#fff;color:var(--primary);
+    font-family:inherit;font-size:11.5px;font-weight:800;
+    padding:5px 10px 5px 6px;border-radius:999px;cursor:pointer;
+  }
+  .theme-btn i{width:18px;height:18px;border-radius:50%;display:block;flex:none}
+  .theme-btn.active{border-color:var(--primary);background:#eef5ff}
+
+  .toggle-row{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#f4f8fc;border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-size:12.5px;font-weight:700;color:var(--primary)}
+  .toggle-row input{width:18px;height:18px;accent-color:var(--accent);cursor:pointer;flex:none}
+
+  /* Buttons */
+  .btn-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  .btn{
+    border:0;font-family:inherit;font-size:13.5px;font-weight:900;
+    padding:12px 18px;border-radius:999px;cursor:pointer;
+    display:inline-flex;align-items:center;justify-content:center;gap:7px;
+    text-decoration:none;transition:transform .12s ease,filter .12s ease;
+  }
+  .btn:active{transform:scale(.98)}
+  .btn-gen{background:linear-gradient(135deg,var(--accent),var(--accent-bright));color:#fff;flex:1 1 200px;box-shadow:0 8px 20px rgba(11,111,224,.28)}
+  .btn-remix{background:#fff3c4;color:#5c4300;border:1.5px solid #ffd21f}
+  .btn-dl{background:var(--highlight);color:var(--primary-dark);flex:1 1 180px}
+  .btn-copy{background:var(--primary);color:#fff;flex:1 1 140px}
+  .btn-wa{background:#16a34a;color:#fff;flex:1 1 160px}
+  .btn-ghost{background:#f1f5f9;color:var(--primary);border:1px solid var(--line);padding:9px 14px;font-size:12.5px}
+
+  /* Preview */
+  .canvas-frame{
+    width:100%;border-radius:16px;overflow:hidden;
+    border:1.5px solid var(--line);background:var(--primary-dark);
+    box-shadow:0 12px 30px rgba(6,24,43,.16);
+  }
+  .canvas-frame canvas{width:100%;height:auto;display:block}
+  .msg-box{
+    margin-top:14px;background:#f4f8fc;border:1.5px solid var(--line);
+    border-radius:14px;padding:12px 14px;
+  }
+  .msg-box-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+  .msg-box-head span{font-size:11.5px;font-weight:900;text-transform:uppercase;letter-spacing:.06em;color:var(--accent)}
+  .msg-text{margin:0;white-space:pre-wrap;font-size:13.5px;font-weight:600;color:var(--primary);line-height:1.5}
+  .toast{font-size:12px;font-weight:800;color:#15803d;min-height:16px;margin-top:8px;text-align:center}
+
+  /* Promo strip */
+  .foot-card{
+    margin-top:22px;background:linear-gradient(90deg,var(--primary-dark),var(--primary));
+    color:#fff;border-radius:20px;padding:18px 22px;
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;
+  }
+  .foot-card strong{color:var(--highlight);font-size:15px;display:block}
+  .foot-card p{margin:3px 0 0;font-size:12.5px;color:#dbe9f6;font-weight:600}
+  .foot-links{display:flex;flex-wrap:wrap;gap:8px}
+  .foot-links a{text-decoration:none;font-weight:900;font-size:12.5px;padding:9px 16px;border-radius:999px;white-space:nowrap}
+  .foot-links a.y{background:var(--highlight);color:var(--primary-dark)}
+  .foot-links a.w{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.28)}
+  @media(max-width:600px){
+    .panel{padding:15px}
+    .foot-card{flex-direction:column;align-items:stretch;padding:16px}
+    .foot-links a{flex:1;text-align:center}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand-link" href="index.html">
+      <span class="mark"><img src="logo.png" alt="Rashi Tech Solutions logo" /></span>
+      <span class="brand-meta"><b>Rashi Tech Solutions</b><small>2027 NEW YEAR WISH &amp; IMAGE MAKER</small></span>
+    </a>
+    <nav class="top-nav">
+      <a class="nav-pill hide-sm" href="calendar.html">2027 Calendar</a>
+      <a class="nav-pill" href="index.html">Home</a>
+      <a class="nav-pill gold" href="https://wa.me/918792678598?text=Namaskara%20Raghottam%2C%20I%20tried%20your%202027%20New%20Year%20Wish%20Maker!" target="_blank" rel="noopener">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <span class="hero-badge">✨ Instant AI-Style Generator · 100% Free &amp; Private</span>
+  <h1>Happy New Year <span>2027</span> Wish &amp; Image Maker</h1>
+  <p>Generate heartfelt New Year messages (English &amp; ಕನ್ನಡ) and HD festive greeting card images in 1 click — ready for WhatsApp Status, Instagram &amp; Facebook.</p>
+</section>
+
+<main class="wrap">
+  <div class="studio">
+    <!-- Left: Controls -->
+    <section class="panel" aria-label="Greeting generator controls">
+      <h2 class="panel-title">1. Personalize Your Wish <small>Zero Login</small></h2>
+      <div class="form-grid">
+        <div class="field">
+          <label for="inpFrom">Your Name / Business</label>
+          <input type="text" id="inpFrom" placeholder="e.g. Raghottam / Your Shop" maxlength="48" />
+        </div>
+        <div class="field">
+          <label for="inpTo">Send To (optional)</label>
+          <input type="text" id="inpTo" placeholder="e.g. Dear Friends / Raju" maxlength="40" />
+        </div>
+        <div class="field">
+          <label for="selAudience">Who Is This For?</label>
+          <select id="selAudience">
+            <option value="friends">Friends &amp; Family</option>
+            <option value="clients">Business Clients</option>
+            <option value="customers">Shop / Local Customers</option>
+            <option value="team">Team &amp; Colleagues</option>
+            <option value="group">WhatsApp Group</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="selTone">Tone / Style</label>
+          <select id="selTone">
+            <option value="warm">Warm &amp; Heartfelt</option>
+            <option value="festive">Festive &amp; Joyful</option>
+            <option value="pro">Professional</option>
+            <option value="blessing">Blessings &amp; Gratitude</option>
+            <option value="short">Short &amp; Crisp</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="selLang">Language</label>
+          <select id="selLang">
+            <option value="en">English</option>
+            <option value="kn">ಕನ್ನಡ (Kannada)</option>
+            <option value="both">English + ಕನ್ನಡ</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="selFormat">Image Size</label>
+          <select id="selFormat">
+            <option value="square">Square 1080×1080 (WhatsApp / IG)</option>
+            <option value="portrait">Portrait 1080×1350 (IG Post)</option>
+          </select>
+        </div>
+        <div class="field full">
+          <label for="inpLogo">Upload Your Logo or Photo (optional, stays private)</label>
+          <input type="file" id="inpLogo" accept="image/*" />
+        </div>
+        <div class="field full">
+          <label>Card Color Theme</label>
+          <div class="themes" id="themesWrap">
+            <button type="button" class="theme-btn active" data-theme="navy"><i style="background:linear-gradient(135deg,#0a2540,#ffd21f)"></i>Navy Gold</button>
+            <button type="button" class="theme-btn" data-theme="emerald"><i style="background:linear-gradient(135deg,#064e3b,#fbbf24)"></i>Emerald</button>
+            <button type="button" class="theme-btn" data-theme="crimson"><i style="background:linear-gradient(135deg,#6b1026,#facc15)"></i>Royal Red</button>
+            <button type="button" class="theme-btn" data-theme="sunset"><i style="background:linear-gradient(135deg,#7c2d12,#fde047)"></i>Festive Glow</button>
+            <button type="button" class="theme-btn" data-theme="slate"><i style="background:linear-gradient(135deg,#0f172a,#38bdf8)"></i>Modern Blue</button>
+          </div>
+        </div>
+        <div class="field full">
+          <label for="inpMsg">Your Generated Message (you can edit it too!)</label>
+          <textarea id="inpMsg" maxlength="320"></textarea>
+        </div>
+        <div class="field full">
+          <label class="toggle-row">
+            <span>Show subtle "rashitechsolution.in/newyear" tag on card</span>
+            <input type="checkbox" id="chkCredit" checked />
+          </label>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" class="btn btn-gen" id="btnGenerate">✨ Generate Wish &amp; Card</button>
+        <button type="button" class="btn btn-remix" id="btnRemix">🔀 Remix</button>
+        <button type="button" class="btn btn-ghost" id="btnClearLogo" style="display:none">Remove Logo</button>
+      </div>
+    </section>
+
+    <!-- Right: Live Card Preview & Share -->
+    <section class="panel" aria-label="Live greeting card preview">
+      <h2 class="panel-title">2. Your HD Greeting Card <small id="sizeLabel">1080×1080</small></h2>
+      <div class="canvas-frame">
+        <canvas id="cardCanvas" width="1080" height="1080"></canvas>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" class="btn btn-dl" id="btnDownload">📥 Download Image</button>
+        <button type="button" class="btn btn-copy" id="btnCopy">📋 Copy Wish</button>
+        <a class="btn btn-wa" id="btnWa" href="#" target="_blank" rel="noopener">💬 WhatsApp</a>
+      </div>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+      <div class="msg-box">
+        <div class="msg-box-head">
+          <span>Ready-to-Send WhatsApp Text</span>
+        </div>
+        <p class="msg-text" id="waPreview"></p>
+      </div>
+    </section>
+  </div>
+
+  <section class="foot-card">
+    <div>
+      <strong>Also try our Free 2027 Holiday Calendar &amp; 3D Desk Flip!</strong>
+      <p>Upload your logo &amp; 12 photos to download a print-ready Single-Page or 12-Month PDF.</p>
+    </div>
+    <div class="foot-links">
+      <a class="y" href="calendar.html">Open 2027 Calendar →</a>
+      <a class="w" href="index.html">Visit Rashi Tech Solutions</a>
+    </div>
+  </section>
+</main>
+
+<script>
+(function(){
+  var THEMES = {
+    navy:    { bg1:"#04111f", bg2:"#0b3a6e", glow:"#1290ff", accent:"#ffd21f", text:"#ffffff", sub:"#dbe9f6", frame:"#ffd21f" },
+    emerald: { bg1:"#022018", bg2:"#065f46", glow:"#10b981", accent:"#fbbf24", text:"#ffffff", sub:"#d1fae5", frame:"#fbbf24" },
+    crimson: { bg1:"#24050e", bg2:"#7f1d2e", glow:"#e11d48", accent:"#facc15", text:"#ffffff", sub:"#ffe4e6", frame:"#facc15" },
+    sunset:  { bg1:"#2c0d04", bg2:"#9a3412", glow:"#f59e0b", accent:"#fef08a", text:"#ffffff", sub:"#ffedd5", frame:"#fde047" },
+    slate:   { bg1:"#080e1a", bg2:"#1e293b", glow:"#38bdf8", accent:"#38bdf8", text:"#ffffff", sub:"#cbd5e1", frame:"#38bdf8" }
+  };
+
+  var WISHES_EN = {
+    friends: [
+      "May 2027 fill every day of your life with good health, bright smiles, endless laughter, and wonderful memories with the people you love.",
+      "Cheers to a fresh chapter! Wishing you peace, adventure, exciting opportunities, and pure happiness throughout 2027.",
+      "Leaving the worries behind and stepping into 2027 with gratitude and hope. May every dream you chase come true this year!"
+    ],
+    clients: [
+      "Thank you for trusting us throughout the year! Wishing you and your team remarkable growth, smooth milestones, and shared success in 2027.",
+      "It has been a privilege partnering with you. May 2027 bring new opportunities, stronger collaborations, and prosperity to your business.",
+      "Grateful for your continued support and partnership. Here is to achieving even bigger goals together in a bright and prosperous 2027!"
+    ],
+    customers: [
+      "Thank you for supporting our local business! Wishing you and your family a joyful, healthy, and prosperous New Year 2027.",
+      "Your smile and trust make our work meaningful. May 2027 bring abundant blessings, happiness, and great moments to your home!",
+      "A heartfelt thank you to our wonderful customers. Looking forward to serving you even better in a bright and blessed 2027!"
+    ],
+    team: [
+      "Thank you for your energy, dedication, and teamwork all year long! Here is to bigger wins, fresh ideas, and good vibes together in 2027.",
+      "Proud of everything we built together! Wishing every member of our team great health, growth, and celebration in 2027.",
+      "New year, new goals, same amazing team! May 2027 reward your hard work with success, balance, and happiness."
+    ],
+    group: [
+      "Wishing everyone in this group a super healthy, happy, and prosperous 2027! May our bond grow stronger and our days brighter.",
+      "Sending warm New Year hugs and positive vibes to every member here! Let us make 2027 our happiest and most memorable year yet.",
+      "Happy 2027 to this awesome group! May your year be full of blessings, laughter, good food, and great company."
+    ]
+  };
+
+  var WISHES_EN_SHORT = [
+    "New year, fresh energy, bigger dreams — wishing you a bright, healthy, and joyful 2027!",
+    "May 2027 bring peace to your mind, success to your work, and happiness to your home.",
+    "Cheers to 365 new chances to smile, grow, and shine. Happy New Year 2027!"
+  ];
+
+  var WISHES_EN_BLESSING = [
+    "May the coming year bless you with abundant good health, inner peace, loving family moments, and steady prosperity.",
+    "With gratitude for every blessing behind us, I pray that 2027 opens doors of happiness, wisdom, and grace for you.",
+    "Sending heartfelt prayers for a safe, peaceful, and prosperous 2027 filled with laughter and warmth."
+  ];
+
+  var WISHES_KN = [
+    "2027 ರ ಹೊಸ ವರ್ಷವು ನಿಮಗೆ ಮತ್ತು ನಿಮ್ಮ ಕುಟುಂಬಕ್ಕೆ ಉತ್ತಮ ಆರೋಗ್ಯ, ಸುಖ, ಶಾಂತಿ ಮತ್ತು ಸಮೃದ್ಧಿಯನ್ನು ತರಲಿ!",
+    "ಹೊಸ ವರ್ಷದ ಹಾರ್ದಿಕ ಶುಭಾಶಯಗಳು! ನಿಮ್ಮ ಎಲ್ಲಾ ಕನಸುಗಳು ನನಸಾಗಲಿ, ಪ್ರತಿ ದಿನವೂ ನಗು ಮತ್ತು ಯಶಸ್ಸಿನಿಂದ ಕೂಡಿರಲಿ.",
+    "ನಿಮ್ಮ ಪ್ರೀತಿ, ವಿಶ್ವಾಸ ಮತ್ತು ಸಹಕಾರಕ್ಕೆ ಧನ್ಯವಾದಗಳು. 2027 ನಿಮಗೆ ಹೊಸ ಅವಕಾಶಗಳು ಮತ್ತು ಅಪಾರ ಸಂತೋಷವನ್ನು ನೀಡಲಿ!"
+  ];
+
+  var state = {
+    theme: "navy",
+    seed: 1,
+    wishIdx: 0,
+    logoImg: null
+  };
+
+  var $ = function(id){ return document.getElementById(id); };
+
+  function pickWish(){
+    var aud = $("selAudience").value;
+    var tone = $("selTone").value;
+    var lang = $("selLang").value;
+    var pool;
+    if (tone === "short") pool = WISHES_EN_SHORT;
+    else if (tone === "blessing") pool = WISHES_EN_BLESSING;
+    else pool = WISHES_EN[aud] || WISHES_EN.friends;
+
+    var en = pool[state.wishIdx % pool.length];
+    var kn = WISHES_KN[state.wishIdx % WISHES_KN.length];
+    if (lang === "kn") return kn;
+    if (lang === "both") return en + "\n\n" + kn;
+    return en;
+  }
+
+  function buildFullWaText(){
+    var to = $("inpTo").value.trim();
+    var from = $("inpFrom").value.trim();
+    var msg = $("inpMsg").value.trim();
+    var lang = $("selLang").value;
+    var head = lang === "kn"
+      ? "✨ *2027 ಹೊಸ ವರ್ಷದ ಹಾರ್ದಿಕ ಶುಭಾಶಯಗಳು!* ✨"
+      : "✨ *Happy New Year 2027!* ✨";
+    var lines = [head];
+    if (to) lines.push("\n" + to + ",");
+    if (msg) lines.push("\n" + msg);
+    if (from) lines.push("\n— *" + from + "*");
+    if ($("chkCredit").checked) lines.push("\nCreate your own card free: https://rashitechsolution.in/newyear");
+    return lines.join("\n");
+  }
+
+  function updateWaAndPreview(){
+    var txt = buildFullWaText();
+    $("waPreview").textContent = txt;
+    $("btnWa").href = "https://wa.me/?text=" + encodeURIComponent(txt);
+  }
+
+  /* Simple seeded pseudo-random generator for reproducible fireworks */
+  function mulberry32(a){
+    return function(){
+      a |= 0; a = a + 0x6D2B79F5 | 0;
+      var t = Math.imul(a ^ a >>> 15, 1 | a);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+
+  function drawFirework(ctx, cx, cy, r, color, rand){
+    ctx.save();
+    ctx.translate(cx, cy);
+    var rays = 20 + Math.floor(rand() * 10);
+    for (var i = 0; i < rays; i++){
+      var ang = (Math.PI * 2 * i) / rays + (rand() - 0.5) * 0.12;
+      var len = r * (0.45 + rand() * 0.58);
+      var ex = Math.cos(ang) * len, ey = Math.sin(ang) * len;
+      var gr = ctx.createLinearGradient(0, 0, ex, ey);
+      gr.addColorStop(0, "rgba(255,255,255,0)");
+      gr.addColorStop(0.65, color);
+      gr.addColorStop(1, "rgba(255,255,255,0.95)");
+      ctx.strokeStyle = gr;
+      ctx.lineWidth = 2.2;
+      ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(ex, ey); ctx.stroke();
+      ctx.fillStyle = "#fff";
+      ctx.beginPath(); ctx.arc(ex, ey, 2.2 + rand() * 1.8, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  function rr(ctx, x, y, w, h, r){
+    ctx.beginPath(); ctx.moveTo(x + r, y); ctx.lineTo(x + w - r, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + r); ctx.lineTo(x + w, y + h - r);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h); ctx.lineTo(x + r, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - r); ctx.lineTo(x, y + r);
+    ctx.quadraticCurveTo(x, y, x + r, y); ctx.closePath();
+  }
+
+  function wrapText(ctx, text, maxW){
+    var paras = (text || "").split(/\n+/);
+    var out = [];
+    paras.forEach(function(p, pi){
+      if (pi > 0) out.push("");
+      var words = p.trim().split(/\s+/);
+      var line = "";
+      words.forEach(function(w){
+        var test = line ? line + " " + w : w;
+        if (ctx.measureText(test).width > maxW && line){
+          out.push(line);
+          line = w;
+        } else {
+          line = test;
+        }
+      });
+      if (line) out.push(line);
+    });
+    return out;
+  }
+
+  function drawCard(){
+    var canvas = $("cardCanvas");
+    var fmt = $("selFormat").value;
+    var W = 1080, H = fmt === "portrait" ? 1350 : 1080;
+    if (canvas.width !== W || canvas.height !== H){
+      canvas.width = W; canvas.height = H;
+    }
+    $("sizeLabel").textContent = W + "×" + H;
+    var ctx = canvas.getContext("2d");
+    var t = THEMES[state.theme] || THEMES.navy;
+    var rand = mulberry32(state.seed * 7919);
+
+    /* Background gradient */
+    var bg = ctx.createLinearGradient(0, 0, W, H);
+    bg.addColorStop(0, t.bg1); bg.addColorStop(0.58, t.bg2); bg.addColorStop(1, t.bg1);
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+
+    /* Soft ambient glow */
+    var rad = ctx.createRadialGradient(W / 2, H * 0.42, 40, W / 2, H * 0.42, W * 0.62);
+    rad.addColorStop(0, t.glow + "44");
+    rad.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = rad; ctx.fillRect(0, 0, W, H);
+
+    /* Bokeh sparkles */
+    for (var s = 0; s < 55; s++){
+      var sx = rand() * W, sy = rand() * H, sr = 1.5 + rand() * 5.5;
+      ctx.fillStyle = rand() > 0.45 ? "rgba(255,255,255," + (0.08 + rand() * 0.35).toFixed(2) + ")" : t.accent + "44";
+      ctx.beginPath(); ctx.arc(sx, sy, sr, 0, Math.PI * 2); ctx.fill();
+    }
+
+    /* Procedural Fireworks */
+    drawFirework(ctx, W * 0.16, H * 0.16, 125 + rand() * 35, t.accent, rand);
+    drawFirework(ctx, W * 0.84, H * 0.19, 135 + rand() * 35, t.glow, rand);
+    drawFirework(ctx, W * 0.50, H * 0.10, 82 + rand() * 20, "#fde68a", rand);
+    if (fmt === "portrait"){
+      drawFirework(ctx, W * 0.15, H * 0.84, 90, t.glow, rand);
+      drawFirework(ctx, W * 0.86, H * 0.83, 100, t.accent, rand);
+    }
+
+    /* Decorative Frame */
+    ctx.strokeStyle = t.frame + "cc"; ctx.lineWidth = 4;
+    rr(ctx, 36, 36, W - 72, H - 72, 34); ctx.stroke();
+    ctx.strokeStyle = "rgba(255,255,255,.22)"; ctx.lineWidth = 1.5;
+    rr(ctx, 50, 50, W - 100, H - 100, 26); ctx.stroke();
+
+    var y = fmt === "portrait" ? 132 : 112;
+
+    /* Optional Uploaded Logo / Photo Badge */
+    if (state.logoImg){
+      var boxS = fmt === "portrait" ? 138 : 112;
+      ctx.save();
+      ctx.fillStyle = "#ffffff";
+      rr(ctx, (W - boxS) / 2, y, boxS, boxS, 24);
+      ctx.fill();
+      ctx.strokeStyle = t.accent; ctx.lineWidth = 4; ctx.stroke();
+      ctx.clip();
+      var iw = state.logoImg.naturalWidth || 1, ih = state.logoImg.naturalHeight || 1;
+      var sc = Math.min((boxS - 18) / iw, (boxS - 18) / ih);
+      ctx.drawImage(state.logoImg, (W - iw * sc) / 2, y + (boxS - ih * sc) / 2, iw * sc, ih * sc);
+      ctx.restore();
+      y += boxS + (fmt === "portrait" ? 56 : 42);
+    } else {
+      y += fmt === "portrait" ? 42 : 24;
+    }
+
+    /* Top Kicker */
+    ctx.textAlign = "center";
+    var lang = $("selLang").value;
+    var kicker = lang === "kn" ? "✦ ಹೊಸ ವರ್ಷದ ಹಾರ್ದಿಕ ಶುಭಾಶಯಗಳು ✦" : "✦ CHEERS TO A NEW BEGINNING ✦";
+    ctx.fillStyle = t.accent;
+    ctx.font = "900 " + (fmt === "portrait" ? 26 : 24) + "px Archivo,'Noto Sans Kannada',sans-serif";
+    ctx.fillText(kicker, W / 2, y);
+
+    /* Main Headline */
+    y += fmt === "portrait" ? 76 : 64;
+    ctx.fillStyle = t.text;
+    ctx.font = "900 " + (fmt === "portrait" ? 68 : 62) + "px Archivo,'Noto Sans Kannada',sans-serif";
+    ctx.fillText(lang === "kn" ? "ಶುಭ ಹೊಸ ವರ್ಷ" : "HAPPY NEW YEAR", W / 2, y);
+
+    /* Giant Golden 2027 */
+    y += fmt === "portrait" ? 156 : 138;
+    ctx.save();
+    ctx.shadowColor = t.accent + "66";
+    ctx.shadowBlur = 28;
+    ctx.fillStyle = t.accent;
+    ctx.font = "900 " + (fmt === "portrait" ? 174 : 156) + "px Archivo,sans-serif";
+    ctx.fillText("2027", W / 2, y);
+    ctx.restore();
+
+    /* Divider */
+    y += 40;
+    ctx.fillStyle = t.accent;
+    ctx.fillRect(W / 2 - 120, y, 240, 4);
+
+    /* Recipient */
+    var to = $("inpTo").value.trim();
+    if (to){
+      y += 58;
+      ctx.fillStyle = t.accent;
+      ctx.font = "700 " + (fmt === "portrait" ? 44 : 40) + "px Caveat,'Noto Sans Kannada',Archivo,sans-serif";
+      ctx.fillText(to + ",", W / 2, y);
+    }
+
+    /* Message Body */
+    var msg = $("inpMsg").value.trim();
+    var bodyFontSize = fmt === "portrait" ? (lang === "both" ? 30 : 34) : (lang === "both" ? 26 : 30);
+    ctx.font = "600 " + bodyFontSize + "px Archivo,'Noto Sans Kannada',sans-serif";
+    var lines = wrapText(ctx, msg, W - 180).slice(0, fmt === "portrait" ? 8 : 6);
+    var lh = bodyFontSize * 1.48;
+    y += fmt === "portrait" ? 68 : 54;
+    ctx.fillStyle = t.sub;
+    lines.forEach(function(ln, idx){
+      if (ln) ctx.fillText(ln, W / 2, y + idx * lh);
+    });
+
+    /* Sender Footer */
+    var from = $("inpFrom").value.trim();
+    var footY = H - (fmt === "portrait" ? 148 : 118);
+    if (from){
+      ctx.fillStyle = "rgba(255,255,255,.12)";
+      ctx.strokeStyle = t.accent + "88";
+      ctx.lineWidth = 2;
+      var pillW = Math.min(W - 140, Math.max(360, ctx.measureText("— " + from).width + 120));
+      rr(ctx, (W - pillW) / 2, footY - 34, pillW, 64, 32);
+      ctx.fill(); ctx.stroke();
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "900 30px Archivo,'Noto Sans Kannada',sans-serif";
+      ctx.fillText("— " + from, W / 2, footY + 9);
+    }
+
+    /* Subtle brand tag */
+    if ($("chkCredit").checked){
+      ctx.fillStyle = "rgba(255,255,255,.68)";
+      ctx.font = "700 18px Archivo,sans-serif";
+      ctx.fillText("Made with rashitechsolution.in/newyear", W / 2, H - 64);
+    }
+  }
+
+  function showToast(msg){
+    $("toast").textContent = msg;
+    setTimeout(function(){ if ($("toast").textContent === msg) $("toast").textContent = ""; }, 2800);
+  }
+
+  function generate(advance){
+    if (advance){ state.wishIdx++; state.seed++; }
+    $("inpMsg").value = pickWish();
+    drawCard();
+    updateWaAndPreview();
+  }
+
+  $("btnGenerate").addEventListener("click", function(){ generate(true); showToast("✨ Fresh wish & card generated!"); });
+  $("btnRemix").addEventListener("click", function(){ state.seed++; generate(true); showToast("🔀 Remixed fireworks & wish!"); });
+  ["selAudience","selTone","selLang"].forEach(function(id){ $(id).addEventListener("change", function(){ generate(false); }); });
+  ["inpFrom","inpTo","inpMsg","chkCredit","selFormat"].forEach(function(id){
+    $(id).addEventListener("input", function(){ drawCard(); updateWaAndPreview(); });
+    $(id).addEventListener("change", function(){ drawCard(); updateWaAndPreview(); });
+  });
+
+  document.querySelectorAll(".theme-btn").forEach(function(b){
+    b.addEventListener("click", function(){
+      document.querySelectorAll(".theme-btn").forEach(function(x){ x.classList.remove("active"); });
+      b.classList.add("active");
+      state.theme = b.getAttribute("data-theme");
+      drawCard();
+    });
+  });
+
+  $("inpLogo").addEventListener("change", function(e){
+    var file = e.target.files && e.target.files[0];
+    if (!file) return;
+    var r = new FileReader();
+    r.onload = function(ev){
+      var im = new Image();
+      im.onload = function(){
+        state.logoImg = im;
+        $("btnClearLogo").style.display = "inline-flex";
+        drawCard();
+      };
+      im.src = ev.target.result;
+    };
+    r.readAsDataURL(file);
+  });
+
+  $("btnClearLogo").addEventListener("click", function(){
+    state.logoImg = null;
+    $("inpLogo").value = "";
+    this.style.display = "none";
+    drawCard();
+  });
+
+  $("btnDownload").addEventListener("click", function(){
+    var canvas = $("cardCanvas");
+    var a = document.createElement("a");
+    a.href = canvas.toDataURL("image/png");
+    var who = ($("inpFrom").value.trim() || "2027").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    a.download = "happy-new-year-2027-" + (who || "card") + ".png";
+    a.click();
+    showToast("📥 HD PNG downloaded!");
+  });
+
+  $("btnCopy").addEventListener("click", function(){
+    var txt = buildFullWaText();
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){ showToast("📋 Wish copied to clipboard!"); });
+    } else {
+      var ta = document.createElement("textarea"); ta.value = txt; document.body.appendChild(ta); ta.select();
+      document.execCommand("copy"); document.body.removeChild(ta);
+      showToast("📋 Wish copied!");
+    }
+  });
+
+  /* Initial render */
+  generate(false);
+  if (document.fonts && document.fonts.ready){
+    document.fonts.ready.then(function(){ drawCard(); });
+  }
+})();
+</script>
+</body>
+</html>
