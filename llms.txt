@@ -29,6 +29,9 @@
 - **Spice & Slice** (Demo): https://splice-n-slice.raghoothamrvk7.workers.dev/ — Sample business website.
 - **OttamTech Locations** (Live Page): https://ottamtechlocations.raghoothamrvk7.workers.dev/ — Hubli heritage reel locations in one page.
 
+## Free Tools
+- **2027 Indian & Karnataka Holiday Calendar**: https://rashitechsolution.in/calendar.html — Complete 2027 Central Government (17 gazetted, 32 restricted), Karnataka Government (18 general), and Bank holidays. Export as `.ics`, printable PDF, or shareable PNG, or upload your own business logo to generate a branded 2027 calendar in 1 minute.
+
 ## Frequently Asked Questions
 - **Is domain cost included in ₹1,000?** No. ₹1,000 is the starting fee for designing and building a single-page static website. Domain cost applies only if you don't already own a domain name and is billed at actual cost.
 - **Can I see my website before it goes live?** Yes. A working preview is shared before launch so you can check it on your phone and desktop and request changes.
