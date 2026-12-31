@@ -392,6 +392,33 @@
   .promo-links a:hover{border-color:var(--accent);color:var(--accent)}
   .source-note{margin-top:20px;font-size:12px;line-height:1.55;color:var(--muted);font-weight:600;text-align:center}
   @media(max-width:860px){.extra-grid{grid-template-columns:minmax(0,1fr)}}
+
+  /* ---------- VIP Key-Gated Special Edition Banner ---------- */
+  .vip-banner{
+    display:none;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:8px 14px;
+    padding:9px 22px;
+    background:linear-gradient(90deg,#2b0711,#6b1026 55%,#2b0711);
+    border-bottom:2px solid #facc15;
+    color:#fef3c7;
+    font-size:12.5px;
+    font-weight:800;
+    letter-spacing:.04em;
+  }
+  .vip-banner strong{color:#facc15}
+  .vip-banner span.vip-credit{color:#fde68a;font-weight:700;font-size:11.5px;opacity:.92}
+  .view-toggle button.vip-tab{
+    background:linear-gradient(135deg,#6b1026,#9f1239);
+    color:#facc15;
+  }
+  .view-toggle button.vip-tab.active{
+    background:linear-gradient(135deg,#6b1026,#be123c);
+    color:#fff;
+    box-shadow:0 0 0 1.5px #facc15 inset;
+  }
 </style>
 </head>
 <body>
@@ -414,6 +441,10 @@
 <main class="wrap">
   <!-- 1. CALENDAR & HOLIDAYS HIGHLIGHTED FIRST ON TOP -->
   <section class="cal-sheet" id="calSheet" aria-label="Interactive 2027 branded calendar">
+    <div class="vip-banner" id="vipBanner" role="status" aria-label="Special Edition unlocked">
+      <span>★ <strong>HUBBALLI HUNTERS · SPECIAL 2027 3D EDITION</strong> &nbsp;|&nbsp; Exclusive Film Promo &amp; Glimpse Deck</span>
+      <span class="vip-credit">Crafted by Rashi Tech Solutions · Upload official stills below anytime</span>
+    </div>
     <div class="cal-brand-head" id="calBrandHead">
       <div class="cb-left">
         <div class="cb-logo"><img id="previewLogo" src="logo.png" alt="Calendar brand logo" /></div>
@@ -764,7 +795,92 @@
     { d:"2027-12-25", name:"Christmas Day", kn:"ಕ್ರಿಸ್‌ಮಸ್ ಹಬ್ಬ", cats:["central","ka","bank"] }
   ];
 
-  var DEFAULT_BRAND = {
+  /* Secret URL Key Detection: ?key=hubballihunters (or ?edition=hubballihunters) */
+  var _urlParams = new URLSearchParams(window.location.search || "");
+  var _edKey = ((_urlParams.get("key") || _urlParams.get("edition") || "").trim().toLowerCase());
+  var IS_HH_EDITION = (_edKey === "hubballihunters" || _edKey === "hublihunters" || _edKey === "hh");
+  var HH_URL = "https://hubballihunters.in/";
+
+  var HH_LOGO_SVG = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">' +
+      '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">' +
+        '<stop offset="0" stop-color="#6b1026"/><stop offset="1" stop-color="#2b0711"/>' +
+      '</linearGradient></defs>' +
+      '<rect width="240" height="240" rx="44" fill="url(#g)"/>' +
+      '<rect x="12" y="12" width="216" height="216" rx="36" fill="none" stroke="#facc15" stroke-width="5"/>' +
+      '<circle cx="120" cy="86" r="34" fill="none" stroke="#facc15" stroke-width="4" opacity=".45"/>' +
+      '<text x="120" y="114" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="76" fill="#facc15">HH</text>' +
+      '<text x="120" y="160" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="22" letter-spacing="2" fill="#ffffff">HUBBALLI</text>' +
+      '<text x="120" y="186" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="21" letter-spacing="3" fill="#fde047">HUNTERS</text>' +
+      '<text x="120" y="210" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="11" letter-spacing="2" fill="#fecdd3">SPECIAL 2027</text>' +
+    '</svg>'
+  );
+
+  var HH_GLIMPSES = [
+    { en:"The Mystery Begins in Hubballi", kn:"ಹುಬ್ಬಳ್ಳಿಯಲ್ಲಿ ರಹಸ್ಯದ ಆರಂಭ", desc:"Film Glimpse 01 · A quirky squad enters North Karnataka's eerie mystery.", descKn:"ಚಿತ್ರದ ಝಲಕ್ 01 · ಉತ್ತರ ಕರ್ನಾಟಕದ ಭಯ-ಹಾಸ್ಯದ ರಹಸ್ಯ ಜಗತ್ತು.", badge:"GLIMPSE 01 · OPENING", c1:"#3b0a18", c2:"#9f1239", g:"#facc15" },
+    { en:"Ghost Hunters of North Karnataka", kn:"ಉತ್ತರ ಕರ್ನಾಟಕದ ಘೋಸ್ಟ್ ಹಂಟರ್ಸ್", desc:"Film Glimpse 02 · Comedy meets chills when fake hunters face real twists.", descKn:"ಚಿತ್ರದ ಝಲಕ್ 02 · ನಕಲಿ ಬೇಟೆಗಾರರಿಗೆ ನಿಜವಾದ ತಿರುವುಗಳು!", badge:"GLIMPSE 02 · THE SQUAD", c1:"#1a1033", c2:"#6d28d9", g:"#fde047" },
+    { en:"Spooky Nights & Wild Laughter", kn:"ರಾತ್ರಿ ರಹಸ್ಯ ಮತ್ತು ನಗುವಿನ ಹಬ್ಬ", desc:"Film Glimpse 03 · Spine-tingling moments packed with local Hubballi humour.", descKn:"ಚಿತ್ರದ ಝಲಕ್ 03 · ಭಯ ಮತ್ತು ನಗುವಿನ ಮಿಶ್ರಣ!", badge:"GLIMPSE 03 · HORROR COMEDY", c1:"#0c2d3a", c2:"#0f766e", g:"#facc15" },
+    { en:"Filmed Across Hubballi · Dharwad · Sirsi", kn:"ಹುಬ್ಬಳ್ಳಿ · ಧಾರವಾಡ · ಸಿರ್ಸಿ ಚಿತ್ರೀಕರಣ", desc:"Film Glimpse 04 · Celebrating North Karnataka's culture, sights & dialect.", descKn:"ಚಿತ್ರದ ಝಲಕ್ 04 · ನಮ್ಮ ಊರಿನ ಭಾಷೆ ಮತ್ತು ಸಂಸ್ಕೃತಿಯ ಸಂಭ್ರಮ.", badge:"GLIMPSE 04 · LOCATIONS", c1:"#431407", c2:"#b45309", g:"#fef08a" },
+    { en:"Directed by Samarth B. Kadkol", kn:"ನಿರ್ದೇಶನ: ಸಮರ್ಥ್ ಬಿ. ಕಡ್ಕೋಳ್", desc:"Film Glimpse 05 · A bold horror-comedy vision crafted for the big screen.", descKn:"ಚಿತ್ರದ ಝಲಕ್ 05 · ದೊಡ್ಡ ಪರದೆಗಾಗಿ ವಿಶಿಷ್ಟ ಕಥೆ.", badge:"GLIMPSE 05 · DIRECTOR'S CUT", c1:"#1f102e", c2:"#86198f", g:"#facc15" },
+    { en:"Produced by Golden Horse Cinema", kn:"ನಿರ್ಮಾಣ: ಗೋಲ್ಡನ್ ಹಾರ್ಸ್ ಸಿನಿಮಾ", desc:"Film Glimpse 06 · From the makers of Bell Bottom — Santhosh Kumar K.C.", descKn:"ಚಿತ್ರದ ಝಲಕ್ 06 · ಬೆಲ್ ಬಾಟಮ್ ನಿರ್ಮಾಪಕರ ಹೊಸ ಪ್ರಯತ್ನ.", badge:"GLIMPSE 06 · PRODUCTION", c1:"#0f172a", c2:"#1d4ed8", g:"#facc15" },
+    { en:"Music by Prasanna Keshava", kn:"ಸಂಗೀತ: ಪ್ರಸನ್ನ ಕೇಶವ", desc:"Film Glimpse 07 · Peppy beats & haunting score by Sujith Sreedhar.", descKn:"ಚಿತ್ರದ ಝಲಕ್ 07 · ಹಿನ್ನೆಲೆ ಸಂಗೀತ: ಸುಜಿತ್ ಶ್ರೀಧರ್.", badge:"GLIMPSE 07 · SOUNDTRACK", c1:"#3f0f1c", c2:"#be123c", g:"#fde047" },
+    { en:"Stars & Digital Creators Unite", kn:"ತಾರೆಯರು ಮತ್ತು ಕ್ರಿಯೇಟರ್ಸ್ ಸಂಗಮ", desc:"Film Glimpse 08 · Veteran actors meet North Karnataka's favourite reel stars.", descKn:"ಚಿತ್ರದ ಝಲಕ್ 08 · ಅನುಭವಿ ಕಲಾವಿದರು ಮತ್ತು ಯುವ ಪ್ರತಿಭೆಗಳ ಜೋಡಿ.", badge:"GLIMPSE 08 · ENSEMBLE", c1:"#14261c", c2:"#047857", g:"#facc15" },
+    { en:"Trailer Promo · Backed by Rishab Shetty Films", kn:"ಟ್ರೇಲರ್ ಪ್ರೊಮೊ · ರಿಷಬ್ ಶೆಟ್ಟಿ ಫಿಲ್ಮ್ಸ್", desc:"Film Glimpse 09 · Watch the official trailer & dive into the madness.", descKn:"ಚಿತ್ರದ ಝಲಕ್ 09 · ಅಧಿಕೃತ ಟ್ರೇಲರ್ ವೀಕ್ಷಿಸಿ!", badge:"GLIMPSE 09 · TRAILER BUZZ", c1:"#2b0a0a", c2:"#991b1b", g:"#facc15" },
+    { en:"Friendship, Fear & Chaos", kn:"ಗೆಳೆತನ, ಭಯ ಮತ್ತು ಗದ್ದಲ", desc:"Film Glimpse 10 · When courage gets tested, the funniest chaos begins.", descKn:"ಚಿತ್ರದ ಝಲಕ್ 10 · ಧೈರ್ಯ ಪರೀಕ್ಷೆಯಾದಾಗ ಶುರುವಾಗುವ ಮೋಜು!", badge:"GLIMPSE 10 · STORY VIBE", c1:"#1e1b4b", c2:"#4338ca", g:"#fde047" },
+    { en:"A Toast to Hubballi Cinema Fans", kn:"ಹುಬ್ಬಳ್ಳಿ ಸಿನಿಪ್ರೇಮಿಗಳಿಗೆ ಧನ್ಯವಾದಗಳು", desc:"Film Glimpse 11 · Swap this frame with your favourite theatre moment!", descKn:"ಚಿತ್ರದ ಝಲಕ್ 11 · ನಿಮ್ಮ ನೆಚ್ಚಿನ ಚಿತ್ರಮಂದಿರದ ಫೋಟೋ ಸೇರಿಸಿ!", badge:"GLIMPSE 11 · FAN LOVE", c1:"#3b0764", c2:"#7e22ce", g:"#facc15" },
+    { en:"1 Year of Hubballi Hunters · Dec 11", kn:"ಡಿಸೆಂಬರ್ 11 · ಚಿತ್ರಮಂದಿರಗಳಲ್ಲಿ ಬಿಡುಗಡೆ", desc:"Film Glimpse 12 · Released Dec 11, 2026 — Celebrating a memorable journey!", descKn:"ಚಿತ್ರದ ಝಲಕ್ 12 · ಡಿ. 11, 2026 ರಂದು ಬಿಡುಗಡೆಯಾದ ಸ್ಮರಣೀಯ ಪಯಣ!", badge:"GLIMPSE 12 · ANNIVERSARY", c1:"#450a19", c2:"#b91c1c", g:"#facc15" }
+  ];
+
+  function makeHhGlimpseSvg(i){
+    var gl = HH_GLIMPSES[i];
+    var sprockets = "";
+    for (var x = 22; x < 1180; x += 64){
+      sprockets += '<rect x="' + x + '" y="10" width="28" height="14" rx="4" fill="#000" opacity=".48"/>' +
+                   '<rect x="' + x + '" y="396" width="28" height="14" rx="4" fill="#000" opacity=".48"/>';
+    }
+    var cx = 880 + ((i % 3) * 55), cy = 145 + ((i % 2) * 38);
+    var svg =
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice">' +
+        '<defs>' +
+          '<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">' +
+            '<stop offset="0" stop-color="' + gl.c1 + '"/><stop offset="1" stop-color="' + gl.c2 + '"/>' +
+          '</linearGradient>' +
+          '<radialGradient id="spot" cx="50%" cy="50%" r="50%">' +
+            '<stop offset="0" stop-color="' + gl.g + '" stop-opacity=".42"/>' +
+            '<stop offset="1" stop-color="' + gl.g + '" stop-opacity="0"/>' +
+          '</radialGradient>' +
+        '</defs>' +
+        '<rect width="1200" height="420" fill="url(#bg)"/>' +
+        '<circle cx="' + cx + '" cy="' + cy + '" r="280" fill="url(#spot)"/>' +
+        '<circle cx="' + cx + '" cy="' + cy + '" r="92" fill="' + gl.g + '" opacity=".14"/>' +
+        '<circle cx="' + cx + '" cy="' + cy + '" r="58" fill="' + gl.g + '" opacity=".18"/>' +
+        /* Subtle cinematic horizon hills & lantern/beam motif */
+        '<path d="M0,335 Q180,265 360,315 T740,295 T1200,260 L1200,420 L0,420 Z" fill="#090308" opacity=".42"/>' +
+        '<path d="M0,365 Q240,320 480,355 T960,330 T1200,348 L1200,420 L0,420 Z" fill="#050105" opacity=".55"/>' +
+        '<polygon points="910,330 740,80 1070,80" fill="' + gl.g + '" opacity=".08"/>' +
+        /* Film strip border */
+        sprockets +
+        '<rect x="0" y="34" width="1200" height="352" fill="none" stroke="' + gl.g + '" stroke-width="1.5" opacity=".22"/>' +
+        /* Large decorative scene number */
+        '<text x="1080" y="220" text-anchor="end" font-family="Arial,sans-serif" font-weight="900" font-size="148" fill="#ffffff" opacity=".09">' + (i + 1 < 10 ? "0" + (i + 1) : (i + 1)) + '</text>' +
+        /* Centered promo badge */
+        '<rect x="455" y="56" width="290" height="34" rx="17" fill="' + gl.g + '" opacity=".95"/>' +
+        '<text x="600" y="79" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="14" letter-spacing="1.5" fill="#2b0711">' + gl.badge + '</text>' +
+        /* Centered Film Title */
+        '<text x="600" y="150" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="52" letter-spacing="1.5" fill="#ffffff" opacity=".96">HUBBALLI HUNTERS</text>' +
+        '<text x="600" y="190" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="22" letter-spacing="1" fill="' + gl.g + '">' + gl.en.toUpperCase() + '</text>' +
+      '</svg>';
+    return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+  }
+
+  var DEFAULT_BRAND = IS_HH_EDITION ? {
+    name: "Hubballi Hunters",
+    tagline: "ಹುಬ್ಬಳ್ಳಿ ಹಂಟರ್ಸ್ · Golden Horse Cinema · Horror Comedy",
+    phone: "In Cinemas Dec 11, 2026",
+    website: "hubballihunters.in",
+    logoSrc: HH_LOGO_SVG,
+    themeKey: "maroon"
+  } : {
     name: "Rashi Tech Solutions",
     tagline: "Websites · SEO · Local Online Setup · Hubli",
     phone: "+91 87926 78598",
@@ -773,10 +889,28 @@
     themeKey: "navy"
   };
 
+  if (IS_HH_EDITION){
+    for (var _hi = 0; _hi < 12; _hi++){
+      var _gl = HH_GLIMPSES[_hi];
+      SPOTS[_hi] = {
+        en: _gl.en,
+        kn: _gl.kn,
+        desc: _gl.desc,
+        descKn: _gl.descKn,
+        map: "",
+        img: makeHhGlimpseSvg(_hi),
+        kind: "hills",
+        c1: _gl.c1,
+        c2: _gl.c2,
+        sun: _gl.g
+      };
+    }
+  }
+
   var state = {
     month: 0,
     filter: "all",
-    view: "month", /* "month" (12 Months), "deck" (3D Desk Flip), or "year" (Single Page) */
+    view: IS_HH_EDITION ? "deck" : "month", /* "deck" (3D Desk Flip) unlocked ONLY with ?key=hubballihunters */
     lang: "en",
     showSatBank: true,
     brand: Object.assign({}, DEFAULT_BRAND),
@@ -1029,16 +1163,25 @@
     document.getElementById("fBank").textContent = kn ? "ಬ್ಯಾಂಕ್" : "Bank";
     document.getElementById("fRh").textContent = kn ? "ಹಬ್ಬಗಳು" : "Festivals";
     document.getElementById("viewMonthBtn").textContent = kn ? "12 ತಿಂಗಳು" : "12 Months";
-    document.getElementById("viewDeckBtn").textContent = kn ? "3D ಡೆಸ್ಕ್" : "3D Desk Flip";
+    var _deckBtn = document.getElementById("viewDeckBtn");
+    if (IS_HH_EDITION){
+      _deckBtn.style.display = "";
+      _deckBtn.classList.add("vip-tab");
+      _deckBtn.textContent = kn ? "★ 3D ಡೆಸ್ಕ್" : "★ 3D Desk Flip";
+    } else {
+      _deckBtn.style.display = "none";
+    }
     document.getElementById("viewYearBtn").textContent = kn ? "1 ಪುಟ" : "Single Page";
     document.getElementById("deckHint").textContent = kn ? "ನಿಜವಾದ ಡೆಸ್ಕ್ ಕ್ಯಾಲೆಂಡರ್‌ನಂತೆ ಪುಟಗಳನ್ನು ತಿರುಗಿಸಲು ಎಡ/ಬಲಕ್ಕೆ ಸ್ವೈಪ್ ಮಾಡಿ ಅಥವಾ ಬಟನ್ ಒತ್ತಿ!" : "Swipe left / right on the calendar (or tap buttons below) to flip pages like a real desk stand!";
     document.getElementById("deckPrev").textContent = kn ? "‹ ಹಿಂದಿನ ಪುಟ" : "‹ Flip Back";
     document.getElementById("deckNext").textContent = kn ? "ಮುಂದಿನ ಪುಟ ›" : "Flip Next ›";
     document.getElementById("sideHeading").textContent = kn ? "ಈ ತಿಂಗಳ ರಜೆಗಳು" : "Holidays This Month";
-    document.getElementById("spotKicker").textContent = kn ? "ಹುಬ್ಬಳ್ಳಿ-ಧಾರವಾಡ · ಈ ತಿಂಗಳ ಸ್ಥಳ" : "Explore Hubli-Dharwad · Place of the Month";
-    document.getElementById("spotMapLink").textContent = kn ? "ನಕ್ಷೆಯಲ್ಲಿ ತೆರೆಯಿರಿ →" : "Open in Maps →";
+    document.getElementById("spotKicker").textContent = IS_HH_EDITION
+      ? (kn ? "ಹುಬ್ಬಳ್ಳಿ ಹಂಟರ್ಸ್ · ಚಿತ್ರದ ಝಲಕ್" : "Hubballi Hunters · Film Promo Glimpse")
+      : (kn ? "ಹುಬ್ಬಳ್ಳಿ-ಧಾರವಾಡ · ಈ ತಿಂಗಳ ಸ್ಥಳ" : "Explore Hubli-Dharwad · Place of the Month");
+    document.getElementById("spotMapLink").textContent = IS_HH_EDITION ? (kn ? "ಅಧಿಕೃತ ವೆಬ್‌ಸೈಟ್ →" : "Official Site →") : (kn ? "ನಕ್ಷೆಯಲ್ಲಿ ತೆರೆಯಿರಿ →" : "Open in Maps →");
     document.getElementById("spotAllLink").textContent = kn ? "ಎಲ್ಲಾ 63 ಸ್ಥಳಗಳು" : "All 63 Spots";
-    document.getElementById("spotQrCap").textContent = kn ? "ಸ್ಕ್ಯಾನ್ ಮಾಡಿ" : "Scan Place";
+    document.getElementById("spotQrCap").textContent = IS_HH_EDITION ? (kn ? "ಚಿತ್ರದ ಲಿಂಕ್" : "Scan Film") : (kn ? "ಸ್ಕ್ಯಾನ್ ಮಾಡಿ" : "Scan Place");
     document.getElementById("lgCentral").textContent = kn ? "ಕೇಂದ್ರ ಸರ್ಕಾರ (ಗೆಜೆಟೆಡ್)" : "Central Govt (Gazetted)";
     document.getElementById("lgKa").textContent = kn ? "ಕರ್ನಾಟಕ ಸರ್ಕಾರ (ಸಾರ್ವತ್ರಿಕ)" : "Karnataka Govt (General)";
     document.getElementById("lgBank").textContent = kn ? "ಬ್ಯಾಂಕ್ ರಜೆ (2/4ನೇ ಶನಿವಾರ)" : "Bank Holiday (incl. 2nd/4th Sat)";
@@ -1120,6 +1263,15 @@
       if (mapLink) mapLink.style.display = "none";
       if (allLink) allLink.style.display = "none";
       if (qrWrap) qrWrap.style.display = "none";
+    } else if (IS_HH_EDITION){
+      if (kickerEl) kickerEl.textContent = kn ? "ಹುಬ್ಬಳ್ಳಿ ಹಂಟರ್ಸ್ · ಚಿತ್ರದ ಝಲಕ್" : "Hubballi Hunters · Film Promo Glimpse";
+      document.getElementById("spotName").textContent = kn ? spot.kn : spot.en;
+      document.getElementById("spotDesc").textContent = kn ? spot.descKn : spot.desc;
+      if (mapLink){ mapLink.href = HH_URL; mapLink.textContent = kn ? "ಅಧಿಕೃತ ವೆಬ್‌ಸೈಟ್ →" : "Official Site →"; mapLink.style.display = ""; }
+      if (allLink) allLink.style.display = "none";
+      if (qrWrap) qrWrap.style.display = "";
+      var sqHh = document.getElementById("spotQr");
+      if (sqHh) drawQrOnCanvas(sqHh, HH_URL, "#6b1026");
     } else {
       if (kickerEl) kickerEl.textContent = kn ? "ಹುಬ್ಬಳ್ಳಿ-ಧಾರವಾಡ · ಈ ತಿಂಗಳ ಸ್ಥಳ" : "Explore Hubli-Dharwad · Place of the Month";
       document.getElementById("spotName").textContent = kn ? spot.kn : spot.en;
@@ -1343,7 +1495,7 @@
     var custom = hasCustomPhoto(m);
     var heroSrc = monthBannerSrc(m);
     var heroAlt = custom ? (state.brand.name + " - " + ms[m] + " 2027") : (state.lang === "kn" ? spot.kn : spot.en);
-    var heroKicker = custom ? (ms[m].toUpperCase() + " 2027") : (state.lang === "kn" ? "ಹುಬ್ಬಳ್ಳಿ-ಧಾರವಾಡ" : "HUBLI-DHARWAD");
+    var heroKicker = custom ? (ms[m].toUpperCase() + " 2027") : (IS_HH_EDITION ? (state.lang === "kn" ? "ಹುಬ್ಬಳ್ಳಿ ಹಂಟರ್ಸ್ · ಚಿತ್ರದ ಝಲಕ್" : "FILM PROMO · HUBBALLI HUNTERS") : (state.lang === "kn" ? "ಹುಬ್ಬಳ್ಳಿ-ಧಾರವಾಡ" : "HUBLI-DHARWAD"));
     var heroTitle = custom ? state.brand.name : (state.lang === "kn" ? spot.kn : spot.en);
 
     return '<div class="dp-hero">' +
@@ -1432,6 +1584,7 @@
   }
 
   function setView(v){
+    if (v === "deck" && !IS_HH_EDITION) v = "month";
     state.view = v;
     document.getElementById("monthView").style.display = v === "month" ? "grid" : "none";
     document.getElementById("deckView").style.display = v === "deck" ? "block" : "none";
@@ -1531,7 +1684,7 @@
     } else {
       ctx.fillStyle = t.highlight;
       ctx.font = "900 15px Archivo, 'Noto Sans Kannada', Arial, sans-serif";
-      ctx.fillText(state.lang === "kn" ? "ಹುಬ್ಬಳ್ಳಿ-ಧಾರವಾಡ · ಈ ತಿಂಗಳ ಸ್ಥಳ" : "EXPLORE HUBLI-DHARWAD · PLACE OF THE MONTH", 82, sy + sh - 78);
+      ctx.fillText(IS_HH_EDITION ? (state.lang === "kn" ? "ಹುಬ್ಬಳ್ಳಿ ಹಂಟರ್ಸ್ · ಚಿತ್ರದ ಝಲಕ್" : "HUBBALLI HUNTERS · FILM PROMO GLIMPSE") : (state.lang === "kn" ? "ಹುಬ್ಬಳ್ಳಿ-ಧಾರವಾಡ · ಈ ತಿಂಗಳ ಸ್ಥಳ" : "EXPLORE HUBLI-DHARWAD · PLACE OF THE MONTH"), 82, sy + sh - 78);
       ctx.fillStyle = "#ffffff";
       ctx.font = "900 32px Archivo, 'Noto Sans Kannada', Arial, sans-serif";
       ctx.fillText(state.lang === "kn" ? spot.kn : spot.en, 82, sy + sh - 44);
@@ -1541,7 +1694,7 @@
 
       var sqC = document.createElement("canvas");
       sqC.width = 96; sqC.height = 96;
-      drawQrOnCanvas(sqC, OTTAM_URL, "#0a2540");
+      drawQrOnCanvas(sqC, IS_HH_EDITION ? HH_URL : OTTAM_URL, IS_HH_EDITION ? "#6b1026" : "#0a2540");
       ctx.fillStyle = "#ffffff";
       roundRect(ctx, W - 180, sy + sh - 122, 102, 102, 12);
       ctx.fill();
@@ -2199,16 +2352,29 @@
     document.getElementById("inpWebsite").value = "";
     if (bulkInp) bulkInp.value = "";
     document.querySelectorAll(".swatch[data-theme]").forEach(function(s){
-      s.classList.toggle("active", s.getAttribute("data-theme") === "navy");
+      s.classList.toggle("active", s.getAttribute("data-theme") === DEFAULT_BRAND.themeKey);
     });
     renderBrand();
     refreshCustomPhotoViews();
   });
 
+  if (IS_HH_EDITION){
+    document.title = "Hubballi Hunters · Special 2027 3D Calendar | Rashi Tech Solutions";
+    var vb = document.getElementById("vipBanner");
+    if (vb) vb.style.display = "flex";
+    var rb = document.getElementById("btnResetBrand");
+    if (rb) rb.textContent = "Reset to Hubballi Hunters Edition";
+    document.querySelectorAll(".swatch[data-theme]").forEach(function(s){
+      s.classList.toggle("active", s.getAttribute("data-theme") === "maroon");
+    });
+  }
+
   render();
+  setView(state.view);
   window.addEventListener("load", function(){
     refreshAllQr();
     renderSpotlight(state.month);
+    if (state.view === "deck") renderDeck();
   });
 })();
 </script>
