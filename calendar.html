@@ -453,6 +453,29 @@
     color:#fbbf24;
     box-shadow:0 0 0 1.5px #fbbf24 inset;
   }
+  body.aveto-mode #calPromo,
+  body.aveto-mode .extra-grid .info-card:nth-child(2){
+    display:none;
+  }
+  body.aveto-mode .extra-grid{
+    grid-template-columns:minmax(0,1fr);
+  }
+  body.aveto-mode .vip-banner{
+    background:linear-gradient(90deg,#0f172a,#1e293b 55%,#0f172a);
+    border-bottom:2px solid #38bdf8;
+    color:#f8fafc;
+  }
+  body.aveto-mode .vip-banner strong{color:#38bdf8}
+  body.aveto-mode .vip-banner span.vip-credit{color:#cbd5e1}
+  body.aveto-mode .view-toggle button.vip-tab{
+    background:rgba(30,41,59,.09);
+    color:#1e293b;
+  }
+  body.aveto-mode .view-toggle button.vip-tab.active{
+    background:linear-gradient(135deg,#0f172a,#2563eb);
+    color:#fff;
+    box-shadow:0 0 0 1.5px #38bdf8 inset;
+  }
 </style>
 </head>
 <body>
@@ -834,7 +857,8 @@
   var _edKey = ((_urlParams.get("key") || _urlParams.get("edition") || "").trim().toLowerCase());
   var IS_HH_EDITION = (_edKey === "hubballihunters" || _edKey === "hublihunters" || _edKey === "hh");
   var IS_UK_EDITION = (_edKey === "uknaturestay" || _edKey === "uknature" || _edKey === "uk");
-  var IS_VIP_EDITION = IS_HH_EDITION || IS_UK_EDITION;
+  var IS_AVETO_EDITION = (_edKey === "avetoconsulting" || _edKey === "avitoconsulting" || _edKey === "aveto" || _edKey === "avito");
+  var IS_VIP_EDITION = IS_HH_EDITION || IS_UK_EDITION || IS_AVETO_EDITION;
   var HH_URL = "https://hubballihunters.in/";
   var UK_URL = "https://uknaturestay.com/";
 
@@ -939,6 +963,13 @@
     website: "uknaturestay.com",
     logoSrc: "assets/uk/logo.png",
     themeKey: "emerald"
+  } : IS_AVETO_EDITION ? {
+    name: "Rashi Tech Solutions",
+    tagline: "2027 India & Karnataka Holiday Calendar",
+    phone: "",
+    website: "",
+    logoSrc: "logo.png",
+    themeKey: "slate"
   } : {
     name: "Rashi Tech Solutions",
     tagline: "Websites · SEO · Local Online Setup · Hubli",
@@ -1915,7 +1946,7 @@
     ctx.fillText(state.brand.phone + (state.brand.website ? "  ·  " + state.brand.website : ""), 52, H - 98);
     ctx.fillStyle = t.highlight;
     ctx.font = "700 19px Archivo, 'Noto Sans Kannada', Arial, sans-serif";
-    ctx.fillText("Powered by Rashi Tech Solutions · Websites & Local Online Setup · Hubli", 52, H - 60);
+    ctx.fillText(IS_AVETO_EDITION ? "2027 India & Karnataka Holiday Calendar" : "Powered by Rashi Tech Solutions · Websites & Local Online Setup · Hubli", 52, H - 60);
     ctx.fillStyle = "#cfe2f5";
     ctx.font = "600 16px Archivo, Arial, sans-serif";
     ctx.fillText("Scan QR → " + qrUrl().replace(/^https?:\/\//, "") + "  ·  Page " + (m + 1) + " of 12", 52, H - 30);
@@ -2081,7 +2112,7 @@
     ctx.textAlign = "center";
     ctx.fillStyle = t.highlight;
     ctx.font = "700 17px Archivo, 'Noto Sans Kannada', Arial, sans-serif";
-    ctx.fillText("Powered by Rashi Tech Solutions · Websites & Local Online Setup · rashitechsolution.in  ·  Explore Hubli: ottamtechlocations", W / 2, H - 25);
+    ctx.fillText(IS_AVETO_EDITION ? "2027 India & Karnataka Holiday Calendar" : "Powered by Rashi Tech Solutions · Websites & Local Online Setup · rashitechsolution.in  ·  Explore Hubli: ottamtechlocations", W / 2, H - 25);
 
     return canvas;
   }
@@ -2477,6 +2508,19 @@
     if (rbUk) rbUk.textContent = "Reset to UK Nature Stay Edition";
     document.querySelectorAll(".swatch[data-theme]").forEach(function(s){
       s.classList.toggle("active", s.getAttribute("data-theme") === "emerald");
+    });
+  } else if (IS_AVETO_EDITION){
+    document.body.classList.add("aveto-mode");
+    document.title = "2027 Interactive Holiday Calendar — Rashi Tech Solutions";
+    var vbAv = document.getElementById("vipBanner");
+    if (vbAv){
+      vbAv.innerHTML = '<span>★ <strong>AVETO CONSULTING · 2027 3D CALENDAR TOOL</strong> &nbsp;|&nbsp; Upload your logo &amp; up to 12 photos</span><span class="vip-credit">100% private in your browser · Print-ready PDF &amp; PNG</span>';
+      vbAv.style.display = "flex";
+    }
+    var rbAv = document.getElementById("btnResetBrand");
+    if (rbAv) rbAv.textContent = "Reset Calendar Defaults";
+    document.querySelectorAll(".swatch[data-theme]").forEach(function(s){
+      s.classList.toggle("active", s.getAttribute("data-theme") === "slate");
     });
   }
 
