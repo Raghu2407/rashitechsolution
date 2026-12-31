@@ -141,7 +141,7 @@
   /* Full-width Wall-Calendar Hero Image Banner (ABOVE month title, like a classic wall calendar!) */
   .spot-card{position:relative;margin:0 0 16px;border-radius:18px;overflow:hidden;box-shadow:0 12px 30px rgba(6,24,43,.16);background:#0a2540;aspect-ratio:16 / 6.2;min-height:190px;max-height:290px;width:100%}
   .spot-art{position:absolute;inset:0;width:100%;height:100%}
-  .spot-art canvas{width:100%;height:100%;display:block}
+  .spot-art img,.spot-art canvas{width:100%;height:100%;display:block;object-fit:cover;object-position:center}
   .spot-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,24,43,.04) 0%,rgba(6,24,43,.18) 46%,rgba(6,24,43,.84) 100%);display:flex;align-items:flex-end;justify-content:space-between;gap:14px;padding:14px 16px}
   .spot-body{flex:1;min-width:0;color:#fff}
   .spot-kicker{font-size:10.5px;font-weight:900;text-transform:uppercase;letter-spacing:.1em;color:var(--highlight);margin:0 0 3px;text-shadow:0 1px 4px rgba(0,0,0,.45)}
@@ -369,7 +369,7 @@
       <div class="month-main">
         <!-- Full-Width Wall-Calendar Image Banner (ABOVE January 2027!) -->
         <div class="spot-card" id="spotCard" aria-label="Hubli-Dharwad place of the month">
-          <div class="spot-art"><canvas id="spotCanvas" width="960" height="372"></canvas></div>
+          <div class="spot-art"><img id="spotImg" src="assets/spots/fort.webp" alt="Parasgad Fort, Saundatti" /></div>
           <div class="spot-overlay">
             <div class="spot-body">
               <p class="spot-kicker" id="spotKicker">Explore Hubli-Dharwad · Place of the Month</p>
@@ -560,20 +560,20 @@
     slate:   { primary:"#1e293b", dark:"#0f172a", accent:"#2563eb", highlight:"#38bdf8" }
   };
 
-  /* 12 iconic places picked directly from ottamtechlocations.raghoothamrvk7.workers.dev */
+  /* 12 iconic places picked directly from ottamtechlocations.raghoothamrvk7.workers.dev with real WebP artwork */
   var SPOTS = [
-    { en:"Parasgad Fort, Saundatti", kn:"ಪಾರಸಗಡ ಕೋಟೆ, ಸವದತ್ತಿ", desc:"Historic hill fort overlooking the Malaprabha valley.", descKn:"ಮಲಪ್ರಭಾ ಕಣಿವೆಯ ಮೇಲಿರುವ ಐತಿಹಾಸಿಕ ಬೆಟ್ಟದ ಕೋಟೆ.", map:"Parasgad Fort Saundatti Belagavi Karnataka", kind:"fort", c1:"#1e3a8a", c2:"#3b82f6", sun:"#ffd21f" },
-    { en:"Attiveri Bird Sanctuary, Mundgod", kn:"ಅತ್ತಿವೇರಿ ಪಕ್ಷಿಧಾಮ, ಮುಂಡಗೋಡ", desc:"Serene wetland sanctuary attracting migratory birds.", descKn:"ವಲಸೆ ಹಕ್ಕಿಗಳನ್ನು ಆಕರ್ಷಿಸುವ ಶಾಂತ ಪಕ್ಷಿಧಾಮ.", map:"Attiveri Bird Sanctuary Mundgod Karnataka", kind:"lake", c1:"#0f766e", c2:"#2dd4bf", sun:"#fde047" },
-    { en:"Sangolli — Rayanna's Birthplace", kn:"ಸಂಗೊಳ್ಳಿ — ರಾಯಣ್ಣ ಹುಟ್ಟಿದ ಊರು", desc:"Proud heritage village & Shourya Bhoomi rock garden.", descKn:"ಕ್ರಾಂತಿವೀರ ಸಂಗೊಳ್ಳಿ ರಾಯಣ್ಣರ ಪುಣ್ಯಭೂಮಿ ಮತ್ತು ಶಿಲ್ಪವನ.", map:"Sangolli Bailhongal Belagavi Karnataka", kind:"fort", c1:"#7c2d12", c2:"#ea580c", sun:"#fef08a" },
-    { en:"Ulavi Channabasaveshwara Temple", kn:"ಉಳವಿ ಚೆನ್ನಬಸವೇಶ್ವರ ದೇವಸ್ಥಾನ, ಧಾರವಾಡ", desc:"Beloved spiritual landmark at Malamaddi, Dharwad.", descKn:"ಧಾರವಾಡದ ಮಾಳಮಡ್ಡಿಯ ಪ್ರಸಿದ್ಧ ಧಾರ್ಮಿಕ ಕ್ಷೇತ್ರ.", map:"Ulavi Channabasaveshwara Temple Malamaddi Dharwad Karnataka", kind:"temple", c1:"#581c87", c2:"#a855f7", sun:"#fde68a" },
-    { en:"Amminabhavi Jain Basadi", kn:"ಜೈನ ಬಸದಿ, ಅಮ್ಮಿನಬಾವಿ", desc:"Ancient stone architecture near Dharwad.", descKn:"ಧಾರವಾಡ ಸಮೀಪದ ಪ್ರಾಚೀನ ಶಿಲ್ಪಕಲೆಯ ಜೈನ ಬಸದಿ.", map:"Jain Basadi Amminabhavi Dharwad Karnataka", kind:"temple", c1:"#0c4a6e", c2:"#0284c7", sun:"#ffd21f" },
-    { en:"Kappatagudda Hills, Gadag", kn:"ಕಪ್ಪತಗುಡ್ಡ, ಗದಗ", desc:"Green monsoon hills & windmill ridges of North Karnataka.", descKn:"ಉತ್ತರ ಕರ್ನಾಟಕದ ಹಸಿರು ಬೆಟ್ಟಗಳು ಮತ್ತು ಪ್ರಕೃತಿ ಸೌಂದರ್ಯ.", map:"Kappatagudda Wildlife Sanctuary Gadag Karnataka", kind:"hills", c1:"#14532d", c2:"#22c55e", sun:"#fef08a" },
-    { en:"Bokyapur Lake, Garag", kn:"ಬೋಕ್ಯಾಪುರ ಕೆರೆ, ಗರಗ", desc:"Peaceful rural lake beside historic Garag village.", descKn:"ಗರಗ ಗ್ರಾಮದ ಬಳಿಯ ಶಾಂತ ಮತ್ತು ಸುಂದರ ಕೆರೆ.", map:"Bokyapur Lake Garag Dharwad", kind:"lake", c1:"#1d4ed8", c2:"#38bdf8", sun:"#fde047" },
-    { en:"Kalaghatagi Craft Heritage", kn:"ಕಲಘಟಗಿ ತೊಟ್ಟಿಲು, ಧಾರವಾಡ", desc:"Famous traditional painted wooden cradles of Dharwad.", descKn:"ಜಗತ್ಪ್ರಸಿದ್ಧ ಪಾರಂಪರಿಕ ಕಲಘಟಗಿ ತೊಟ್ಟಿಲು ಕಲೆ.", map:"Kalaghatagi Dharwad Karnataka", kind:"craft", c1:"#78350f", c2:"#d97706", sun:"#fde68a" },
-    { en:"Madalagatti Anjaneya Temple", kn:"ಮದಲಗಟ್ಟಿ ಆಂಜನೇಯ ದೇವಸ್ಥಾನ", desc:"Sacred riverside shrine near Hoovinahadagali.", descKn:"ತುಂಗಭದ್ರಾ ನದಿ ತೀರದ ಪವಿತ್ರ ಆಂಜನೇಯ ದೇವಸ್ಥಾನ.", map:"Madalagatti Anjaneya Temple Hoovinahadagali Karnataka", kind:"temple", c1:"#831843", c2:"#ec4899", sun:"#fef08a" },
-    { en:"PM SHRI School, Amargol (1865)", kn:"ಅಮರಗೋಳ ಸರ್ಕಾರಿ ಶಾಲೆ (1865)", desc:"160+ year heritage government school in Hubballi.", descKn:"ಹುಬ್ಬಳ್ಳಿಯ 160+ ವರ್ಷಗಳ ಐತಿಹಾಸಿಕ ಸರ್ಕಾರಿ ಶಾಲೆ.", map:"PM SHRI Govt Model Primary School Amargol Hubballi", kind:"school", c1:"#0a2540", c2:"#0b6fe0", sun:"#ffd21f" },
-    { en:"Sri Madivaleshwara Math, Garag", kn:"ಮಡಿವಾಳೇಶ್ವರ ಮಠ, ಗರಗ", desc:"Revered spiritual & cultural center in Dharwad.", descKn:"ಧಾರವಾಡ ಜಿಲ್ಲೆಯ ಗರಗದ ಪವಿತ್ರ ಮಡಿವಾಳೇಶ್ವರ ಮಠ.", map:"Madivaleshwara Math Garag Dharwad", kind:"temple", c1:"#312e81", c2:"#6366f1", sun:"#fde047" },
-    { en:"Lamington School, Hubballi", kn:"ಲ್ಯಾಮಿಂಗ್ಟನ್ ಶಾಲೆ, ಹುಬ್ಬಳ್ಳಿ", desc:"Iconic landmark school at the heart of Hubballi.", descKn:"ಹುಬ್ಬಳ್ಳಿಯ ಹೃದಯಭಾಗದ ಐತಿಹಾಸಿಕ ಲ್ಯಾಮಿಂಗ್ಟನ್ ಶಾಲೆ.", map:"Lamington School Hubballi", kind:"school", c1:"#064e3b", c2:"#10b981", sun:"#ffd21f" }
+    { en:"Parasgad Fort, Saundatti", kn:"ಪಾರಸಗಡ ಕೋಟೆ, ಸವದತ್ತಿ", desc:"Historic 10th-century hill fort near Saundatti.", descKn:"ಸವದತ್ತಿ ಬಳಿಯ ಹತ್ತನೇ ಶತಮಾನದ ಐತಿಹಾಸಿಕ ಕೋಟೆ.", map:"Parasgad Fort Saundatti Belagavi Karnataka", img:"assets/spots/fort.webp", kind:"fort", c1:"#1e3a8a", c2:"#3b82f6", sun:"#ffd21f" },
+    { en:"Attiveri Bird Sanctuary, Mundgod", kn:"ಅತ್ತಿವೇರಿ ಪಕ್ಷಿಧಾಮ, ಮುಂಡಗೋಡ", desc:"Serene wetland sanctuary attracting migratory birds.", descKn:"ವಲಸೆ ಹಕ್ಕಿಗಳನ್ನು ಆಕರ್ಷಿಸುವ ಶಾಂತ ಪಕ್ಷಿಧಾಮ.", map:"Attiveri Bird Sanctuary Mundgod Karnataka", img:"assets/spots/birds.webp", kind:"lake", c1:"#0f766e", c2:"#2dd4bf", sun:"#fde047" },
+    { en:"Sangolli — Rayanna's Birthplace", kn:"ಸಂಗೊಳ್ಳಿ — ರಾಯಣ್ಣ ಹುಟ್ಟಿದ ಊರು", desc:"Proud heritage village & Shourya Bhoomi rock garden.", descKn:"ಕ್ರಾಂತಿವೀರ ಸಂಗೊಳ್ಳಿ ರಾಯಣ್ಣರ ಪುಣ್ಯಭೂಮಿ ಮತ್ತು ಶಿಲ್ಪವನ.", map:"Sangolli Bailhongal Belagavi Karnataka", img:"assets/spots/fort.webp", kind:"fort", c1:"#7c2d12", c2:"#ea580c", sun:"#fef08a" },
+    { en:"Ulavi Channabasaveshwara Temple", kn:"ಉಳವಿ ಚೆನ್ನಬಸವೇಶ್ವರ ದೇವಸ್ಥಾನ, ಧಾರವಾಡ", desc:"Beloved spiritual landmark at Malamaddi, Dharwad.", descKn:"ಧಾರವಾಡದ ಮಾಳಮಡ್ಡಿಯ ಪ್ರಸಿದ್ಧ ಧಾರ್ಮಿಕ ಕ್ಷೇತ್ರ.", map:"Ulavi Channabasaveshwara Temple Malamaddi Dharwad Karnataka", img:"assets/spots/river.webp", kind:"temple", c1:"#581c87", c2:"#a855f7", sun:"#fde68a" },
+    { en:"Amminabhavi Jain Basadi", kn:"ಜೈನ ಬಸದಿ, ಅಮ್ಮಿನಬಾವಿ", desc:"Ancient stone architecture near Dharwad.", descKn:"ಧಾರವಾಡ ಸಮೀಪದ ಪ್ರಾಚೀನ ಶಿಲ್ಪಕಲೆಯ ಜೈನ ಬಸದಿ.", map:"Jain Basadi Amminabhavi Dharwad Karnataka", img:"assets/spots/temple.webp", kind:"temple", c1:"#0c4a6e", c2:"#0284c7", sun:"#ffd21f" },
+    { en:"Jog Falls, Shivamogga", kn:"ಜೋಗ ಜಲಪಾತ, ಶಿವಮೊಗ್ಗ", desc:"Pride of Karnataka — majestic monsoon waterfall!", descKn:"ಕರ್ನಾಟಕದ ಹೆಮ್ಮೆ — ಜೋಗ ಜಲಪಾತದ ಮಳೆಗಾಲದ ಸೌಂದರ್ಯ!", map:"Jog Falls Karnataka", img:"assets/spots/waterfall.webp", kind:"lake", c1:"#064e3b", c2:"#10b981", sun:"#fef08a" },
+    { en:"Kappatagudda Hills, Gadag", kn:"ಕಪ್ಪತಗುಡ್ಡ, ಗದಗ", desc:"Green monsoon hills & windmill ridges of North Karnataka.", descKn:"ಉತ್ತರ ಕರ್ನಾಟಕದ ಹಸಿರು ಬೆಟ್ಟಗಳು ಮತ್ತು ಪ್ರಕೃತಿ ಸೌಂದರ್ಯ.", map:"Kappatagudda Wildlife Sanctuary Gadag Karnataka", img:"assets/spots/hills.webp", kind:"hills", c1:"#14532d", c2:"#22c55e", sun:"#fef08a" },
+    { en:"Bokyapur Lake, Garag", kn:"ಬೋಕ್ಯಾಪುರ ಕೆರೆ, ಗರಗ", desc:"Peaceful rural lake beside historic Garag village.", descKn:"ಗರಗ ಗ್ರಾಮದ ಬಳಿಯ ಶಾಂತ ಮತ್ತು ಸುಂದರ ಕೆರೆ.", map:"Bokyapur Lake Garag Dharwad", img:"assets/spots/birds.webp", kind:"lake", c1:"#1d4ed8", c2:"#38bdf8", sun:"#fde047" },
+    { en:"Kalaghatagi Craft Heritage", kn:"ಕಲಘಟಗಿ ತೊಟ್ಟಿಲು, ಧಾರವಾಡ", desc:"Famous traditional painted wooden cradles of Dharwad.", descKn:"ಜಗತ್ಪ್ರಸಿದ್ಧ ಪಾರಂಪರಿಕ ಕಲಘಟಗಿ ತೊಟ್ಟಿಲು ಕಲೆ.", map:"Kalaghatagi Dharwad Karnataka", img:"assets/spots/cradle.webp", kind:"craft", c1:"#78350f", c2:"#d97706", sun:"#fde68a" },
+    { en:"Sri Madivaleshwara Math, Garag", kn:"ಮಡಿವಾಳೇಶ್ವರ ಮಠ, ಗರಗ", desc:"Revered spiritual & cultural center in Dharwad.", descKn:"ಧಾರವಾಡ ಜಿಲ್ಲೆಯ ಗರಗದ ಪವಿತ್ರ ಮಡಿವಾಳೇಶ್ವರ ಮಠ.", map:"Madivaleshwara Math Garag Dharwad", img:"assets/spots/temple.webp", kind:"temple", c1:"#312e81", c2:"#6366f1", sun:"#fde047" },
+    { en:"Madalagatti Anjaneya Temple", kn:"ಮದಲಗಟ್ಟಿ ಆಂಜನೇಯ ದೇವಸ್ಥಾನ", desc:"Sacred riverside shrine near Hoovinahadagali.", descKn:"ತುಂಗಭದ್ರಾ ನದಿ ತೀರದ ಪವಿತ್ರ ಆಂಜನೇಯ ದೇವಸ್ಥಾನ.", map:"Madalagatti Anjaneya Temple Hoovinahadagali Karnataka", img:"assets/spots/river.webp", kind:"temple", c1:"#831843", c2:"#ec4899", sun:"#fef08a" },
+    { en:"UK Nature Stay, Yellapur", kn:"UK Nature Stay, ಚಂದಗುಳಿ, ಯಲ್ಲಾಪುರ", desc:"Lush Western Ghats retreat & misty green hills.", descKn:"ಯಲ್ಲಾಪುರದ ಹಸಿರು ಪಶ್ಚಿಮ ಘಟ್ಟಗಳ ಪ್ರಕೃತಿ ತಾಣ.", map:"UK Nature Stay Chandguli Yellapur Karnataka", img:"assets/spots/hills.webp", kind:"hills", c1:"#064e3b", c2:"#10b981", sun:"#ffd21f" }
   ];
 
   /* Verified 2027 Holiday Dataset with Kannada names */
@@ -974,8 +974,11 @@
 
   function renderSpotlight(m){
     var spot = SPOTS[m];
-    var sc = document.getElementById("spotCanvas");
-    if (sc) drawSpotArtwork(sc.getContext("2d"), spot, 0, 0, sc.width, sc.height);
+    var img = document.getElementById("spotImg");
+    if (img){
+      img.src = spot.img;
+      img.alt = state.lang === "kn" ? spot.kn : spot.en;
+    }
     document.getElementById("spotName").textContent = state.lang === "kn" ? spot.kn : spot.en;
     document.getElementById("spotDesc").textContent = state.lang === "kn" ? spot.descKn : spot.desc;
     document.getElementById("spotMapLink").href = spotMapUrl(spot);
@@ -1181,7 +1184,7 @@
   }
 
   /* Canvas Renderer 1: Full Month A4 page (with Hubli-Dharwad Spotlight + QR below month title!) */
-  function renderMonthToCanvas(m, logoImg){
+  function renderMonthToCanvas(m, logoImg, spotImgEl){
     var canvas = document.createElement("canvas");
     var W = 1200, H = 1697;
     canvas.width = W; canvas.height = H;
@@ -1229,10 +1232,23 @@
 
     /* FULL-WIDTH WALL-CALENDAR HERO BANNER IMAGE (ABOVE month title!) */
     var sy = 146, sh = 300;
-    drawSpotArtwork(ctx, spot, 52, sy, W - 104, sh);
     ctx.save();
     roundRect(ctx, 52, sy, W - 104, sh, 20);
     ctx.clip();
+    if (spotImgEl && spotImgEl.naturalWidth){
+      var bw = W - 104, bh = sh;
+      var ir = spotImgEl.naturalWidth / spotImgEl.naturalHeight;
+      var br = bw / bh;
+      var dw, dh, dx, dy;
+      if (ir > br){
+        dh = bh; dw = bh * ir; dx = 52 - (dw - bw) / 2; dy = sy;
+      } else {
+        dw = bw; dh = bw / ir; dx = 52; dy = sy - (dh - bh) / 2;
+      }
+      ctx.drawImage(spotImgEl, dx, dy, dw, dh);
+    } else {
+      drawSpotArtwork(ctx, spot, 52, sy, W - 104, sh);
+    }
     var ov = ctx.createLinearGradient(0, sy + sh * 0.35, 0, sy + sh);
     ov.addColorStop(0, "rgba(6,24,43,0.02)");
     ov.addColorStop(1, "rgba(6,24,43,0.86)");
@@ -1557,18 +1573,32 @@
     return (s || "rashi-tech-solutions").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "calendar";
   }
 
+  function loadImg(src, cb){
+    var img = new Image();
+    img.crossOrigin = "anonymous";
+    img.onload = function(){ cb(img); };
+    img.onerror = function(){ cb(null); };
+    img.src = src;
+  }
+
   /* Smart PNG Download (picks active tab!) */
   function downloadActivePNG(){
     loadLogoImage(function(logoImg){
-      var canvas = state.view === "year"
-        ? renderSinglePageYearCanvas(logoImg)
-        : renderMonthToCanvas(state.month, logoImg);
-      var a = document.createElement("a");
-      a.href = canvas.toDataURL("image/png");
-      a.download = state.view === "year"
-        ? "2027-calendar-" + slugify(state.brand.name) + "-single-page.png"
-        : "2027-" + MONTHS_EN[state.month].toLowerCase() + "-" + slugify(state.brand.name) + ".png";
-      a.click();
+      function emit(canvas){
+        var a = document.createElement("a");
+        a.href = canvas.toDataURL("image/png");
+        a.download = state.view === "year"
+          ? "2027-calendar-" + slugify(state.brand.name) + "-single-page.png"
+          : "2027-" + MONTHS_EN[state.month].toLowerCase() + "-" + slugify(state.brand.name) + ".png";
+        a.click();
+      }
+      if (state.view === "year"){
+        emit(renderSinglePageYearCanvas(logoImg));
+      } else {
+        loadImg(SPOTS[state.month].img, function(spotImgEl){
+          emit(renderMonthToCanvas(state.month, logoImg, spotImgEl));
+        });
+      }
     });
   }
 
@@ -1597,18 +1627,30 @@
         }, 20);
       } else {
         var m = 0;
+        var cache = {};
         function nextPage(){
           status.textContent = (state.lang === "kn" ? "PDF ರಚಿಸಲಾಗುತ್ತಿದೆ (" : "Generating PDF (") + (m + 1) + "/12)...";
-          var canvas = renderMonthToCanvas(m, logoImg);
-          if (m > 0) pdf.addPage("a4", "portrait");
-          pdf.addImage(canvas.toDataURL("image/jpeg", 0.9), "JPEG", 0, 0, 210, 297, undefined, "FAST");
-          m++;
-          if (m < 12){ setTimeout(nextPage, 20); }
-          else {
-            pdf.save("2027-calendar-" + slugify(state.brand.name) + "-12-months.pdf");
-            status.textContent = state.lang === "kn" ? "12 ತಿಂಗಳ PDF ಡೌನ್‌ಲೋಡ್ ಆಗಿದೆ!" : "Downloaded 12-month PDF!";
-            b1.disabled = false; b2.disabled = false;
-            setTimeout(function(){ status.textContent = ""; }, 4000);
+          var src = SPOTS[m].img;
+          function drawWith(spotImgEl){
+            var canvas = renderMonthToCanvas(m, logoImg, spotImgEl);
+            if (m > 0) pdf.addPage("a4", "portrait");
+            pdf.addImage(canvas.toDataURL("image/jpeg", 0.9), "JPEG", 0, 0, 210, 297, undefined, "FAST");
+            m++;
+            if (m < 12){ setTimeout(nextPage, 15); }
+            else {
+              pdf.save("2027-calendar-" + slugify(state.brand.name) + "-12-months.pdf");
+              status.textContent = state.lang === "kn" ? "12 ತಿಂಗಳ PDF ಡೌನ್‌ಲೋಡ್ ಆಗಿದೆ!" : "Downloaded 12-month PDF!";
+              b1.disabled = false; b2.disabled = false;
+              setTimeout(function(){ status.textContent = ""; }, 4000);
+            }
+          }
+          if (cache[src] !== undefined){
+            drawWith(cache[src]);
+          } else {
+            loadImg(src, function(el){
+              cache[src] = el;
+              drawWith(el);
+            });
           }
         }
         setTimeout(nextPage, 20);
