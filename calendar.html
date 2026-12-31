@@ -437,6 +437,22 @@
     object-fit:contain;
     object-position:center;
   }
+  body.uk-mode .vip-banner{
+    background:linear-gradient(90deg,#022c22,#065f46 55%,#022c22);
+    border-bottom:2px solid #fbbf24;
+    color:#ecfdf5;
+  }
+  body.uk-mode .vip-banner strong{color:#fbbf24}
+  body.uk-mode .vip-banner span.vip-credit{color:#a7f3d0}
+  body.uk-mode .view-toggle button.vip-tab{
+    background:rgba(6,78,59,.1);
+    color:#064e3b;
+  }
+  body.uk-mode .view-toggle button.vip-tab.active{
+    background:linear-gradient(135deg,#064e3b,#059669);
+    color:#fbbf24;
+    box-shadow:0 0 0 1.5px #fbbf24 inset;
+  }
 </style>
 </head>
 <body>
@@ -817,7 +833,10 @@
   var _urlParams = new URLSearchParams(window.location.search || "");
   var _edKey = ((_urlParams.get("key") || _urlParams.get("edition") || "").trim().toLowerCase());
   var IS_HH_EDITION = (_edKey === "hubballihunters" || _edKey === "hublihunters" || _edKey === "hh");
+  var IS_UK_EDITION = (_edKey === "uknaturestay" || _edKey === "uknature" || _edKey === "uk");
+  var IS_VIP_EDITION = IS_HH_EDITION || IS_UK_EDITION;
   var HH_URL = "https://hubballihunters.in/";
+  var UK_URL = "https://uknaturestay.com/";
 
   var HH_LOGO_SVG = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">' +
@@ -891,6 +910,21 @@
     return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
   }
 
+  var UK_SPOTS = [
+    { en:"Aerial View of UK Nature Stay", kn:"UK Nature Stay ವಿಹಂಗಮ ನೋಟ", desc:"Nestled in the lush green hills of Chandguli, Yellapur.", descKn:"ಯಲ್ಲಾಪುರದ ಚಂದಗುಳಿಯ ಹಸಿರು ಬೆಟ್ಟಗಳ ನಡುವಿನ ತಾಣ.", img:"assets/uk/uk-01.webp" },
+    { en:"Jungle Adventure Zone", kn:"ಜಂಗಲ್ ಅಡ್ವೆಂಚರ್ ವಲಯ", desc:"Zipline, sky cycling, Burma bridge & outdoor thrills.", descKn:"ಜಿಪ್‌ಲೈನ್, ಸ್ಕೈ ಸೈಕ್ಲಿಂಗ್, ಬರ್ಮಾ ಬ್ರಿಡ್ಜ್ ಸಾಹಸ ಚಟುವಟಿಕೆಗಳು.", img:"assets/uk/uk-02.webp" },
+    { en:"Eco-Friendly Resort Stay", kn:"ಪರಿಸರ ಸ್ನೇಹಿ ರೆಸಾರ್ಟ್", desc:"Peaceful rooms surrounded by Western Ghats greenery.", descKn:"ಪಶ್ಚಿಮ ಘಟ್ಟಗಳ ಹಸಿರಿನ ನಡುವೆ ಶಾಂತಿಯುತ ವಾಸ್ತವ್ಯ.", img:"assets/uk/uk-03.webp" },
+    { en:"Green Canopy Retreat", kn:"ಹಸಿರು ಪ್ರಕೃತಿಯ ಮಡಿಲಲ್ಲಿ", desc:"Wake up to misty mornings and fresh forest air.", descKn:"ಮಂಜಿನ ಬೆಳಿಗ್ಗೆ ಮತ್ತು ತಾಜಾ ಕಾಡಿನ ಗಾಳಿಯ ಆಹ್ಲಾದ.", img:"assets/uk/uk-04.webp" },
+    { en:"Bird's-Eye Forest Panorama", kn:"ಕಾಡಿನ ವಿಹಂಗಮ ದೃಶ್ಯ", desc:"Surrounded by plantations, hills & natural streams.", descKn:"ತೋಟಗಳು, ಬೆಟ್ಟಗಳು ಮತ್ತು ನೈಸರ್ಗಿಕ ಹಳ್ಳದ ಸೌಂದರ್ಯ.", img:"assets/uk/uk-05.webp" },
+    { en:"Cozy Family & Group Stays", kn:"ಕುಟುಂಬ ಮತ್ತು ಗುಂಪು ವಾಸ್ತವ್ಯ", desc:"Ideal for family trips, corporate outings & school tours.", descKn:"ಕುಟುಂಬ ಪ್ರವಾಸ, ಕಾರ್ಪೊರೇಟ್ ಮತ್ತು ಶಾಲಾ ಟೂರ್‌ಗಳಿಗೆ ಸೂಕ್ತ.", img:"assets/uk/uk-06.webp" },
+    { en:"Relaxing Nature Ambience", kn:"ಶಾಂತಿಯುತ ಪ್ರಕೃತಿ ವಾತಾವರಣ", desc:"Unwind away from city rush in serene Uttara Kannada.", descKn:"ನಗರದ ಗದ್ದಲದಿಂದ ದೂರ ಉತ್ತರ ಕನ್ನಡದ ಶಾಂತ ತಾಣ.", img:"assets/uk/uk-07.webp" },
+    { en:"Yellapur Valley Aerial", kn:"ಯಲ್ಲಾಪುರ ಕಣಿವೆಯ ಸೌಂದರ್ಯ", desc:"Easy base to explore Magod Falls & Vibhuti Falls.", descKn:"ಮಾಗೋಡು ಮತ್ತು ವಿಭೂತಿ ಜಲಪಾತಗಳ ಸಮೀಪದ ತಾಣ.", img:"assets/uk/uk-08.webp" },
+    { en:"Nature Trails & Walks", kn:"ಪ್ರಕೃತಿ ನಡಿಗೆ ಹಾದಿಗಳು", desc:"Scenic morning walks & tranquil green corners.", descKn:"ಬೆಳಗಿನ ಪ್ರಕೃತಿ ನಡಿಗೆ ಮತ್ತು ಹಸಿರು ತಾಣಗಳು.", img:"assets/uk/uk-09.webp" },
+    { en:"Champaka Block Retreat", kn:"ಚಂಪಕ ಬ್ಲಾಕ್ ವಾಸ್ತವ್ಯ", desc:"Spacious, comfortable rooms with natural views.", descKn:"ಪ್ರಕೃತಿ ನೋಟವಿರುವ ವಿಶಾಲ ಮತ್ತು ಆರಾಮದಾಯಕ ಕೊಠಡಿಗಳು.", img:"assets/uk/uk-10.webp" },
+    { en:"Monsoon Hills & Mist", kn:"ಮಳೆಗಾಲದ ಮಂಜಿನ ಬೆಟ್ಟಗಳು", desc:"Experience the magic of Yellapur during rains.", descKn:"ಮಳೆಗಾಲದಲ್ಲಿ ಯಲ್ಲಾಪುರದ ಸೌಂದರ್ಯದ ಅನುಭವ.", img:"assets/uk/uk-11.webp" },
+    { en:"Year-Round Nature Getaway", kn:"ವರ್ಷವಿಡೀ ಪ್ರಕೃತಿ ಪ್ರವಾಸ", desc:"Swimming pool, campfire & homely local cuisine.", descKn:"ಸ್ವಿಮ್ಮಿಂಗ್ ಪೂಲ್, ಕ್ಯಾಂಪ್‌ಫೈರ್ ಮತ್ತು ಮನೆ ಊಟದ ಸವಿ.", img:"assets/uk/uk-12.webp" }
+  ];
+
   var DEFAULT_BRAND = IS_HH_EDITION ? {
     name: "Hubballi Hunters",
     tagline: "ಹುಬ್ಬಳ್ಳಿ ಹಂಟರ್ಸ್ · Golden Horse Cinema · Horror Comedy",
@@ -898,6 +932,13 @@
     website: "hubballihunters.in",
     logoSrc: HH_LOGO_SVG,
     themeKey: "maroon"
+  } : IS_UK_EDITION ? {
+    name: "UK Nature Stay",
+    tagline: "Eco Resort · Chandguli, Yellapur · Near Magod & Vibhuti Falls",
+    phone: "+91 94495 67673",
+    website: "uknaturestay.com",
+    logoSrc: "assets/uk/logo.png",
+    themeKey: "emerald"
   } : {
     name: "Rashi Tech Solutions",
     tagline: "Websites · SEO · Local Online Setup · Hubli",
@@ -923,12 +964,28 @@
         sun: _gl.g
       };
     }
+  } else if (IS_UK_EDITION){
+    for (var _ui = 0; _ui < 12; _ui++){
+      var _us = UK_SPOTS[_ui];
+      SPOTS[_ui] = {
+        en: _us.en,
+        kn: _us.kn,
+        desc: _us.desc,
+        descKn: _us.descKn,
+        map: "UK Nature Stay Chandguli Yellapur Karnataka",
+        img: _us.img,
+        kind: "hills",
+        c1: "#064e3b",
+        c2: "#10b981",
+        sun: "#fbbf24"
+      };
+    }
   }
 
   var state = {
     month: 0,
     filter: "all",
-    view: IS_HH_EDITION ? "deck" : "month", /* "deck" (3D Desk Flip) unlocked ONLY with ?key=hubballihunters */
+    view: IS_VIP_EDITION ? "deck" : "month", /* "deck" (3D Desk Flip) unlocked ONLY with special ?key= links */
     lang: "en",
     showSatBank: true,
     brand: Object.assign({}, DEFAULT_BRAND),
@@ -1182,7 +1239,7 @@
     document.getElementById("fRh").textContent = kn ? "ಹಬ್ಬಗಳು" : "Festivals";
     document.getElementById("viewMonthBtn").textContent = kn ? "12 ತಿಂಗಳು" : "12 Months";
     var _deckBtn = document.getElementById("viewDeckBtn");
-    if (IS_HH_EDITION){
+    if (IS_VIP_EDITION){
       _deckBtn.style.display = "";
       _deckBtn.classList.add("vip-tab");
       _deckBtn.textContent = kn ? "★ 3D ಡೆಸ್ಕ್" : "★ 3D Desk Flip";
@@ -1196,10 +1253,12 @@
     document.getElementById("sideHeading").textContent = kn ? "ಈ ತಿಂಗಳ ರಜೆಗಳು" : "Holidays This Month";
     document.getElementById("spotKicker").textContent = IS_HH_EDITION
       ? (kn ? "ಹುಬ್ಬಳ್ಳಿ ಹಂಟರ್ಸ್ · ಚಿತ್ರದ ಝಲಕ್" : "Hubballi Hunters · Film Promo Glimpse")
-      : (kn ? "ಹುಬ್ಬಳ್ಳಿ-ಧಾರವಾಡ · ಈ ತಿಂಗಳ ಸ್ಥಳ" : "Explore Hubli-Dharwad · Place of the Month");
-    document.getElementById("spotMapLink").textContent = IS_HH_EDITION ? (kn ? "ಅಧಿಕೃತ ವೆಬ್‌ಸೈಟ್ →" : "Official Site →") : (kn ? "ನಕ್ಷೆಯಲ್ಲಿ ತೆರೆಯಿರಿ →" : "Open in Maps →");
+      : IS_UK_EDITION
+        ? (kn ? "UK Nature Stay · ಯಲ್ಲಾಪುರ ರೆಸಾರ್ಟ್" : "UK Nature Stay · Yellapur Eco Resort")
+        : (kn ? "ಹುಬ್ಬಳ್ಳಿ-ಧಾರವಾಡ · ಈ ತಿಂಗಳ ಸ್ಥಳ" : "Explore Hubli-Dharwad · Place of the Month");
+    document.getElementById("spotMapLink").textContent = (IS_HH_EDITION || IS_UK_EDITION) ? (kn ? "ಅಧಿಕೃತ ವೆಬ್‌ಸೈಟ್ →" : "Official Site →") : (kn ? "ನಕ್ಷೆಯಲ್ಲಿ ತೆರೆಯಿರಿ →" : "Open in Maps →");
     document.getElementById("spotAllLink").textContent = kn ? "ಎಲ್ಲಾ 63 ಸ್ಥಳಗಳು" : "All 63 Spots";
-    document.getElementById("spotQrCap").textContent = IS_HH_EDITION ? (kn ? "ಚಿತ್ರದ ಲಿಂಕ್" : "Scan Film") : (kn ? "ಸ್ಕ್ಯಾನ್ ಮಾಡಿ" : "Scan Place");
+    document.getElementById("spotQrCap").textContent = IS_HH_EDITION ? (kn ? "ಚಿತ್ರದ ಲಿಂಕ್" : "Scan Film") : IS_UK_EDITION ? (kn ? "ಬುಕ್ ಮಾಡಿ" : "Book Stay") : (kn ? "ಸ್ಕ್ಯಾನ್ ಮಾಡಿ" : "Scan Place");
     document.getElementById("lgCentral").textContent = kn ? "ಕೇಂದ್ರ ಸರ್ಕಾರ (ಗೆಜೆಟೆಡ್)" : "Central Govt (Gazetted)";
     document.getElementById("lgKa").textContent = kn ? "ಕರ್ನಾಟಕ ಸರ್ಕಾರ (ಸಾರ್ವತ್ರಿಕ)" : "Karnataka Govt (General)";
     document.getElementById("lgBank").textContent = kn ? "ಬ್ಯಾಂಕ್ ರಜೆ (2/4ನೇ ಶನಿವಾರ)" : "Bank Holiday (incl. 2nd/4th Sat)";
@@ -1290,6 +1349,15 @@
       if (qrWrap) qrWrap.style.display = "";
       var sqHh = document.getElementById("spotQr");
       if (sqHh) drawQrOnCanvas(sqHh, HH_URL, "#6b1026");
+    } else if (IS_UK_EDITION){
+      if (kickerEl) kickerEl.textContent = kn ? "UK Nature Stay · ಯಲ್ಲಾಪುರ ರೆಸಾರ್ಟ್" : "UK Nature Stay · Yellapur Eco Resort";
+      document.getElementById("spotName").textContent = kn ? spot.kn : spot.en;
+      document.getElementById("spotDesc").textContent = kn ? spot.descKn : spot.desc;
+      if (mapLink){ mapLink.href = UK_URL; mapLink.textContent = kn ? "ಅಧಿಕೃತ ವೆಬ್‌ಸೈಟ್ →" : "Official Site →"; mapLink.style.display = ""; }
+      if (allLink) allLink.style.display = "none";
+      if (qrWrap) qrWrap.style.display = "";
+      var sqUk = document.getElementById("spotQr");
+      if (sqUk) drawQrOnCanvas(sqUk, UK_URL, "#064e3b");
     } else {
       if (kickerEl) kickerEl.textContent = kn ? "ಹುಬ್ಬಳ್ಳಿ-ಧಾರವಾಡ · ಈ ತಿಂಗಳ ಸ್ಥಳ" : "Explore Hubli-Dharwad · Place of the Month";
       document.getElementById("spotName").textContent = kn ? spot.kn : spot.en;
@@ -1513,7 +1581,7 @@
     var custom = hasCustomPhoto(m);
     var heroSrc = monthBannerSrc(m);
     var heroAlt = custom ? (state.brand.name + " - " + ms[m] + " 2027") : (state.lang === "kn" ? spot.kn : spot.en);
-    var heroKicker = custom ? (ms[m].toUpperCase() + " 2027") : (IS_HH_EDITION ? (state.lang === "kn" ? "ಹುಬ್ಬಳ್ಳಿ ಹಂಟರ್ಸ್ · ಚಿತ್ರದ ಝಲಕ್" : "FILM PROMO · HUBBALLI HUNTERS") : (state.lang === "kn" ? "ಹುಬ್ಬಳ್ಳಿ-ಧಾರವಾಡ" : "HUBLI-DHARWAD"));
+    var heroKicker = custom ? (ms[m].toUpperCase() + " 2027") : (IS_HH_EDITION ? (state.lang === "kn" ? "ಹುಬ್ಬಳ್ಳಿ ಹಂಟರ್ಸ್ · ಚಿತ್ರದ ಝಲಕ್" : "FILM PROMO · HUBBALLI HUNTERS") : IS_UK_EDITION ? (state.lang === "kn" ? "ಯಲ್ಲಾಪುರ · ಉತ್ತರ ಕನ್ನಡ" : "YELLAPUR · ECO RESORT") : (state.lang === "kn" ? "ಹುಬ್ಬಳ್ಳಿ-ಧಾರವಾಡ" : "HUBLI-DHARWAD"));
     var heroTitle = custom ? state.brand.name : (state.lang === "kn" ? spot.kn : spot.en);
 
     return '<div class="dp-hero">' +
@@ -1602,7 +1670,7 @@
   }
 
   function setView(v){
-    if (v === "deck" && !IS_HH_EDITION) v = "month";
+    if (v === "deck" && !IS_VIP_EDITION) v = "month";
     state.view = v;
     document.getElementById("monthView").style.display = v === "month" ? "grid" : "none";
     document.getElementById("deckView").style.display = v === "deck" ? "block" : "none";
@@ -1713,7 +1781,7 @@
     } else {
       ctx.fillStyle = t.highlight;
       ctx.font = "900 15px Archivo, 'Noto Sans Kannada', Arial, sans-serif";
-      ctx.fillText(IS_HH_EDITION ? (state.lang === "kn" ? "ಹುಬ್ಬಳ್ಳಿ ಹಂಟರ್ಸ್ · ಚಿತ್ರದ ಝಲಕ್" : "HUBBALLI HUNTERS · FILM PROMO GLIMPSE") : (state.lang === "kn" ? "ಹುಬ್ಬಳ್ಳಿ-ಧಾರವಾಡ · ಈ ತಿಂಗಳ ಸ್ಥಳ" : "EXPLORE HUBLI-DHARWAD · PLACE OF THE MONTH"), 82, sy + sh - 78);
+      ctx.fillText(IS_HH_EDITION ? (state.lang === "kn" ? "ಹುಬ್ಬಳ್ಳಿ ಹಂಟರ್ಸ್ · ಚಿತ್ರದ ಝಲಕ್" : "HUBBALLI HUNTERS · FILM PROMO GLIMPSE") : IS_UK_EDITION ? (state.lang === "kn" ? "UK NATURE STAY · ಯಲ್ಲಾಪುರ ರೆಸಾರ್ಟ್" : "UK NATURE STAY · YELLAPUR ECO RESORT") : (state.lang === "kn" ? "ಹುಬ್ಬಳ್ಳಿ-ಧಾರವಾಡ · ಈ ತಿಂಗಳ ಸ್ಥಳ" : "EXPLORE HUBLI-DHARWAD · PLACE OF THE MONTH"), 82, sy + sh - 78);
       ctx.fillStyle = "#ffffff";
       ctx.font = "900 32px Archivo, 'Noto Sans Kannada', Arial, sans-serif";
       ctx.fillText(state.lang === "kn" ? spot.kn : spot.en, 82, sy + sh - 44);
@@ -1723,7 +1791,7 @@
 
       var sqC = document.createElement("canvas");
       sqC.width = 96; sqC.height = 96;
-      drawQrOnCanvas(sqC, IS_HH_EDITION ? HH_URL : OTTAM_URL, IS_HH_EDITION ? "#6b1026" : "#0a2540");
+      drawQrOnCanvas(sqC, IS_HH_EDITION ? HH_URL : IS_UK_EDITION ? UK_URL : OTTAM_URL, IS_HH_EDITION ? "#6b1026" : IS_UK_EDITION ? "#064e3b" : "#0a2540");
       ctx.fillStyle = "#ffffff";
       roundRect(ctx, W - 180, sy + sh - 122, 102, 102, 12);
       ctx.fill();
@@ -2396,6 +2464,19 @@
     if (rb) rb.textContent = "Reset to Hubballi Hunters Edition";
     document.querySelectorAll(".swatch[data-theme]").forEach(function(s){
       s.classList.toggle("active", s.getAttribute("data-theme") === "maroon");
+    });
+  } else if (IS_UK_EDITION){
+    document.body.classList.add("uk-mode");
+    document.title = "UK Nature Stay · Special 2027 3D Calendar | Rashi Tech Solutions";
+    var vbUk = document.getElementById("vipBanner");
+    if (vbUk){
+      vbUk.innerHTML = '<span>★ <strong>UK NATURE STAY · SPECIAL 2027 3D EDITION</strong> &nbsp;|&nbsp; Yellapur Eco Resort · Official Client Edition</span><span class="vip-credit">Crafted by Rashi Tech Solutions · uknaturestay.com</span>';
+      vbUk.style.display = "flex";
+    }
+    var rbUk = document.getElementById("btnResetBrand");
+    if (rbUk) rbUk.textContent = "Reset to UK Nature Stay Edition";
+    document.querySelectorAll(".swatch[data-theme]").forEach(function(s){
+      s.classList.toggle("active", s.getAttribute("data-theme") === "emerald");
     });
   }
 
