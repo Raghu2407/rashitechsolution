@@ -351,6 +351,35 @@
     .builder-foot .actions-grid .btn{width:100%;white-space:normal;text-align:center}
   }
 
+  /* ---------- Optional 12 Custom Monthly Photos ---------- */
+  .cp-wrap{padding:16px 22px 20px;border-top:1px solid var(--line);background:#f9fcff;min-width:0}
+  .cp-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+  .cp-head h3{margin:0;font-size:15.5px;color:var(--primary)}
+  .cp-head p{margin:2px 0 0;font-size:12px;color:var(--muted);font-weight:600}
+  .cp-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .cp-bulk-label{display:inline-flex;align-items:center;gap:6px;background:var(--accent);color:#fff;font-size:12.5px;font-weight:800;padding:8px 14px;border-radius:999px;cursor:pointer;white-space:nowrap}
+  .cp-bulk-label:hover{background:#095fc2}
+  .cp-bulk-label input{display:none}
+  .cp-clear-btn{border:1.5px solid var(--line);background:#fff;color:var(--muted);font-family:inherit;font-size:12px;font-weight:800;padding:7px 12px;border-radius:999px;cursor:pointer;white-space:nowrap}
+  .cp-clear-btn:hover{border-color:#dc2626;color:#dc2626}
+  .cp-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+  .cp-slot{position:relative;border:1.5px dashed rgba(11,111,224,.35);border-radius:12px;background:#fff;aspect-ratio:16 / 11;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;min-width:0;text-align:center;padding:4px;transition:border-color .15s ease}
+  .cp-slot:hover{border-color:var(--accent)}
+  .cp-slot.has-img{border-style:solid;border-color:var(--accent);padding:0}
+  .cp-slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  .cp-slot span{font-size:11px;font-weight:900;color:var(--primary);position:relative;z-index:2}
+  .cp-slot small{font-size:9.5px;font-weight:700;color:var(--muted);position:relative;z-index:2}
+  .cp-slot.has-img span{position:absolute;left:4px;bottom:4px;background:rgba(6,24,43,.8);color:#fff;font-size:9.5px;padding:2px 6px;border-radius:6px}
+  .cp-slot.has-img small{display:none}
+  .cp-slot input{display:none}
+  .cp-rm{position:absolute;top:4px;right:4px;z-index:4;width:20px;height:20px;border-radius:50%;border:0;background:rgba(220,38,38,.92);color:#fff;font-size:12px;font-weight:900;line-height:1;cursor:pointer;display:none;place-items:center;padding:0}
+  .cp-slot.has-img .cp-rm{display:grid}
+  @media(max-width:900px){.cp-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+  @media(max-width:600px){
+    .cp-wrap{padding:14px 16px 18px}
+    .cp-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  }
+
   /* ---------- Long weekends & Promo ---------- */
   .extra-grid{margin-top:22px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
   .info-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px 20px;box-shadow:0 8px 24px rgba(6,24,43,.05);min-width:0}
@@ -573,6 +602,22 @@
         </div>
       </div>
     </div>
+    <div class="cp-wrap" id="customPhotosWrap">
+      <div class="cp-head">
+        <div>
+          <h3>Optional: Add 12 Custom Monthly Photos (Jan–Dec)</h3>
+          <p>Perfect for movie teams (like Hubballi Hunters!), shops, or families — upload 12 different photos to replace the default Hubli-Dharwad banners. 100% private in your browser.</p>
+        </div>
+        <div class="cp-actions">
+          <label class="cp-bulk-label">
+            <input type="file" id="inpBulkPhotos" accept="image/*" multiple />
+            + Select up to 12 Photos
+          </label>
+          <button type="button" class="cp-clear-btn" id="btnClearPhotos">Clear Photos</button>
+        </div>
+      </div>
+      <div class="cp-grid" id="cpGrid" aria-label="Monthly custom photo slots"></div>
+    </div>
     <div class="builder-foot">
       <span class="privacy-note">100% private — your logo stays in your browser and is never uploaded to any server.</span>
       <div class="actions-grid">
@@ -731,11 +776,14 @@
   var state = {
     month: 0,
     filter: "all",
-    view: "month", /* "month" (12 Months tab) or "year" (Single Page tab) */
+    view: "month", /* "month" (12 Months), "deck" (3D Desk Flip), or "year" (Single Page) */
     lang: "en",
     showSatBank: true,
-    brand: Object.assign({}, DEFAULT_BRAND)
+    brand: Object.assign({}, DEFAULT_BRAND),
+    customPhotos: [null,null,null,null,null,null,null,null,null,null,null,null]
   };
+  function hasCustomPhoto(m){ return Boolean(state.customPhotos && state.customPhotos[m]); }
+  function monthBannerSrc(m){ return hasCustomPhoto(m) ? state.customPhotos[m] : SPOTS[m].img; }
 
   /* Helpers */
   function pad(n){ return n < 10 ? "0" + n : String(n); }
@@ -1053,16 +1101,35 @@
 
   function renderSpotlight(m){
     var spot = SPOTS[m];
+    var custom = hasCustomPhoto(m);
+    var ms = getMonths();
+    var kn = state.lang === "kn";
     var img = document.getElementById("spotImg");
     if (img){
-      img.src = spot.img;
-      img.alt = state.lang === "kn" ? spot.kn : spot.en;
+      img.src = monthBannerSrc(m);
+      img.alt = custom ? (state.brand.name + " - " + ms[m] + " 2027") : (kn ? spot.kn : spot.en);
     }
-    document.getElementById("spotName").textContent = state.lang === "kn" ? spot.kn : spot.en;
-    document.getElementById("spotDesc").textContent = state.lang === "kn" ? spot.descKn : spot.desc;
-    document.getElementById("spotMapLink").href = spotMapUrl(spot);
-    var sq = document.getElementById("spotQr");
-    if (sq) drawQrOnCanvas(sq, OTTAM_URL, "#0a2540");
+    var kickerEl = document.getElementById("spotKicker");
+    var mapLink = document.getElementById("spotMapLink");
+    var allLink = document.getElementById("spotAllLink");
+    var qrWrap = document.querySelector(".spot-qr-wrap");
+    if (custom){
+      if (kickerEl) kickerEl.textContent = kn ? "ನಿಮ್ಮ ಕಸ್ಟಮ್ ಫೋಟೋ · " + ms[m] + " 2027" : "CUSTOM PHOTO · " + ms[m].toUpperCase() + " 2027";
+      document.getElementById("spotName").textContent = state.brand.name;
+      document.getElementById("spotDesc").textContent = state.brand.tagline || (kn ? "ಕಸ್ಟಮ್ ಕ್ಯಾಲೆಂಡರ್ 2027" : "Custom 2027 Calendar");
+      if (mapLink) mapLink.style.display = "none";
+      if (allLink) allLink.style.display = "none";
+      if (qrWrap) qrWrap.style.display = "none";
+    } else {
+      if (kickerEl) kickerEl.textContent = kn ? "ಹುಬ್ಬಳ್ಳಿ-ಧಾರವಾಡ · ಈ ತಿಂಗಳ ಸ್ಥಳ" : "Explore Hubli-Dharwad · Place of the Month";
+      document.getElementById("spotName").textContent = kn ? spot.kn : spot.en;
+      document.getElementById("spotDesc").textContent = kn ? spot.descKn : spot.desc;
+      if (mapLink){ mapLink.href = spotMapUrl(spot); mapLink.style.display = ""; }
+      if (allLink) allLink.style.display = "";
+      if (qrWrap) qrWrap.style.display = "";
+      var sq = document.getElementById("spotQr");
+      if (sq) drawQrOnCanvas(sq, OTTAM_URL, "#0a2540");
+    }
   }
 
   function renderMonth(){
@@ -1273,10 +1340,16 @@
       ? mh.slice(0, 4).join(" &nbsp;·&nbsp; ")
       : (state.lang === "kn" ? "ಈ ಫಿಲ್ಟರ್‌ನಲ್ಲಿ ರಜೆಗಳಿಲ್ಲ." : "No holidays in this filter.");
 
+    var custom = hasCustomPhoto(m);
+    var heroSrc = monthBannerSrc(m);
+    var heroAlt = custom ? (state.brand.name + " - " + ms[m] + " 2027") : (state.lang === "kn" ? spot.kn : spot.en);
+    var heroKicker = custom ? (ms[m].toUpperCase() + " 2027") : (state.lang === "kn" ? "ಹುಬ್ಬಳ್ಳಿ-ಧಾರವಾಡ" : "HUBLI-DHARWAD");
+    var heroTitle = custom ? state.brand.name : (state.lang === "kn" ? spot.kn : spot.en);
+
     return '<div class="dp-hero">' +
-      '<img src="' + spot.img + '" alt="' + (state.lang === "kn" ? spot.kn : spot.en) + '" />' +
+      '<img src="' + heroSrc + '" alt="' + heroAlt + '" />' +
       '<div class="dp-hero-ov">' +
-        '<div><small>' + (state.lang === "kn" ? "ಹುಬ್ಬಳ್ಳಿ-ಧಾರವಾಡ" : "HUBLI-DHARWAD") + '</small><strong>' + (state.lang === "kn" ? spot.kn : spot.en) + '</strong></div>' +
+        '<div><small>' + heroKicker + '</small><strong>' + heroTitle + '</strong></div>' +
         '<div class="dp-logo"><img src="' + state.brand.logoSrc + '" alt="" /></div>' +
       '</div>' +
     '</div>' +
@@ -1353,6 +1426,7 @@
     applyLanguageUI();
     renderBrand();
     renderMonth();
+    if (typeof renderCustomPhotoSlots === "function") renderCustomPhotoSlots();
     if (state.view === "deck") renderDeck();
     if (state.view === "year") renderYear();
   }
@@ -1442,24 +1516,37 @@
     ctx.fillStyle = ov;
     ctx.fillRect(52, sy, W - 104, sh);
 
+    var isCustom = hasCustomPhoto(m);
     ctx.textAlign = "left";
-    ctx.fillStyle = t.highlight;
-    ctx.font = "900 15px Archivo, 'Noto Sans Kannada', Arial, sans-serif";
-    ctx.fillText(state.lang === "kn" ? "ಹುಬ್ಬಳ್ಳಿ-ಧಾರವಾಡ · ಈ ತಿಂಗಳ ಸ್ಥಳ" : "EXPLORE HUBLI-DHARWAD · PLACE OF THE MONTH", 82, sy + sh - 78);
-    ctx.fillStyle = "#ffffff";
-    ctx.font = "900 32px Archivo, 'Noto Sans Kannada', Arial, sans-serif";
-    ctx.fillText(state.lang === "kn" ? spot.kn : spot.en, 82, sy + sh - 44);
-    ctx.fillStyle = "#dbe9f6";
-    ctx.font = "600 18px Archivo, 'Noto Sans Kannada', Arial, sans-serif";
-    ctx.fillText(state.lang === "kn" ? spot.descKn : spot.desc, 82, sy + sh - 18);
+    if (isCustom){
+      ctx.fillStyle = t.highlight;
+      ctx.font = "900 15px Archivo, 'Noto Sans Kannada', Arial, sans-serif";
+      ctx.fillText(ms[m].toUpperCase() + " 2027", 82, sy + sh - 78);
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "900 32px Archivo, 'Noto Sans Kannada', Arial, sans-serif";
+      ctx.fillText(state.brand.name, 82, sy + sh - 44);
+      ctx.fillStyle = "#dbe9f6";
+      ctx.font = "600 18px Archivo, 'Noto Sans Kannada', Arial, sans-serif";
+      ctx.fillText(state.brand.tagline || "", 82, sy + sh - 18);
+    } else {
+      ctx.fillStyle = t.highlight;
+      ctx.font = "900 15px Archivo, 'Noto Sans Kannada', Arial, sans-serif";
+      ctx.fillText(state.lang === "kn" ? "ಹುಬ್ಬಳ್ಳಿ-ಧಾರವಾಡ · ಈ ತಿಂಗಳ ಸ್ಥಳ" : "EXPLORE HUBLI-DHARWAD · PLACE OF THE MONTH", 82, sy + sh - 78);
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "900 32px Archivo, 'Noto Sans Kannada', Arial, sans-serif";
+      ctx.fillText(state.lang === "kn" ? spot.kn : spot.en, 82, sy + sh - 44);
+      ctx.fillStyle = "#dbe9f6";
+      ctx.font = "600 18px Archivo, 'Noto Sans Kannada', Arial, sans-serif";
+      ctx.fillText(state.lang === "kn" ? spot.descKn : spot.desc, 82, sy + sh - 18);
 
-    var sqC = document.createElement("canvas");
-    sqC.width = 96; sqC.height = 96;
-    drawQrOnCanvas(sqC, OTTAM_URL, "#0a2540");
-    ctx.fillStyle = "#ffffff";
-    roundRect(ctx, W - 180, sy + sh - 122, 102, 102, 12);
-    ctx.fill();
-    ctx.drawImage(sqC, W - 175, sy + sh - 117, 92, 92);
+      var sqC = document.createElement("canvas");
+      sqC.width = 96; sqC.height = 96;
+      drawQrOnCanvas(sqC, OTTAM_URL, "#0a2540");
+      ctx.fillStyle = "#ffffff";
+      roundRect(ctx, W - 180, sy + sh - 122, 102, 102, 12);
+      ctx.fill();
+      ctx.drawImage(sqC, W - 175, sy + sh - 117, 92, 92);
+    }
     ctx.restore();
 
     /* Centered Bold Month Title RIGHT BELOW the banner image! */
@@ -1782,7 +1869,7 @@
       if (state.view === "year"){
         emit(renderSinglePageYearCanvas(logoImg));
       } else {
-        loadImg(SPOTS[state.month].img, function(spotImgEl){
+        loadImg(monthBannerSrc(state.month), function(spotImgEl){
           emit(renderMonthToCanvas(state.month, logoImg, spotImgEl));
         });
       }
@@ -1817,7 +1904,8 @@
         var cache = {};
         function nextPage(){
           status.textContent = (state.lang === "kn" ? "PDF ರಚಿಸಲಾಗುತ್ತಿದೆ (" : "Generating PDF (") + (m + 1) + "/12)...";
-          var src = SPOTS[m].img;
+          var isCustom = hasCustomPhoto(m);
+          var src = monthBannerSrc(m);
           function drawWith(spotImgEl){
             var canvas = renderMonthToCanvas(m, logoImg, spotImgEl);
             if (m > 0) pdf.addPage("a4", "portrait");
@@ -1831,11 +1919,11 @@
               setTimeout(function(){ status.textContent = ""; }, 4000);
             }
           }
-          if (cache[src] !== undefined){
+          if (!isCustom && cache[src] !== undefined){
             drawWith(cache[src]);
           } else {
             loadImg(src, function(el){
-              cache[src] = el;
+              if (!isCustom) cache[src] = el;
               drawWith(el);
             });
           }
@@ -1975,10 +2063,15 @@
     reader.readAsDataURL(file);
   });
   document.getElementById("inpName").addEventListener("input", function(e){
-    state.brand.name = e.target.value.trim() || DEFAULT_BRAND.name; renderBrand();
+    state.brand.name = e.target.value.trim() || DEFAULT_BRAND.name;
+    renderBrand();
+    if (hasCustomPhoto(state.month)) renderSpotlight(state.month);
+    if (state.view === "deck") renderDeck();
   });
   document.getElementById("inpTagline").addEventListener("input", function(e){
-    state.brand.tagline = e.target.value.trim() || DEFAULT_BRAND.tagline; renderBrand();
+    state.brand.tagline = e.target.value.trim() || DEFAULT_BRAND.tagline;
+    renderBrand();
+    if (hasCustomPhoto(state.month)) renderSpotlight(state.month);
   });
   document.getElementById("inpPhone").addEventListener("input", function(e){
     state.brand.phone = e.target.value.trim() || DEFAULT_BRAND.phone; renderBrand();
@@ -1994,17 +2087,122 @@
       renderBrand();
     });
   });
+
+  function refreshCustomPhotoViews(){
+    renderCustomPhotoSlots();
+    renderSpotlight(state.month);
+    if (state.view === "deck") renderDeck();
+  }
+
+  function renderCustomPhotoSlots(){
+    var grid = document.getElementById("cpGrid");
+    if (!grid) return;
+    var sm = getShortMonths();
+    var kn = state.lang === "kn";
+    grid.innerHTML = "";
+    for (var i = 0; i < 12; i++){
+      (function(idx){
+        var src = state.customPhotos[idx];
+        var label = document.createElement("label");
+        label.className = "cp-slot" + (src ? " has-img" : "");
+        label.title = (kn ? "ಫೋಟೋ ಬದಲಿಸಿ: " : "Upload photo for ") + getMonths()[idx];
+        if (src){
+          var im = document.createElement("img");
+          im.src = src;
+          im.alt = sm[idx] + " custom photo";
+          label.appendChild(im);
+        }
+        var sp = document.createElement("span");
+        sp.textContent = sm[idx];
+        label.appendChild(sp);
+        var small = document.createElement("small");
+        small.textContent = kn ? "+ ಫೋಟೋ" : "+ Photo";
+        label.appendChild(small);
+
+        var inp = document.createElement("input");
+        inp.type = "file";
+        inp.accept = "image/*";
+        inp.addEventListener("change", function(e){
+          var file = e.target.files && e.target.files[0];
+          if (!file) return;
+          var reader = new FileReader();
+          reader.onload = function(ev){
+            state.customPhotos[idx] = ev.target.result;
+            refreshCustomPhotoViews();
+          };
+          reader.readAsDataURL(file);
+        });
+        label.appendChild(inp);
+
+        var rm = document.createElement("button");
+        rm.type = "button";
+        rm.className = "cp-rm";
+        rm.textContent = "×";
+        rm.title = kn ? "ತೆಗೆದುಹಾಕಿ" : "Remove photo";
+        rm.addEventListener("click", function(e){
+          e.preventDefault();
+          e.stopPropagation();
+          state.customPhotos[idx] = null;
+          refreshCustomPhotoViews();
+        });
+        label.appendChild(rm);
+
+        grid.appendChild(label);
+      })(i);
+    }
+  }
+
+  var bulkInp = document.getElementById("inpBulkPhotos");
+  if (bulkInp){
+    bulkInp.addEventListener("change", function(e){
+      var files = Array.prototype.slice.call(e.target.files || [], 0, 12);
+      if (!files.length) return;
+      var loaded = 0;
+      files.forEach(function(file, idx){
+        var reader = new FileReader();
+        reader.onload = function(ev){
+          state.customPhotos[idx] = ev.target.result;
+          loaded++;
+          if (loaded === files.length){
+            bulkInp.value = "";
+            refreshCustomPhotoViews();
+          }
+        };
+        reader.onerror = function(){
+          loaded++;
+          if (loaded === files.length){
+            bulkInp.value = "";
+            refreshCustomPhotoViews();
+          }
+        };
+        reader.readAsDataURL(file);
+      });
+    });
+  }
+
+  var clearBtn = document.getElementById("btnClearPhotos");
+  if (clearBtn){
+    clearBtn.addEventListener("click", function(){
+      state.customPhotos = [null,null,null,null,null,null,null,null,null,null,null,null];
+      if (bulkInp) bulkInp.value = "";
+      refreshCustomPhotoViews();
+    });
+  }
+
   document.getElementById("btnResetBrand").addEventListener("click", function(){
     state.brand = Object.assign({}, DEFAULT_BRAND);
+    state.customPhotos = [null,null,null,null,null,null,null,null,null,null,null,null];
     document.getElementById("inpLogo").value = "";
     document.getElementById("inpName").value = "";
     document.getElementById("inpTagline").value = "";
     document.getElementById("inpPhone").value = "";
     document.getElementById("inpWebsite").value = "";
+    if (bulkInp) bulkInp.value = "";
     document.querySelectorAll(".swatch[data-theme]").forEach(function(s){
       s.classList.toggle("active", s.getAttribute("data-theme") === "navy");
     });
     renderBrand();
+    refreshCustomPhotoViews();
   });
 
   render();
