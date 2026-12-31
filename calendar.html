@@ -411,13 +411,31 @@
   .vip-banner strong{color:#facc15}
   .vip-banner span.vip-credit{color:#fde68a;font-weight:700;font-size:11.5px;opacity:.92}
   .view-toggle button.vip-tab{
-    background:linear-gradient(135deg,#6b1026,#9f1239);
-    color:#facc15;
+    background:rgba(107,16,38,.09);
+    color:#6b1026;
   }
   .view-toggle button.vip-tab.active{
     background:linear-gradient(135deg,#6b1026,#be123c);
-    color:#fff;
+    color:#facc15;
     box-shadow:0 0 0 1.5px #facc15 inset;
+  }
+  body.hh-mode .spot-card{
+    aspect-ratio:16 / 9;
+    max-height:360px;
+    background:radial-gradient(circle at 50% 42%,#520d1f 0%,#1d040b 100%);
+  }
+  body.hh-mode .spot-art img{
+    object-fit:contain;
+    object-position:center;
+  }
+  body.hh-mode .dp-hero{
+    aspect-ratio:4 / 3;
+    max-height:290px;
+    background:radial-gradient(circle at 50% 40%,#520d1f 0%,#1d040b 100%);
+  }
+  body.hh-mode .dp-hero img{
+    object-fit:contain;
+    object-position:center;
   }
 </style>
 </head>
@@ -898,7 +916,7 @@
         desc: _gl.desc,
         descKn: _gl.descKn,
         map: "",
-        img: makeHhGlimpseSvg(_hi),
+        img: "assets/hh/hh-" + ((_hi + 1) < 10 ? "0" + (_hi + 1) : (_hi + 1)) + ".webp",
         kind: "hills",
         c1: _gl.c1,
         c2: _gl.c2,
@@ -1654,7 +1672,18 @@
       var ir = spotImgEl.naturalWidth / spotImgEl.naturalHeight;
       var br = bw / bh;
       var dw, dh, dx, dy;
-      if (ir > br){
+      if (IS_HH_EDITION && !hasCustomPhoto(m)){
+        var hbg = ctx.createRadialGradient(W / 2, sy + sh * 0.42, 30, W / 2, sy + sh * 0.5, bw * 0.62);
+        hbg.addColorStop(0, "#520d1f");
+        hbg.addColorStop(1, "#1d040b");
+        ctx.fillStyle = hbg;
+        ctx.fillRect(52, sy, bw, bh);
+        if (ir > br){
+          dw = bw; dh = bw / ir; dx = 52; dy = sy + (bh - dh) / 2;
+        } else {
+          dh = bh; dw = bh * ir; dx = 52 + (bw - dw) / 2; dy = sy;
+        }
+      } else if (ir > br){
         dh = bh; dw = bh * ir; dx = 52 - (dw - bw) / 2; dy = sy;
       } else {
         dw = bw; dh = bw / ir; dx = 52; dy = sy - (dh - bh) / 2;
@@ -2359,6 +2388,7 @@
   });
 
   if (IS_HH_EDITION){
+    document.body.classList.add("hh-mode");
     document.title = "Hubballi Hunters · Special 2027 3D Calendar | Rashi Tech Solutions";
     var vb = document.getElementById("vipBanner");
     if (vb) vb.style.display = "flex";
