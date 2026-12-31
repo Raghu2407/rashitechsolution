@@ -4,31 +4,33 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
-<title>2027 Indian & Karnataka Holiday Calendar — Rashi Tech Solutions</title>
-<meta name="description" content="Free 2027 Indian & Karnataka Government Holiday Calendar by Rashi Tech Solutions (Hubli). Central Gazetted, Karnataka General, Bank & Festival holidays. Download as ICS, PDF, or PNG — or upload your own logo to create a branded calendar in 1 minute!" />
+<title>2027 Indian &amp; Karnataka Holiday Calendar — Rashi Tech Solutions</title>
+<meta name="description" content="Free 2027 Indian &amp; Karnataka Government Holiday Calendar by Rashi Tech Solutions (Hubli). English &amp; Kannada. Download all 12 months in one PDF, ICS, or PNG with QR code — or upload your logo to brand it in 1 minute!" />
 <link rel="icon" type="image/png" href="logo.png" />
 <link rel="apple-touch-icon" href="logo.png" />
 <link rel="canonical" href="https://rashitechsolution.in/calendar.html" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Rashi Tech Solutions" />
-<meta property="og:title" content="2027 Indian & Karnataka Holiday Calendar — Create Your Own Branded Calendar" />
-<meta property="og:description" content="All 2027 Central Govt, Karnataka Govt, Bank & Festival holidays. Download ICS/PDF/PNG or upload your own logo to make a branded 2027 calendar in 1 minute." />
+<meta property="og:title" content="2027 Indian &amp; Karnataka Holiday Calendar — English &amp; Kannada" />
+<meta property="og:description" content="Complete 2027 Central Govt, Karnataka Govt, Bank &amp; Festival holidays. Download all 12 months in one PDF, ICS, or WhatsApp PNG with QR code — or upload your logo!" />
 <meta property="og:url" content="https://rashitechsolution.in/calendar.html" />
 <meta property="og:image" content="https://rashitechsolution.in/logo.png" />
 <meta name="twitter:card" content="summary" />
-<meta name="twitter:title" content="2027 Indian & Karnataka Holiday Calendar — Rashi Tech Solutions" />
-<meta name="twitter:description" content="Download the 2027 India & Karnataka holiday calendar (ICS, PDF, PNG) or upload your logo to create your own branded calendar in 1 minute." />
+<meta name="twitter:title" content="2027 Indian &amp; Karnataka Holiday Calendar — Rashi Tech Solutions" />
+<meta name="twitter:description" content="Download all 12 months of the 2027 India &amp; Karnataka holiday calendar in one PDF, ICS, or PNG — or upload your logo to create your own." />
 <meta name="twitter:image" content="https://rashitechsolution.in/logo.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Caveat:wght@600;700&family=Noto+Sans+Kannada:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Caveat:wght@600;700&family=Noto+Sans+Kannada:wght@500;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "WebPage",
   "name": "2027 Indian & Karnataka Holiday Calendar — Rashi Tech Solutions",
   "url": "https://rashitechsolution.in/calendar.html",
-  "description": "Free interactive 2027 India and Karnataka government, bank, and festival holiday calendar with ICS, PDF, PNG export and custom logo branding.",
+  "description": "Free interactive 2027 India and Karnataka government, bank, and festival holiday calendar in English and Kannada with 12-month single PDF, ICS, PNG export, QR code, and custom logo branding.",
   "publisher": {
     "@type": "ProfessionalService",
     "name": "Rashi Tech Solutions",
@@ -46,7 +48,7 @@
     --highlight:#ffd21f;
     --ink:#10273d;
     --muted:#4b6278;
-    --bg:#f2f6fb;
+    --bg:#eef4fb;
     --card:#ffffff;
     --line:rgba(10,37,64,.12);
     --c-central:#0b6fe0;
@@ -56,114 +58,95 @@
     --c-sun:#dc2626;
   }
   *{box-sizing:border-box}
-  html,body{margin:0;overflow-x:clip;background:var(--bg);color:var(--ink);font-family:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+  html,body{margin:0;overflow-x:clip;background:var(--bg);color:var(--ink);font-family:"Archivo","Noto Sans Kannada",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
   a{color:inherit}
   img{display:block}
   .kn{font-family:"Noto Sans Kannada","Archivo",sans-serif}
-  .hand{font-family:"Caveat",cursive}
 
   /* ---------- Top bar ---------- */
-  .topbar{position:sticky;top:0;z-index:50;background:rgba(6,24,43,.94);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.1);padding:10px 4vw}
-  .topbar-inner{max-width:1260px;margin:0 auto;display:flex;align-items:center;gap:12px;justify-content:space-between}
-  .brand-link{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:#fff;white-space:nowrap;min-width:0}
-  .brand-link .mark{width:36px;height:36px;border-radius:10px;background:#fff;padding:2px;flex:none;display:grid;place-items:center;overflow:hidden}
+  .topbar{position:sticky;top:0;z-index:50;background:rgba(6,24,43,.96);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.1);padding:9px 4vw}
+  .topbar-inner{max-width:1260px;margin:0 auto;display:flex;align-items:center;gap:10px;justify-content:space-between}
+  .brand-link{display:inline-flex;align-items:center;gap:9px;text-decoration:none;color:#fff;white-space:nowrap;min-width:0}
+  .brand-link .mark{width:34px;height:34px;border-radius:9px;background:#fff;padding:2px;flex:none;display:grid;place-items:center;overflow:hidden}
   .brand-link .mark img{width:100%;height:100%;object-fit:contain}
-  .brand-link b{font-size:15px;letter-spacing:-.01em}
-  .brand-link small{display:block;font-size:10px;color:#9fc3e8;letter-spacing:.1em;font-weight:700}
-  .top-actions{display:flex;align-items:center;gap:8px}
-  .nav-pill{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-size:13.5px;font-weight:700;padding:9px 14px;border-radius:999px;background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.18);white-space:nowrap}
+  .brand-link b{font-size:14.5px;letter-spacing:-.01em}
+  .brand-link small{display:block;font-size:9.5px;color:#9fc3e8;letter-spacing:.09em;font-weight:700}
+  .top-actions{display:flex;align-items:center;gap:7px;flex-wrap:nowrap}
+  .nav-pill{display:inline-flex;align-items:center;gap:5px;text-decoration:none;font-size:12.5px;font-weight:800;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.2);white-space:nowrap;cursor:pointer;font-family:inherit}
   .nav-pill:hover{background:rgba(255,255,255,.18)}
-  .nav-pill.wa{background:var(--highlight);color:#06182b;border-color:var(--highlight);font-weight:800}
-  @media(max-width:720px){
-    .nav-pill.hide-sm{display:none}
+  .nav-pill.lang-btn{background:rgba(255,210,31,.16);border-color:rgba(255,210,31,.5);color:var(--highlight)}
+  .nav-pill.wa{background:var(--highlight);color:#06182b;border-color:var(--highlight)}
+  @media(max-width:860px){.nav-pill.hide-md{display:none}}
+  @media(max-width:600px){
     .brand-link small{display:none}
-    .brand-link b{font-size:13.5px}
-    .nav-pill{padding:8px 11px;font-size:12.5px}
+    .brand-link b{font-size:13px}
+    .nav-pill.hide-sm{display:none}
+    .nav-pill{padding:7px 10px;font-size:12px}
   }
 
-  /* ---------- Hero banner ---------- */
-  .hero{background:radial-gradient(860px 440px at 85% 0%,#144a7d 0%,var(--primary) 55%,var(--primary-dark) 100%);color:#fff;padding:34px 4vw 30px}
-  .hero-inner{max-width:1260px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:24px;align-items:center}
-  .hero-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(255,210,31,.15);border:1px solid rgba(255,210,31,.45);color:var(--highlight);font-size:11.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;padding:6px 12px;border-radius:999px}
-  .hero h1{margin:12px 0 8px;font-size:clamp(28px,4.2vw,44px);line-height:1.08;letter-spacing:-.025em}
-  .hero h1 em{font-style:normal;color:var(--highlight)}
-  .hero p{margin:0;color:#cfe2f5;font-size:15px;line-height:1.55;max-width:42rem;font-weight:500}
-  .hero-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;text-decoration:none;font-family:inherit;font-weight:800;font-size:14px;padding:11px 18px;border-radius:999px;transition:transform .14s ease,background .16s ease,opacity .16s ease;white-space:nowrap}
+  /* ---------- Main wrap ---------- */
+  .wrap{max-width:1260px;margin:0 auto;padding:18px 4vw 56px}
+
+  /* ---------- Buttons ---------- */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:0;cursor:pointer;text-decoration:none;font-family:inherit;font-weight:800;font-size:13.5px;padding:11px 17px;border-radius:999px;transition:transform .14s ease,background .16s ease,opacity .16s ease;white-space:nowrap}
   .btn:active{transform:scale(.97)}
-  .btn-yellow{background:var(--highlight);color:#06182b;box-shadow:0 8px 22px rgba(255,210,31,.28)}
+  .btn:disabled{opacity:.65;cursor:wait}
+  .btn-yellow{background:var(--highlight);color:#06182b;box-shadow:0 8px 20px rgba(255,210,31,.28)}
   .btn-yellow:hover{background:#ffe05c}
   .btn-blue{background:var(--accent);color:#fff}
   .btn-blue:hover{background:#095fc2}
+  .btn-green{background:#16a34a;color:#fff}
+  .btn-green:hover{background:#15803d}
   .btn-ghost{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.28)}
   .btn-ghost:hover{background:rgba(255,255,255,.2)}
   .btn-light{background:#fff;color:var(--primary);border:1.5px solid var(--line)}
   .btn-light:hover{border-color:var(--accent);color:var(--accent)}
 
-  .hero-stats{background:rgba(6,24,43,.58);border:1px solid rgba(255,255,255,.16);border-radius:20px;padding:18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-  .stat{background:rgba(255,255,255,.06);border-radius:14px;padding:12px 14px}
-  .stat strong{display:block;font-size:24px;color:var(--highlight);line-height:1.1}
-  .stat span{display:block;font-size:12px;color:#c7dcf2;font-weight:600;margin-top:3px}
-  @media(max-width:900px){
-    .hero-inner{grid-template-columns:1fr}
-    .hero-stats{grid-template-columns:repeat(4,minmax(0,1fr))}
-  }
-  @media(max-width:600px){
-    .hero-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
-  }
-
-  /* ---------- Main wrap ---------- */
-  .wrap{max-width:1260px;margin:0 auto;padding:24px 4vw 56px}
-
-  /* ---------- Controls strip ---------- */
-  .controls{background:#fff;border:1px solid var(--line);border-radius:20px;padding:14px 16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;box-shadow:0 8px 24px rgba(6,24,43,.05)}
-  .pills{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
-  .pill{border:1.5px solid var(--line);background:#f6f9fd;color:var(--ink);font-family:inherit;font-size:12.5px;font-weight:800;padding:7px 12px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:all .15s ease}
-  .pill .dot{width:8px;height:8px;border-radius:50%;flex:none}
-  .pill:hover{border-color:var(--accent)}
-  .pill.active{background:var(--primary);color:#fff;border-color:var(--primary)}
-  .pill.active .dot{box-shadow:0 0 0 2px rgba(255,255,255,.35)}
-  .view-toggle{display:inline-flex;background:#eef4fb;border-radius:999px;padding:3px;border:1px solid var(--line)}
-  .view-toggle button{border:0;background:transparent;color:var(--muted);font-family:inherit;font-weight:800;font-size:12.5px;padding:7px 14px;border-radius:999px;cursor:pointer}
-  .view-toggle button.active{background:#fff;color:var(--primary);box-shadow:0 2px 8px rgba(6,24,43,.1)}
-  .export-bar{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
-  .export-btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-  .export-bar label.chk{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:700;color:var(--muted);cursor:pointer;user-select:none}
-
-  /* ---------- Branded Calendar Sheet (printable & themed) ---------- */
-  .cal-sheet{margin-top:18px;background:#fff;border-radius:24px;border:1.5px solid var(--line);box-shadow:0 18px 46px rgba(6,24,43,.09);overflow:hidden}
+  /* ---------- Branded Calendar Sheet (FIRST ON PAGE!) ---------- */
+  .cal-sheet{background:#fff;border-radius:24px;border:1.5px solid var(--line);box-shadow:0 18px 46px rgba(6,24,43,.1);overflow:hidden}
   .cal-brand-head{background:linear-gradient(135deg,var(--primary) 0%,var(--primary-dark) 100%);color:#fff;padding:18px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:4px solid var(--highlight)}
   .cb-left{display:flex;align-items:center;gap:14px;min-width:0}
   .cb-logo{width:58px;height:58px;border-radius:14px;background:#fff;padding:4px;flex:none;display:grid;place-items:center;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.22)}
   .cb-logo img{width:100%;height:100%;object-fit:contain}
-  .cb-title{margin:0;font-size:clamp(20px,2.8vw,27px);font-weight:900;letter-spacing:-.02em;line-height:1.1}
-  .cb-sub{margin:3px 0 0;font-size:12.5px;color:var(--highlight);font-weight:700;letter-spacing:.03em}
+  .cb-title{margin:0;font-size:clamp(20px,2.8vw,27px);font-weight:900;letter-spacing:-.02em;line-height:1.12}
+  .cb-sub{margin:3px 0 0;font-size:12.5px;color:var(--highlight);font-weight:700;letter-spacing:.02em}
   .cb-right{text-align:right;font-size:13px;line-height:1.45;color:#dbe9f6;font-weight:600;flex:none}
   .cb-right strong{display:block;font-size:15px;color:#fff}
   @media(max-width:680px){
-    .cal-brand-head{flex-direction:column;align-items:flex-start;padding:16px}
+    .cal-brand-head{flex-direction:column;align-items:flex-start;padding:15px 16px}
     .cb-right{text-align:left}
   }
 
+  /* Quick filter row tucked neatly inside calendar header */
+  .cal-quick-bar{padding:10px 22px;background:#f5f9fe;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+  .pills{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  .pill{border:1.5px solid var(--line);background:#fff;color:var(--ink);font-family:inherit;font-size:12px;font-weight:800;padding:6px 11px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:5px;transition:all .15s ease}
+  .pill .dot{width:8px;height:8px;border-radius:50%;flex:none}
+  .pill:hover{border-color:var(--accent)}
+  .pill.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+  .view-toggle{display:inline-flex;background:#e4eef9;border-radius:999px;padding:3px;border:1px solid var(--line)}
+  .view-toggle button{border:0;background:transparent;color:var(--muted);font-family:inherit;font-weight:800;font-size:12px;padding:6px 12px;border-radius:999px;cursor:pointer}
+  .view-toggle button.active{background:#fff;color:var(--primary);box-shadow:0 2px 8px rgba(6,24,43,.1)}
+
   /* ---------- Month View ---------- */
   .month-layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:0}
-  .month-main{padding:20px 22px 24px;border-right:1px solid var(--line);min-width:0}
-  .month-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
-  .month-nav h2{margin:0;font-size:clamp(22px,3vw,30px);font-weight:900;color:var(--primary);letter-spacing:-.02em}
+  .month-main{padding:18px 22px 22px;border-right:1px solid var(--line);min-width:0}
+  .month-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+  .month-nav h1,.month-nav h2{margin:0;font-size:clamp(22px,3vw,30px);font-weight:900;color:var(--primary);letter-spacing:-.02em}
   .month-nav-btns{display:flex;align-items:center;gap:6px}
-  .icon-btn{width:38px;height:38px;border-radius:12px;border:1.5px solid var(--line);background:#f6f9fd;color:var(--primary);font-size:18px;font-weight:900;cursor:pointer;display:grid;place-items:center}
+  .icon-btn{width:36px;height:36px;border-radius:11px;border:1.5px solid var(--line);background:#f6f9fd;color:var(--primary);font-size:18px;font-weight:900;cursor:pointer;display:grid;place-items:center}
   .icon-btn:hover{border-color:var(--accent);color:var(--accent)}
-  .month-select{border:1.5px solid var(--line);background:#f6f9fd;color:var(--primary);font-family:inherit;font-weight:800;font-size:13.5px;padding:8px 10px;border-radius:12px;cursor:pointer}
+  .month-select{border:1.5px solid var(--line);background:#f6f9fd;color:var(--primary);font-family:inherit;font-weight:800;font-size:13px;padding:7px 10px;border-radius:11px;cursor:pointer}
 
   .cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
-  .dow{font-size:11.5px;font-weight:900;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);text-align:center;padding:8px 0}
+  .dow{font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);text-align:center;padding:7px 0}
   .dow.sun{color:var(--c-sun)}
-  .cell{min-height:84px;border-radius:12px;border:1px solid rgba(10,37,64,.09);background:#fafcff;padding:6px;display:flex;flex-direction:column;gap:3px;min-width:0;transition:border-color .14s ease,transform .14s ease}
+  .cell{min-height:82px;border-radius:12px;border:1px solid rgba(10,37,64,.09);background:#fafcff;padding:6px;display:flex;flex-direction:column;gap:3px;min-width:0}
   .cell.empty{background:transparent;border-color:transparent}
   .cell.sun{background:#fff5f5;border-color:rgba(220,38,38,.16)}
   .cell.sat-bank{background:#fffaf0;border-color:rgba(180,83,9,.22)}
   .cell.has-holiday{background:#eef6ff;border-color:rgba(11,111,224,.32)}
-  .cell.today{border:2px solid var(--highlight);box-shadow:0 0 0 2px rgba(255,210,31,.25)}
+  .cell.today{border:2px solid var(--highlight);box-shadow:0 0 0 2px rgba(255,210,31,.28)}
   .cell-num{font-size:13.5px;font-weight:900;color:var(--primary);display:flex;align-items:center;justify-content:space-between;gap:4px}
   .cell.sun .cell-num{color:var(--c-sun)}
   .cell-badge{font-size:9.5px;font-weight:800;line-height:1.18;padding:2px 4px;border-radius:5px;color:#fff;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:break-word}
@@ -173,30 +156,31 @@
   .bg-rh{background:var(--c-rh)}
   .sat-tag{font-size:8.5px;font-weight:800;color:var(--c-bank);text-transform:uppercase;letter-spacing:.03em}
   @media(max-width:600px){
-    .month-main{padding:14px 10px 16px}
+    .cal-quick-bar{padding:10px 12px}
+    .month-main{padding:12px 10px 16px}
     .cal-grid{gap:4px}
-    .cell{min-height:60px;padding:4px;border-radius:9px}
+    .cell{min-height:58px;padding:4px;border-radius:9px}
     .cell-num{font-size:12px}
-    .cell-badge{font-size:8px;padding:2px 3px;-webkit-line-clamp:2}
+    .cell-badge{font-size:7.8px;padding:2px 3px;-webkit-line-clamp:2}
     .sat-tag{display:none}
   }
 
   /* Side holiday list */
-  .month-side{padding:20px 20px 24px;background:#f8fbff;min-width:0}
-  .month-side h3{margin:0 0 12px;font-size:16px;color:var(--primary);display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .month-side{padding:18px 20px 22px;background:#f8fbff;min-width:0}
+  .month-side h3{margin:0 0 11px;font-size:15.5px;color:var(--primary);display:flex;align-items:center;justify-content:space-between;gap:8px}
   .month-side h3 span{font-size:12px;font-weight:800;color:var(--muted);background:#e7f0fa;padding:3px 9px;border-radius:999px}
-  .h-list{display:grid;gap:9px}
-  .h-item{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:flex;align-items:flex-start;gap:10px}
+  .h-list{display:grid;gap:8px}
+  .h-item{background:#fff;border:1px solid var(--line);border-radius:13px;padding:9px 11px;display:flex;align-items:flex-start;gap:9px}
   .h-date{flex:none;width:44px;border-radius:10px;background:#eef5ff;color:var(--primary);text-align:center;padding:6px 4px;line-height:1.1}
   .h-date strong{display:block;font-size:16px;font-weight:900}
-  .h-date small{display:block;font-size:10px;font-weight:800;color:var(--muted);text-transform:uppercase}
+  .h-date small{display:block;font-size:9.5px;font-weight:800;color:var(--muted);text-transform:uppercase}
   .h-body{min-width:0;flex:1}
-  .h-name{font-size:13.5px;font-weight:800;color:var(--primary);margin:0 0 4px;line-height:1.25}
+  .h-name{font-size:13px;font-weight:800;color:var(--primary);margin:0 0 4px;line-height:1.25}
   .h-tags{display:flex;flex-wrap:wrap;gap:4px}
   .h-tag{font-size:9.5px;font-weight:800;color:#fff;padding:2px 7px;border-radius:999px;text-transform:uppercase;letter-spacing:.04em}
-  .h-gcal{flex:none;font-size:11px;font-weight:800;color:var(--accent);text-decoration:none;border:1px solid rgba(11,111,224,.28);border-radius:8px;padding:5px 7px;white-space:nowrap}
+  .h-gcal{flex:none;font-size:10.5px;font-weight:800;color:var(--accent);text-decoration:none;border:1px solid rgba(11,111,224,.28);border-radius:8px;padding:4px 7px;white-space:nowrap}
   .h-gcal:hover{background:#eef6ff}
-  .empty-note{font-size:13.5px;color:var(--muted);font-weight:600;background:#fff;border:1px dashed var(--line);border-radius:12px;padding:16px;text-align:center}
+  .empty-note{font-size:13px;color:var(--muted);font-weight:600;background:#fff;border:1px dashed var(--line);border-radius:12px;padding:14px;text-align:center}
   @media(max-width:960px){
     .month-layout{grid-template-columns:1fr}
     .month-main{border-right:0;border-bottom:1px solid var(--line)}
@@ -204,9 +188,9 @@
 
   /* ---------- Full Year View ---------- */
   .year-view{padding:20px 22px 24px;display:none}
-  .year-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  .year-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
   .mini-month{border:1px solid var(--line);border-radius:16px;padding:12px;background:#fafcff;break-inside:avoid}
-  .mini-month h4{margin:0 0 8px;font-size:15px;font-weight:900;color:var(--primary);display:flex;justify-content:space-between;align-items:center}
+  .mini-month h4{margin:0 0 8px;font-size:14.5px;font-weight:900;color:var(--primary);display:flex;justify-content:space-between;align-items:center}
   .mini-month h4 button{border:0;background:transparent;color:var(--accent);font-family:inherit;font-size:11.5px;font-weight:800;cursor:pointer;padding:0}
   .mini-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;font-size:11px;text-align:center}
   .mini-dow{font-weight:900;color:var(--muted);padding:3px 0;font-size:9.5px}
@@ -222,20 +206,38 @@
   @media(max-width:600px){.year-grid{grid-template-columns:1fr}}
 
   /* ---------- Legend ---------- */
-  .legend{padding:12px 22px;background:#f4f8fc;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 18px;font-size:12px;font-weight:700;color:var(--muted);align-items:center}
+  .legend{padding:11px 22px;background:#f4f8fc;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 18px;font-size:12px;font-weight:700;color:var(--muted);align-items:center}
   .legend span{display:inline-flex;align-items:center;gap:6px}
   .legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
 
-  /* ---------- Promo Footer inside Calendar Sheet ---------- */
-  .cal-promo{background:linear-gradient(90deg,var(--primary-dark) 0%,var(--primary) 100%);color:#fff;padding:14px 22px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
-  .cal-promo strong{color:var(--highlight);font-size:14.5px}
-  .cal-promo p{margin:2px 0 0;font-size:12.5px;color:#cfe2f5;font-weight:600}
-  .cal-promo a.promo-btn{background:var(--highlight);color:#06182b;text-decoration:none;font-weight:900;font-size:13px;padding:9px 16px;border-radius:999px;white-space:nowrap}
+  /* ---------- Promo Footer with Auto QR Code ---------- */
+  .cal-promo{background:linear-gradient(90deg,var(--primary-dark) 0%,var(--primary) 100%);color:#fff;padding:14px 22px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
+  .cal-promo-left{display:flex;align-items:center;gap:14px;min-width:0;flex:1}
+  .qr-box{width:64px;height:64px;border-radius:10px;background:#fff;padding:4px;flex:none;display:grid;place-items:center;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+  .qr-box canvas,.qr-box img{width:100%;height:100%;display:block;image-rendering:pixelated}
+  .cal-promo strong{color:var(--highlight);font-size:14.5px;display:block}
+  .cal-promo p{margin:3px 0 0;font-size:12.5px;color:#cfe2f5;font-weight:600;line-height:1.4}
+  .cal-promo a.promo-btn{background:var(--highlight);color:#06182b;text-decoration:none;font-weight:900;font-size:13px;padding:10px 16px;border-radius:999px;white-space:nowrap}
+
+  /* ---------- Action / Download Options Strip (BELOW CALENDAR) ---------- */
+  .actions-card{margin-top:20px;background:#fff;border:1.5px solid var(--line);border-radius:22px;padding:20px 22px;box-shadow:0 10px 28px rgba(6,24,43,.06)}
+  .actions-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+  .actions-head h2{margin:0;font-size:20px;color:var(--primary)}
+  .actions-head label.chk{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:700;color:var(--muted);cursor:pointer;user-select:none}
+  .actions-grid{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .pdf-status{font-size:13px;font-weight:700;color:var(--accent);margin-left:4px}
+
+  /* ---------- Stats Strip (BELOW ACTIONS) ---------- */
+  .stats-strip{margin-top:18px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+  .stat-box{background:linear-gradient(145deg,var(--primary) 0%,var(--primary-dark) 100%);color:#fff;border-radius:18px;padding:16px 18px;border:1px solid rgba(255,255,255,.1)}
+  .stat-box strong{display:block;font-size:26px;color:var(--highlight);line-height:1.1}
+  .stat-box span{display:block;font-size:12.5px;color:#cfe2f5;font-weight:600;margin-top:4px}
+  @media(max-width:760px){.stats-strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
   /* ---------- Custom Brand Builder ---------- */
-  .builder-card{margin-top:28px;background:#fff;border:2px solid var(--primary);border-radius:24px;overflow:hidden;box-shadow:0 16px 40px rgba(6,24,43,.08)}
+  .builder-card{margin-top:24px;background:#fff;border:2px solid var(--primary);border-radius:24px;overflow:hidden;box-shadow:0 16px 40px rgba(6,24,43,.08)}
   .builder-head{background:linear-gradient(135deg,#0a2540 0%,#124675 100%);color:#fff;padding:22px 24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
-  .builder-head h2{margin:4px 0 0;font-size:clamp(22px,3vw,28px);letter-spacing:-.02em}
+  .builder-head h2{margin:4px 0 0;font-size:clamp(21px,3vw,27px);letter-spacing:-.02em}
   .builder-head p{margin:4px 0 0;color:#cfe2f5;font-size:14px;font-weight:500}
   .builder-badge{background:var(--highlight);color:#06182b;font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.09em;padding:5px 10px;border-radius:999px}
   .builder-body{padding:22px 24px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
@@ -243,7 +245,7 @@
   .field label{font-size:12.5px;font-weight:800;color:var(--primary)}
   .field input[type="text"],.field input[type="tel"]{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font-family:inherit;font-size:14px;font-weight:600;color:var(--ink);background:#f9fcff;width:100%}
   .field input:focus{outline:none;border-color:var(--accent);background:#fff}
-  .upload-box{border:2px dashed rgba(11,111,224,.38);background:#f2f7ff;border-radius:14px;padding:12px 14px;display:flex;align-items:center;gap:12px;cursor:pointer}
+  .upload-box{border:2px dashed rgba(11,111,224,.38);background:#f2f7ff;border-radius:14px;padding:10px 12px;display:flex;align-items:center;gap:10px;cursor:pointer}
   .upload-box input{font-size:12.5px;max-width:100%}
   .theme-swatches{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-top:2px}
   .swatch{width:34px;height:34px;border-radius:50%;border:3px solid transparent;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.15)}
@@ -253,7 +255,7 @@
   @media(max-width:900px){.builder-body{grid-template-columns:repeat(2,minmax(0,1fr))}}
   @media(max-width:600px){.builder-body{grid-template-columns:1fr}}
 
-  /* ---------- Long weekends & Disclaimer ---------- */
+  /* ---------- Long weekends & Promo ---------- */
   .extra-grid{margin-top:24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
   .info-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px 22px;box-shadow:0 8px 24px rgba(6,24,43,.05)}
   .info-card h3{margin:0 0 12px;font-size:18px;color:var(--primary)}
@@ -265,18 +267,6 @@
   .promo-links a:hover{border-color:var(--accent);color:var(--accent)}
   .source-note{margin-top:20px;font-size:12.5px;line-height:1.55;color:var(--muted);font-weight:600;text-align:center}
   @media(max-width:860px){.extra-grid{grid-template-columns:1fr}}
-
-  /* ---------- Print / Save as PDF ---------- */
-  @media print{
-    body{background:#fff!important}
-    .topbar,.hero,.controls,.export-bar,.builder-card,.extra-grid,.source-note,.h-gcal,.icon-btn,.month-select,.no-print{display:none!important}
-    .wrap{max-width:none;padding:0;margin:0}
-    .cal-sheet{margin:0;border:0;box-shadow:none;border-radius:0}
-    .cal-brand-head,.cal-promo,.cell-badge,.h-tag,.mini-day.hol{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-    .year-grid{grid-template-columns:repeat(3,1fr);gap:10px}
-    .mini-month{padding:8px}
-    .cell{min-height:70px}
-  }
 </style>
 </head>
 <body>
@@ -285,77 +275,45 @@
   <div class="topbar-inner">
     <a class="brand-link" href="index.html">
       <span class="mark"><img src="logo.png" alt="Rashi Tech Solutions logo" /></span>
-      <span><b>Rashi Tech Solutions</b><small>2027 INDIA &amp; KARNATAKA CALENDAR</small></span>
+      <span><b>Rashi Tech Solutions</b><small id="topSub">2027 INDIA &amp; KARNATAKA CALENDAR</small></span>
     </a>
     <nav class="top-actions">
-      <a class="nav-pill hide-sm" href="index.html">← Home</a>
-      <a class="nav-pill hide-sm" href="#create-own">Upload Your Logo</a>
-      <a class="nav-pill wa" href="https://wa.me/918792678598?text=Namaskara%20Raghottam%2C%20I%20saw%20the%202027%20Calendar%20on%20Rashi%20Tech%20Solutions.%20I%20need%20a%20website%20or%20local%20online%20setup." target="_blank" rel="noopener">WhatsApp</a>
+      <button type="button" class="nav-pill lang-btn" id="btnLang" aria-label="Toggle English or Kannada">ಕನ್ನಡ / EN</button>
+      <a class="nav-pill hide-md" href="#create-own" id="navCreate">Upload Logo</a>
+      <a class="nav-pill hide-sm" href="index.html" id="navHome">← Home</a>
+      <a class="nav-pill wa" id="topWaShare" href="#" target="_blank" rel="noopener">Share</a>
     </nav>
   </div>
 </header>
 
-<section class="hero">
-  <div class="hero-inner">
-    <div>
-      <span class="hero-tag">Happy New Year 2027 · Free Tool</span>
-      <h1>2027 Indian &amp; <em>Karnataka</em> Holiday Calendar</h1>
-      <p>Complete Central Government (Gazetted &amp; Restricted), Karnataka Government General, Bank Holidays, and major Indian festivals — download as <strong>.ICS</strong>, <strong>PDF</strong>, or <strong>WhatsApp PNG</strong>. Or upload your own business logo and create a branded 2027 calendar in 1 minute!</p>
-      <div class="hero-btns">
-        <button type="button" class="btn btn-yellow" id="btnIcsHero">Download .ICS Calendar</button>
-        <button type="button" class="btn btn-blue" id="btnPngHero">Download Month PNG</button>
-        <a class="btn btn-ghost" href="#create-own">Create With Your Logo ↓</a>
-      </div>
-    </div>
-    <div class="hero-stats" aria-label="2027 holiday highlights">
-      <div class="stat"><strong>17</strong><span>Central Gazetted</span></div>
-      <div class="stat"><strong>18</strong><span>Karnataka General</span></div>
-      <div class="stat"><strong>32+</strong><span>Restricted / Festivals</span></div>
-      <div class="stat"><strong>2nd/4th</strong><span>Sat Bank Holidays</span></div>
-    </div>
-  </div>
-</section>
-
 <main class="wrap">
-  <div class="controls no-print">
-    <div class="pills" role="group" aria-label="Filter holidays">
-      <button type="button" class="pill active" data-filter="all">All Holidays</button>
-      <button type="button" class="pill" data-filter="central"><i class="dot" style="background:var(--c-central)"></i>Central Govt</button>
-      <button type="button" class="pill" data-filter="ka"><i class="dot" style="background:var(--c-ka)"></i>Karnataka Govt</button>
-      <button type="button" class="pill" data-filter="bank"><i class="dot" style="background:var(--c-bank)"></i>Bank Holidays</button>
-      <button type="button" class="pill" data-filter="rh"><i class="dot" style="background:var(--c-rh)"></i>Restricted / Festivals</button>
-    </div>
-    <div class="view-toggle" role="group" aria-label="Switch calendar view">
-      <button type="button" id="viewMonthBtn" class="active">Month View</button>
-      <button type="button" id="viewYearBtn">Full Year 2027</button>
-    </div>
-  </div>
-
-  <div class="export-bar no-print">
-    <div class="export-btns">
-      <button type="button" class="btn btn-blue" id="btnIcs">Export .ICS (Google / Apple / Outlook)</button>
-      <button type="button" class="btn btn-light" id="btnPrint">Print / Save as PDF</button>
-      <button type="button" class="btn btn-light" id="btnPng">Download Month Image (PNG)</button>
-    </div>
-    <label class="chk">
-      <input type="checkbox" id="toggleSatBank" checked />
-      Show 2nd &amp; 4th Saturday Bank Holidays
-    </label>
-  </div>
-
-  <!-- Branded Calendar Sheet -->
+  <!-- 1. CALENDAR & HOLIDAYS HIGHLIGHTED FIRST ON TOP -->
   <section class="cal-sheet" id="calSheet" aria-label="Interactive 2027 branded calendar">
     <div class="cal-brand-head" id="calBrandHead">
       <div class="cb-left">
         <div class="cb-logo"><img id="previewLogo" src="logo.png" alt="Calendar brand logo" /></div>
         <div>
-          <h2 class="cb-title" id="previewName">Rashi Tech Solutions</h2>
+          <h1 class="cb-title" id="previewName">Rashi Tech Solutions</h1>
           <p class="cb-sub" id="previewTagline">Websites · SEO · Local Online Setup · Hubli</p>
         </div>
       </div>
       <div class="cb-right">
         <strong id="previewYear">2027 HOLIDAY CALENDAR</strong>
         <span id="previewContact">+91 87926 78598 · rashitechsolution.in</span>
+      </div>
+    </div>
+
+    <div class="cal-quick-bar">
+      <div class="pills" role="group" aria-label="Filter holidays">
+        <button type="button" class="pill active" data-filter="all" id="fAll">All Holidays</button>
+        <button type="button" class="pill" data-filter="central"><i class="dot" style="background:var(--c-central)"></i><span id="fCentral">Central Govt</span></button>
+        <button type="button" class="pill" data-filter="ka"><i class="dot" style="background:var(--c-ka)"></i><span id="fKa">Karnataka</span></button>
+        <button type="button" class="pill" data-filter="bank"><i class="dot" style="background:var(--c-bank)"></i><span id="fBank">Bank</span></button>
+        <button type="button" class="pill" data-filter="rh"><i class="dot" style="background:var(--c-rh)"></i><span id="fRh">Festivals</span></button>
+      </div>
+      <div class="view-toggle" role="group" aria-label="Switch calendar view">
+        <button type="button" id="viewMonthBtn" class="active">Month</button>
+        <button type="button" id="viewYearBtn">Full Year</button>
       </div>
     </div>
 
@@ -373,7 +331,7 @@
         <div class="cal-grid" id="calGrid"></div>
       </div>
       <aside class="month-side">
-        <h3>Holidays This Month <span id="monthCount">0</span></h3>
+        <h3><span id="sideHeading" style="background:none;padding:0;color:var(--primary);font-size:15.5px">Holidays This Month</span> <span id="monthCount">0</span></h3>
         <div class="h-list" id="monthHolidayList"></div>
       </aside>
     </div>
@@ -383,30 +341,59 @@
       <div class="year-grid" id="yearGrid"></div>
     </div>
 
-    <div class="legend">
-      <span><i style="background:var(--c-central)"></i>Central Govt (Gazetted)</span>
-      <span><i style="background:var(--c-ka)"></i>Karnataka Govt (General)</span>
-      <span><i style="background:var(--c-bank)"></i>Bank Holiday (incl. 2nd/4th Sat)</span>
-      <span><i style="background:var(--c-rh)"></i>Restricted / Festival</span>
-      <span><i style="background:var(--c-sun)"></i>Sunday</span>
+    <div class="legend" id="legendBar">
+      <span><i style="background:var(--c-central)"></i><em style="font-style:normal" id="lgCentral">Central Govt (Gazetted)</em></span>
+      <span><i style="background:var(--c-ka)"></i><em style="font-style:normal" id="lgKa">Karnataka Govt (General)</em></span>
+      <span><i style="background:var(--c-bank)"></i><em style="font-style:normal" id="lgBank">Bank Holiday (incl. 2nd/4th Sat)</em></span>
+      <span><i style="background:var(--c-rh)"></i><em style="font-style:normal" id="lgRh">Restricted / Festival</em></span>
+      <span><i style="background:var(--c-sun)"></i><em style="font-style:normal" id="lgSun">Sunday</em></span>
     </div>
 
     <div class="cal-promo" id="calPromo">
-      <div>
-        <strong>Need a Website or Local Online Setup for Your Business?</strong>
-        <p>Contact Rashi Tech Solutions, Hubli · Single-page static website starting at ₹1,000 (+ domain if needed) · Google Maps &amp; WhatsApp setup.</p>
+      <div class="cal-promo-left">
+        <div class="qr-box" title="Scan to visit website"><canvas id="promoQr" width="64" height="64"></canvas></div>
+        <div>
+          <strong id="promoTitle">Need a Website or Local Online Setup for Your Business?</strong>
+          <p id="promoSub">Contact Rashi Tech Solutions, Hubli · Single-page static website starting at ₹1,000 (+ domain if needed) · Scan QR to visit rashitechsolution.in</p>
+        </div>
       </div>
-      <a class="promo-btn" href="https://wa.me/918792678598?text=Namaskara%20Raghottam%2C%20I%20saw%20your%202027%20Calendar.%20Please%20share%20details%20for%20a%20website%20%2F%20local%20online%20setup." target="_blank" rel="noopener">Contact Rashi Tech Solutions →</a>
+      <a class="promo-btn" id="promoBtn" href="https://wa.me/918792678598?text=Namaskara%20Raghottam%2C%20I%20saw%20your%202027%20Calendar.%20Please%20share%20details%20for%20a%20website%20%2F%20local%20online%20setup." target="_blank" rel="noopener">Contact Rashi Tech Solutions →</a>
     </div>
   </section>
 
-  <!-- Create Your Own Branded Calendar -->
-  <section class="builder-card no-print" id="create-own" aria-label="Create your own branded 2027 calendar">
+  <!-- 2. DOWNLOAD & SHARE OPTIONS (PLACED BELOW THE CALENDAR!) -->
+  <section class="actions-card" aria-label="Download and share calendar options">
+    <div class="actions-head">
+      <h2 id="dlHeading">Download &amp; Share 2027 Calendar</h2>
+      <label class="chk">
+        <input type="checkbox" id="toggleSatBank" checked />
+        <span id="satLabel">Show 2nd &amp; 4th Saturday Bank Holidays</span>
+      </label>
+    </div>
+    <div class="actions-grid">
+      <button type="button" class="btn btn-yellow" id="btnPdf">Download Full 2027 PDF (12 Months)</button>
+      <button type="button" class="btn btn-blue" id="btnPng">Download Month Image (PNG)</button>
+      <button type="button" class="btn btn-light" id="btnIcs">Export .ICS (Google / Apple / Outlook)</button>
+      <a class="btn btn-green" id="btnWaShare" href="#" target="_blank" rel="noopener">Share on WhatsApp</a>
+      <span class="pdf-status" id="pdfStatus" aria-live="polite"></span>
+    </div>
+  </section>
+
+  <!-- 3. QUICK 2027 STATS -->
+  <section class="stats-strip" aria-label="2027 holiday summary">
+    <div class="stat-box"><strong>17</strong><span id="stCentral">Central Govt Gazetted</span></div>
+    <div class="stat-box"><strong>18</strong><span id="stKa">Karnataka General</span></div>
+    <div class="stat-box"><strong>32+</strong><span id="stRh">Restricted / Festivals</span></div>
+    <div class="stat-box"><strong>2nd/4th</strong><span id="stBank">Saturday Bank Offs</span></div>
+  </section>
+
+  <!-- 4. CREATE YOUR OWN BRANDED CALENDAR -->
+  <section class="builder-card" id="create-own" aria-label="Create your own branded 2027 calendar">
     <div class="builder-head">
       <div>
-        <span class="builder-badge">Free · Ready in 1 Minute</span>
-        <h2>Want Your Own Branded 2027 Calendar?</h2>
-        <p>Upload your shop or company logo, enter your details, and download your custom 2027 calendar as PNG or PDF instantly!</p>
+        <span class="builder-badge" id="bdBadge">Free · Ready in 1 Minute</span>
+        <h2 id="bdTitle">Want Your Own Branded 2027 Calendar?</h2>
+        <p id="bdSub">Upload your shop or company logo, enter your details, and download all 12 months in ONE printable PDF (with auto QR code)!</p>
       </div>
       <button type="button" class="btn btn-ghost" id="btnResetBrand">Reset to Rashi Tech Solutions</button>
     </div>
@@ -430,8 +417,8 @@
         <input type="tel" id="inpPhone" placeholder="e.g. +91 98765 43210" maxlength="24" />
       </div>
       <div class="field">
-        <label for="inpWebsite">5. Website or Address</label>
-        <input type="text" id="inpWebsite" placeholder="e.g. yourbusiness.in · Gokul Road" maxlength="48" />
+        <label for="inpWebsite">5. Website / QR Code Link</label>
+        <input type="text" id="inpWebsite" placeholder="e.g. yourbusiness.in (auto QR on PDF/PNG)" maxlength="60" />
       </div>
       <div class="field">
         <label>6. Choose Brand Color Theme</label>
@@ -446,17 +433,17 @@
     </div>
     <div class="builder-foot">
       <span class="privacy-note">100% private — your logo stays in your browser and is never uploaded to any server.</span>
-      <div class="export-btns">
-        <button type="button" class="btn btn-blue" id="btnBuilderPng">Download My Calendar PNG</button>
-        <button type="button" class="btn btn-yellow" id="btnBuilderPrint">Print / Save My PDF</button>
+      <div class="actions-grid">
+        <button type="button" class="btn btn-yellow" id="btnBuilderPdf">Download My 12-Month PDF</button>
+        <button type="button" class="btn btn-blue" id="btnBuilderPng">Download My Month PNG</button>
       </div>
     </div>
   </section>
 
-  <!-- Long Weekends + Rashi Promo Links -->
-  <div class="extra-grid no-print">
+  <!-- 5. LONG WEEKENDS & RASHI PROMOTION -->
+  <div class="extra-grid">
     <section class="info-card">
-      <h3>Key Long Weekends in 2027 (Karnataka &amp; India)</h3>
+      <h3 id="lwHeading">Key Long Weekends in 2027 (Karnataka &amp; India)</h3>
       <ul class="lw-list">
         <li>26–28 Mar (3 days)<span>Good Friday + 4th Sat + Sun</span></li>
         <li>17–19 Apr (3 days)<span>Mahavir Jayanti (Central)</span></li>
@@ -471,7 +458,7 @@
     </section>
 
     <section class="info-card">
-      <h3>Grow Your Business Online in 2027</h3>
+      <h3 id="growHeading">Grow Your Business Online in 2027</h3>
       <div class="promo-links">
         <a href="index.html#offer"><span>Single-Page Website — ₹1,000 Intro Offer</span><span>→</span></a>
         <a href="index.html#demo"><span>See Live Client &amp; Demo Websites</span><span>→</span></a>
@@ -482,16 +469,19 @@
     </section>
   </div>
 
-  <p class="source-note no-print">
+  <p class="source-note">
     Sources: Central Government holidays per DoPT O.M. F. No. 12/2/2023-JCA (16 Jul 2026) and Karnataka Government &amp; Bank holidays per Notification No. CSU 12 HHL 2026 I &amp; II (21 Nov 2026). Dates of Muslim festivals depend on moon sighting and may shift by a day if officially notified. Private employers and schools follow their respective holiday notifications.
   </p>
 </main>
 
 <script>
 (function(){
-  var MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
-  var SHORT_MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-  var DAYS = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+  var MONTHS_EN = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  var MONTHS_KN = ["ಜನವರಿ","ಫೆಬ್ರವರಿ","ಮಾರ್ಚ್","ಏಪ್ರಿಲ್","ಮೇ","ಜೂನ್","ಜುಲೈ","ಆಗಸ್ಟ್","ಸೆಪ್ಟೆಂಬರ್","ಅಕ್ಟೋಬರ್","ನವೆಂಬರ್","ಡಿಸೆಂಬರ್"];
+  var SHORT_EN = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  var SHORT_KN = ["ಜನ","ಫೆಬ್ರ","ಮಾರ್","ಏಪ್ರಿ","ಮೇ","ಜೂನ್","ಜುಲೈ","ಆಗ","ಸೆಪ್ಟೆ","ಅಕ್ಟೋ","ನವೆಂ","ಡಿಸೆಂ"];
+  var DAYS_EN = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+  var DAYS_KN = ["ಭಾನು","ಸೋಮ","ಮಂಗಳ","ಬುಧ","ಗುರು","ಶುಕ್ರ","ಶನಿ"];
 
   var THEMES = {
     navy:    { primary:"#0a2540", dark:"#06182b", accent:"#0b6fe0", highlight:"#ffd21f" },
@@ -501,86 +491,84 @@
     slate:   { primary:"#1e293b", dark:"#0f172a", accent:"#2563eb", highlight:"#38bdf8" }
   };
 
-  /* Verified 2027 Holiday Dataset:
-     cats: "central" = Central Govt Gazetted, "ka" = Karnataka Govt General,
-           "bank" = Bank Holiday (NI Act), "rh" = Restricted / Major Festival */
+  /* Verified 2027 Holiday Dataset with Kannada names */
   var HOLIDAYS = [
-    { d:"2027-01-01", name:"New Year's Day", cats:["rh"] },
-    { d:"2027-01-14", name:"Makar Sankranti / Magha Bihu", cats:["rh"] },
-    { d:"2027-01-15", name:"Makara Sankranti / Pongal", cats:["ka","bank","rh"] },
-    { d:"2027-01-26", name:"Republic Day", cats:["central","ka","bank"] },
+    { d:"2027-01-01", name:"New Year's Day", kn:"ಹೊಸ ವರ್ಷ", cats:["rh"] },
+    { d:"2027-01-14", name:"Makar Sankranti / Magha Bihu", kn:"ಮಕರ ಸಂಕ್ರಾಂತಿ", cats:["rh"] },
+    { d:"2027-01-15", name:"Makara Sankranti / Pongal", kn:"ಮಕರ ಸಂಕ್ರಾಂತಿ / ಪೊಂಗಲ್", cats:["ka","bank","rh"] },
+    { d:"2027-01-26", name:"Republic Day", kn:"ಗಣರಾಜ್ಯೋತ್ಸವ", cats:["central","ka","bank"] },
 
-    { d:"2027-02-11", name:"Basant Panchami / Sri Panchami", cats:["rh"] },
-    { d:"2027-02-15", name:"Madhva Navami", cats:["rh"] },
-    { d:"2027-02-19", name:"Chhatrapati Shivaji Jayanti", cats:["rh"] },
-    { d:"2027-02-20", name:"Guru Ravidas Jayanti", cats:["rh"] },
+    { d:"2027-02-11", name:"Basant Panchami / Sri Panchami", kn:"ವಸಂತ ಪಂಚಮಿ", cats:["rh"] },
+    { d:"2027-02-15", name:"Madhva Navami", kn:"ಮಾಧ್ವ ನವಮಿ", cats:["rh"] },
+    { d:"2027-02-19", name:"Chhatrapati Shivaji Jayanti", kn:"ಶಿವಾಜಿ ಜಯಂತಿ", cats:["rh"] },
+    { d:"2027-02-20", name:"Guru Ravidas Jayanti", kn:"ಗುರು ರವಿದಾಸ ಜಯಂತಿ", cats:["rh"] },
 
-    { d:"2027-03-02", name:"Swami Dayananda Saraswati Jayanti", cats:["rh"] },
-    { d:"2027-03-05", name:"Jamat-ul-Vida", cats:["rh"] },
-    { d:"2027-03-06", name:"Maha Shivaratri", cats:["ka","bank","rh"] },
-    { d:"2027-03-10", name:"Id-ul-Fitr / Khutub-e-Ramzan*", cats:["central","ka","bank"] },
-    { d:"2027-03-22", name:"Holika Dahan / Dolyatra", cats:["rh"] },
-    { d:"2027-03-23", name:"Holi", cats:["central"] },
-    { d:"2027-03-26", name:"Good Friday", cats:["central","ka","bank"] },
-    { d:"2027-03-28", name:"Easter Sunday", cats:["rh"] },
+    { d:"2027-03-02", name:"Swami Dayananda Saraswati Jayanti", kn:"ದಯಾನಂದ ಸರಸ್ವತಿ ಜಯಂತಿ", cats:["rh"] },
+    { d:"2027-03-05", name:"Jamat-ul-Vida", kn:"ಜಮಾತ್-ಉಲ್-ವಿದಾ", cats:["rh"] },
+    { d:"2027-03-06", name:"Maha Shivaratri", kn:"ಮಹಾ ಶಿವರಾತ್ರಿ", cats:["ka","bank","rh"] },
+    { d:"2027-03-10", name:"Id-ul-Fitr / Khutub-e-Ramzan*", kn:"ಈದ್-ಉಲ್-ಫಿತರ್ / ರಂಜಾನ್*", cats:["central","ka","bank"] },
+    { d:"2027-03-22", name:"Holika Dahan / Dolyatra", kn:"ಹೋಳಿಕಾ ದಹನ", cats:["rh"] },
+    { d:"2027-03-23", name:"Holi", kn:"ಹೋಳಿ ಹಬ್ಬ", cats:["central"] },
+    { d:"2027-03-26", name:"Good Friday", kn:"ಗುಡ್ ಫ್ರೈಡೇ", cats:["central","ka","bank"] },
+    { d:"2027-03-28", name:"Easter Sunday", kn:"ಈಸ್ಟರ್ ಭಾನುವಾರ", cats:["rh"] },
 
-    { d:"2027-04-01", name:"Annual Bank Closing Day", cats:["bank"] },
-    { d:"2027-04-07", name:"Ugadi / Gudi Padwa / 1st Navratra", cats:["ka","bank","rh"] },
-    { d:"2027-04-14", name:"Dr. B.R. Ambedkar Jayanti / Vaisakhi / Vishu", cats:["ka","bank","rh"] },
-    { d:"2027-04-15", name:"Ram Navami", cats:["central","rh"] },
-    { d:"2027-04-18", name:"Mahaveer Jayanti (Karnataka - Sun)", cats:["rh"] },
-    { d:"2027-04-19", name:"Mahavir Jayanti (Central)", cats:["central"] },
+    { d:"2027-04-01", name:"Annual Bank Closing Day", kn:"ಬ್ಯಾಂಕ್ ವಾರ್ಷಿಕ ಮುಕ್ತಾಯ", cats:["bank"] },
+    { d:"2027-04-07", name:"Ugadi / Gudi Padwa / 1st Navratra", kn:"ಚಾಂದ್ರಮಾನ ಯುಗಾದಿ", cats:["ka","bank","rh"] },
+    { d:"2027-04-14", name:"Dr. B.R. Ambedkar Jayanti / Vaisakhi / Vishu", kn:"ಡಾ. ಅಂಬೇಡ್ಕರ್ ಜಯಂತಿ / ವಿಷು", cats:["ka","bank","rh"] },
+    { d:"2027-04-15", name:"Ram Navami", kn:"ಶ್ರೀ ರಾಮ ನವಮಿ", cats:["central","rh"] },
+    { d:"2027-04-18", name:"Mahaveer Jayanti (Karnataka - Sun)", kn:"ಮಹಾವೀರ ಜಯಂತಿ (ಭಾನು)", cats:["rh"] },
+    { d:"2027-04-19", name:"Mahavir Jayanti (Central)", kn:"ಮಹಾವೀರ ಜಯಂತಿ (ಕೇಂದ್ರ)", cats:["central"] },
 
-    { d:"2027-05-01", name:"Labour Day / May Day", cats:["ka","bank"] },
-    { d:"2027-05-09", name:"Basava Jayanti / Tagore Jayanti", cats:["rh"] },
-    { d:"2027-05-10", name:"Sri Ramanujacharya Jayanti", cats:["rh"] },
-    { d:"2027-05-11", name:"Sri Shankaracharya Jayanti", cats:["rh"] },
-    { d:"2027-05-17", name:"Id-ul-Zuha (Bakrid)*", cats:["central","ka","bank"] },
-    { d:"2027-05-20", name:"Buddha Purnima", cats:["central","rh"] },
+    { d:"2027-05-01", name:"Labour Day / May Day", kn:"ಕಾರ್ಮಿಕ ದಿನಾಚರಣೆ", cats:["ka","bank"] },
+    { d:"2027-05-09", name:"Basava Jayanti / Tagore Jayanti", kn:"ಬಸವ ಜಯಂತಿ / ಟಾಗೋರ್ ಜಯಂತಿ", cats:["rh"] },
+    { d:"2027-05-10", name:"Sri Ramanujacharya Jayanti", kn:"ಶ್ರೀ ರಾಮಾನುಜಾಚಾರ್ಯ ಜಯಂತಿ", cats:["rh"] },
+    { d:"2027-05-11", name:"Sri Shankaracharya Jayanti", kn:"ಶ್ರೀ ಶಂಕರಾಚಾರ್ಯ ಜಯಂತಿ", cats:["rh"] },
+    { d:"2027-05-17", name:"Id-ul-Zuha (Bakrid)*", kn:"ಬಕ್ರೀದ್ (ಈದ್-ಉಲ್-ಜುಹಾ)*", cats:["central","ka","bank"] },
+    { d:"2027-05-20", name:"Buddha Purnima", kn:"ಬುದ್ಧ ಪೂರ್ಣಿಮಾ", cats:["central","rh"] },
 
-    { d:"2027-06-16", name:"Muharram (Last Day of Moharam)*", cats:["central","ka","bank"] },
+    { d:"2027-06-16", name:"Muharram (Last Day of Moharam)*", kn:"ಮೊಹರಂ ಕೊನೆಯ ದಿನ*", cats:["central","ka","bank"] },
 
-    { d:"2027-07-05", name:"Rath Yatra", cats:["rh"] },
+    { d:"2027-07-05", name:"Rath Yatra", kn:"ರಥ ಯಾತ್ರೆ", cats:["rh"] },
 
-    { d:"2027-08-13", name:"Varamahalakshmi Vrata", cats:["rh"] },
-    { d:"2027-08-15", name:"Independence Day & Id-e-Milad*", cats:["central","ka","bank"] },
-    { d:"2027-08-16", name:"Rig Upakarma", cats:["rh"] },
-    { d:"2027-08-17", name:"Raksha Bandhan / Yajur Upakarma", cats:["rh"] },
-    { d:"2027-08-24", name:"Sri Krishna Janmashtami (KA)", cats:["rh"] },
-    { d:"2027-08-25", name:"Janmashtami (Vaishnav - Central)", cats:["central"] },
+    { d:"2027-08-13", name:"Varamahalakshmi Vrata", kn:"ವರಮಹಾಲಕ್ಷ್ಮೀ ವ್ರತ", cats:["rh"] },
+    { d:"2027-08-15", name:"Independence Day & Id-e-Milad*", kn:"ಸ್ವಾತಂತ್ರ್ಯ ದಿನ ಮತ್ತು ಈದ್-ಮಿಲಾದ್*", cats:["central","ka","bank"] },
+    { d:"2027-08-16", name:"Rig Upakarma", kn:"ಋಗ್ ಉಪಾಕರ್ಮ", cats:["rh"] },
+    { d:"2027-08-17", name:"Raksha Bandhan / Yajur Upakarma", kn:"ರಕ್ಷಾ ಬಂಧನ / ಯಜುರ್ ಉಪಾಕರ್ಮ", cats:["rh"] },
+    { d:"2027-08-24", name:"Sri Krishna Janmashtami (KA)", kn:"ಶ್ರೀ ಕೃಷ್ಣ ಜನ್ಮಾಷ್ಟಮಿ (ಕರ್ನಾಟಕ)", cats:["rh"] },
+    { d:"2027-08-25", name:"Janmashtami (Vaishnav - Central)", kn:"ಜನ್ಮಾಷ್ಟಮಿ (ಕೇಂದ್ರ)", cats:["central"] },
 
-    { d:"2027-09-03", name:"Swarna Gowri Vrata", cats:["rh"] },
-    { d:"2027-09-04", name:"Ganesh Chaturthi / Vinayaka Vrata", cats:["ka","bank","rh"] },
-    { d:"2027-09-08", name:"Kanya Mariyamma Jayanti", cats:["rh"] },
-    { d:"2027-09-12", name:"Onam / Thiru Onam Day", cats:["rh"] },
-    { d:"2027-09-14", name:"Ananta Padmanabha Vrata", cats:["rh"] },
-    { d:"2027-09-15", name:"Narayana Guru Jayanti", cats:["rh"] },
-    { d:"2027-09-17", name:"Vishwakarma Jayanti", cats:["rh"] },
-    { d:"2027-09-29", name:"Mahalaya Amavasya", cats:["ka","bank"] },
+    { d:"2027-09-03", name:"Swarna Gowri Vrata", kn:"ಸ್ವರ್ಣ ಗೌರಿ ವ್ರತ", cats:["rh"] },
+    { d:"2027-09-04", name:"Ganesh Chaturthi / Vinayaka Vrata", kn:"ಗಣೇಶ ಚತುರ್ಥಿ", cats:["ka","bank","rh"] },
+    { d:"2027-09-08", name:"Kanya Mariyamma Jayanti", kn:"ಕನ್ಯಾ ಮರಿಯಮ್ಮ ಜಯಂತಿ", cats:["rh"] },
+    { d:"2027-09-12", name:"Onam / Thiru Onam Day", kn:"ಓಣಂ ಹಬ್ಬ", cats:["rh"] },
+    { d:"2027-09-14", name:"Ananta Padmanabha Vrata", kn:"ಅನಂತ ಪದ್ಮನಾಭ ವ್ರತ", cats:["rh"] },
+    { d:"2027-09-15", name:"Narayana Guru Jayanti", kn:"ನಾರಾಯಣ ಗುರು ಜಯಂತಿ", cats:["rh"] },
+    { d:"2027-09-17", name:"Vishwakarma Jayanti", kn:"ವಿಶ್ವಕರ್ಮ ಜಯಂತಿ", cats:["rh"] },
+    { d:"2027-09-29", name:"Mahalaya Amavasya", kn:"ಮಹಾಲಯ ಅಮಾವಾಸ್ಯೆ", cats:["ka","bank"] },
 
-    { d:"2027-10-02", name:"Mahatma Gandhi Jayanti", cats:["central","ka","bank"] },
-    { d:"2027-10-06", name:"Dussehra (Saptami)", cats:["rh"] },
-    { d:"2027-10-07", name:"Dussehra (Mahashtami)", cats:["rh"] },
-    { d:"2027-10-08", name:"Dussehra (Mahanavami)", cats:["rh"] },
-    { d:"2027-10-09", name:"Dussehra (Vijaya Dashami) / Ayudha Pooja", cats:["central","ka"] },
-    { d:"2027-10-10", name:"Vijaya Dashami (KA - Sun)", cats:["rh"] },
-    { d:"2027-10-15", name:"Maharishi Valmiki Jayanti", cats:["ka","bank","rh"] },
-    { d:"2027-10-18", name:"Karwa Chauth / Tula Sankramana", cats:["rh"] },
-    { d:"2027-10-28", name:"Naraka Chaturdashi", cats:["ka","bank","rh"] },
-    { d:"2027-10-29", name:"Diwali / Deepavali (Central)", cats:["central"] },
-    { d:"2027-10-30", name:"Deepavali (Balipadyami) / Govardhan Puja", cats:["ka","bank","rh"] },
-    { d:"2027-10-31", name:"Bhai Duj", cats:["rh"] },
+    { d:"2027-10-02", name:"Mahatma Gandhi Jayanti", kn:"ಗಾಂಧಿ ಜಯಂತಿ", cats:["central","ka","bank"] },
+    { d:"2027-10-06", name:"Dussehra (Saptami)", kn:"ದಸರಾ (ಸಪ್ತಮಿ)", cats:["rh"] },
+    { d:"2027-10-07", name:"Dussehra (Mahashtami)", kn:"ದಸರಾ (ಮಹಾಷ್ಟಮಿ)", cats:["rh"] },
+    { d:"2027-10-08", name:"Dussehra (Mahanavami)", kn:"ದಸರಾ (ಮಹಾನವಮಿ)", cats:["rh"] },
+    { d:"2027-10-09", name:"Dussehra / Ayudha Pooja", kn:"ಆಯುಧ ಪೂಜೆ / ವಿಜಯದಶಮಿ", cats:["central","ka"] },
+    { d:"2027-10-10", name:"Vijaya Dashami (KA - Sun)", kn:"ವಿಜಯದಶಮಿ (ಭಾನು)", cats:["rh"] },
+    { d:"2027-10-15", name:"Maharishi Valmiki Jayanti", kn:"ವಾಲ್ಮೀಕಿ ಜಯಂತಿ", cats:["ka","bank","rh"] },
+    { d:"2027-10-18", name:"Karwa Chauth / Tula Sankramana", kn:"ಕರ್ವಾ ಚೌತ್ / ತುಲಾ ಸಂಕ್ರಮಣ", cats:["rh"] },
+    { d:"2027-10-28", name:"Naraka Chaturdashi", kn:"ನರಕ ಚತುರ್ದಶಿ", cats:["ka","bank","rh"] },
+    { d:"2027-10-29", name:"Diwali / Deepavali (Central)", kn:"ದೀಪಾವಳಿ (ಕೇಂದ್ರ)", cats:["central"] },
+    { d:"2027-10-30", name:"Deepavali (Balipadyami)", kn:"ಬಲಿಪಾಡ್ಯಮಿ ದೀಪಾವಳಿ", cats:["ka","bank","rh"] },
+    { d:"2027-10-31", name:"Bhai Duj", kn:"ಭಾಯಿ ದೂಜ್", cats:["rh"] },
 
-    { d:"2027-11-01", name:"Kannada Rajyotsava", cats:["ka","bank"] },
-    { d:"2027-11-04", name:"Chhath Puja", cats:["rh"] },
-    { d:"2027-11-14", name:"Guru Nanak Jayanti", cats:["central"] },
-    { d:"2027-11-16", name:"Kanakadasa Jayanti", cats:["ka","bank"] },
-    { d:"2027-11-24", name:"Guru Teg Bahadur Martyrdom Day", cats:["rh"] },
+    { d:"2027-11-01", name:"Kannada Rajyotsava", kn:"ಕನ್ನಡ ರಾಜ್ಯೋತ್ಸವ", cats:["ka","bank"] },
+    { d:"2027-11-04", name:"Chhath Puja", kn:"ಛಠ್ ಪೂಜೆ", cats:["rh"] },
+    { d:"2027-11-14", name:"Guru Nanak Jayanti", kn:"ಗುರು ನಾನಕ್ ಜಯಂತಿ", cats:["central"] },
+    { d:"2027-11-16", name:"Kanakadasa Jayanti", kn:"ಕನಕದಾಸ ಜಯಂತಿ", cats:["ka","bank"] },
+    { d:"2027-11-24", name:"Guru Teg Bahadur Martyrdom Day", kn:"ಗುರು ತೇಗ್ ಬಹದ್ದೂರ್ ದಿನ", cats:["rh"] },
 
-    { d:"2027-12-12", name:"Hazarat Ali's Birthday", cats:["rh"] },
-    { d:"2027-12-13", name:"Huttari Festival (Kodagu)", cats:["rh"] },
-    { d:"2027-12-24", name:"Christmas Eve", cats:["rh"] },
-    { d:"2027-12-25", name:"Christmas Day", cats:["central","ka","bank"] }
+    { d:"2027-12-12", name:"Hazarat Ali's Birthday", kn:"ಹಜರತ್ ಅಲಿ ಜನ್ಮದಿನ", cats:["rh"] },
+    { d:"2027-12-13", name:"Huttari Festival (Kodagu)", kn:"ಹುತ್ತರಿ ಹಬ್ಬ (ಕೊಡಗು)", cats:["rh"] },
+    { d:"2027-12-24", name:"Christmas Eve", kn:"ಕ್ರಿಸ್‌ಮಸ್ ಮುನ್ನಾದಿನ", cats:["rh"] },
+    { d:"2027-12-25", name:"Christmas Day", kn:"ಕ್ರಿಸ್‌ಮಸ್ ಹಬ್ಬ", cats:["central","ka","bank"] }
   ];
 
   var DEFAULT_BRAND = {
@@ -597,6 +585,7 @@
     month: 0,
     filter: "all",
     view: "month",
+    lang: "en",
     showSatBank: true,
     brand: Object.assign({}, DEFAULT_BRAND)
   };
@@ -604,11 +593,28 @@
   /* Helpers */
   function pad(n){ return n < 10 ? "0" + n : String(n); }
   function dateKey(y, m, d){ return y + "-" + pad(m + 1) + "-" + pad(d); }
+  function getMonths(){ return state.lang === "kn" ? MONTHS_KN : MONTHS_EN; }
+  function getShortMonths(){ return state.lang === "kn" ? SHORT_KN : SHORT_EN; }
+  function getDays(){ return state.lang === "kn" ? DAYS_KN : DAYS_EN; }
+  function hName(h){ return state.lang === "kn" ? (h.kn || h.name) : h.name; }
   function isSecondOrFourthSat(y, m, d){
     var dt = new Date(y, m, d);
     if (dt.getDay() !== 6) return false;
     var nth = Math.ceil(d / 7);
     return nth === 2 || nth === 4;
+  }
+  function qrUrl(){
+    var raw = (state.brand.website || "").trim();
+    if (!raw) return "https://rashitechsolution.in/";
+    if (raw.indexOf("http://") === 0 || raw.indexOf("https://") === 0) return raw;
+    if (raw.indexOf(".") !== -1 && raw.indexOf(" ") === -1) return "https://" + raw;
+    return "https://rashitechsolution.in/";
+  }
+  function waShareUrl(){
+    var msg = state.lang === "kn"
+      ? "2027 ಭಾರತ ಮತ್ತು ಕರ್ನಾಟಕ ಸರ್ಕಾರಿ ರಜೆಗಳ ಕ್ಯಾಲೆಂಡರ್ — PDF, PNG ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ ಅಥವಾ ನಿಮ್ಮ ಲೋಗೋ ಹಾಕಿ ನಿಮ್ಮದೇ ಕ್ಯಾಲೆಂಡರ್ ಮಾಡಿ: https://rashitechsolution.in/calendar.html"
+      : "Free 2027 Indian & Karnataka Holiday Calendar (Central, State, Bank & Festivals) — Download all 12 months PDF or add your own logo: https://rashitechsolution.in/calendar.html";
+    return "https://wa.me/?text=" + encodeURIComponent(msg);
   }
   function primaryCat(cats){
     if (state.filter !== "all" && cats.indexOf(state.filter) !== -1) return state.filter;
@@ -618,6 +624,12 @@
     return "rh";
   }
   function catLabel(c){
+    if (state.lang === "kn"){
+      if (c === "central") return "ಕೇಂದ್ರ";
+      if (c === "ka") return "ಕರ್ನಾಟಕ";
+      if (c === "bank") return "ಬ್ಯಾಂಕ್";
+      return "ಹಬ್ಬ";
+    }
     if (c === "central") return "Central Govt";
     if (c === "ka") return "Karnataka";
     if (c === "bank") return "Bank";
@@ -646,14 +658,103 @@
       "&details=" + encodeURIComponent("2027 Holiday Calendar by " + state.brand.name + " (rashitechsolution.in)");
   }
 
-  /* Populate month selector */
+  /* Crisp QR renderer using qrcode-generator (fallback graceful text) */
+  function drawQrOnCanvas(canvas, url, fg){
+    var ctx = canvas.getContext("2d");
+    var size = canvas.width;
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, size, size);
+    if (typeof window.qrcode !== "function"){
+      ctx.fillStyle = fg || "#0a2540";
+      ctx.font = "bold 10px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("QR", size / 2, size / 2 + 4);
+      return;
+    }
+    var qr = window.qrcode(0, "M");
+    qr.addData(url);
+    qr.make();
+    var count = qr.getModuleCount();
+    var padPx = Math.max(2, Math.round(size * 0.06));
+    var cell = (size - padPx * 2) / count;
+    ctx.fillStyle = fg || "#06182b";
+    for (var r = 0; r < count; r++){
+      for (var c = 0; c < count; c++){
+        if (qr.isDark(r, c)){
+          ctx.fillRect(
+            Math.floor(padPx + c * cell),
+            Math.floor(padPx + r * cell),
+            Math.ceil(cell),
+            Math.ceil(cell)
+          );
+        }
+      }
+    }
+  }
+  function refreshInlineQr(){
+    var qrCanvas = document.getElementById("promoQr");
+    if (qrCanvas) drawQrOnCanvas(qrCanvas, qrUrl(), "#06182b");
+  }
+
+  function applyLanguageUI(){
+    var kn = state.lang === "kn";
+    document.documentElement.lang = kn ? "kn" : "en";
+    document.getElementById("btnLang").textContent = kn ? "English / ಕನ್ನಡ" : "ಕನ್ನಡ / EN";
+    document.getElementById("topSub").textContent = kn ? "2027 ಭಾರತ ಮತ್ತು ಕರ್ನಾಟಕ ಕ್ಯಾಲೆಂಡರ್" : "2027 INDIA & KARNATAKA CALENDAR";
+    document.getElementById("navCreate").textContent = kn ? "ಲೋಗೋ ಅಪ್‌ಲೋಡ್" : "Upload Logo";
+    document.getElementById("navHome").textContent = kn ? "← ಮುಖಪುಟ" : "← Home";
+    document.getElementById("topWaShare").textContent = kn ? "ಶೇರ್" : "Share";
+    document.getElementById("previewYear").textContent = kn ? "2027 ರಜೆಗಳ ಕ್ಯಾಲೆಂಡರ್" : "2027 HOLIDAY CALENDAR";
+    document.getElementById("fAll").textContent = kn ? "ಎಲ್ಲಾ ರಜೆಗಳು" : "All Holidays";
+    document.getElementById("fCentral").textContent = kn ? "ಕೇಂದ್ರ ಸರ್ಕಾರ" : "Central Govt";
+    document.getElementById("fKa").textContent = kn ? "ಕರ್ನಾಟಕ" : "Karnataka";
+    document.getElementById("fBank").textContent = kn ? "ಬ್ಯಾಂಕ್" : "Bank";
+    document.getElementById("fRh").textContent = kn ? "ಹಬ್ಬಗಳು" : "Festivals";
+    document.getElementById("viewMonthBtn").textContent = kn ? "ತಿಂಗಳು" : "Month";
+    document.getElementById("viewYearBtn").textContent = kn ? "ಪೂರ್ಣ ವರ್ಷ" : "Full Year";
+    document.getElementById("sideHeading").textContent = kn ? "ಈ ತಿಂಗಳ ರಜೆಗಳು" : "Holidays This Month";
+    document.getElementById("lgCentral").textContent = kn ? "ಕೇಂದ್ರ ಸರ್ಕಾರ (ಗೆಜೆಟೆಡ್)" : "Central Govt (Gazetted)";
+    document.getElementById("lgKa").textContent = kn ? "ಕರ್ನಾಟಕ ಸರ್ಕಾರ (ಸಾರ್ವತ್ರಿಕ)" : "Karnataka Govt (General)";
+    document.getElementById("lgBank").textContent = kn ? "ಬ್ಯಾಂಕ್ ರಜೆ (2/4ನೇ ಶನಿವಾರ)" : "Bank Holiday (incl. 2nd/4th Sat)";
+    document.getElementById("lgRh").textContent = kn ? "ನಿರ್ಬಂಧಿತ / ಹಬ್ಬಗಳು" : "Restricted / Festival";
+    document.getElementById("lgSun").textContent = kn ? "ಭಾನುವಾರ" : "Sunday";
+    document.getElementById("promoTitle").textContent = kn ? "ನಿಮ್ಮ ವ್ಯವಹಾರಕ್ಕೆ ವೆಬ್‌ಸೈಟ್ ಅಥವಾ ಆನ್‌ಲೈನ್ ಸೆಟಪ್ ಬೇಕೇ?" : "Need a Website or Local Online Setup for Your Business?";
+    document.getElementById("promoSub").textContent = kn ? "ರಾಶಿ ಟೆಕ್ ಸೊಲ್ಯೂಷನ್ಸ್, ಹುಬ್ಬಳ್ಳಿ · ₹1,000 ರಿಂದ ಪ್ರಾರಂಭ (+ ಡೊಮೇನ್) · QR ಸ್ಕ್ಯಾನ್ ಮಾಡಿ" : "Contact Rashi Tech Solutions, Hubli · Single-page static website starting at ₹1,000 (+ domain if needed) · Scan QR to visit rashitechsolution.in";
+    document.getElementById("promoBtn").textContent = kn ? "ರಾಶಿ ಟೆಕ್ ಸಂಪರ್ಕಿಸಿ →" : "Contact Rashi Tech Solutions →";
+    document.getElementById("dlHeading").textContent = kn ? "2027 ಕ್ಯಾಲೆಂಡರ್ ಡೌನ್‌ಲೋಡ್ ಮತ್ತು ಶೇರ್" : "Download & Share 2027 Calendar";
+    document.getElementById("satLabel").textContent = kn ? "2ನೇ ಮತ್ತು 4ನೇ ಶನಿವಾರ ಬ್ಯಾಂಕ್ ರಜೆ ತೋರಿಸಿ" : "Show 2nd & 4th Saturday Bank Holidays";
+    document.getElementById("btnPdf").textContent = kn ? "12 ತಿಂಗಳ ಪೂರ್ಣ PDF ಡೌನ್‌ಲೋಡ್" : "Download Full 2027 PDF (12 Months)";
+    document.getElementById("btnPng").textContent = kn ? "ತಿಂಗಳ PNG ಚಿತ್ರ ಡೌನ್‌ಲೋಡ್" : "Download Month Image (PNG)";
+    document.getElementById("btnIcs").textContent = kn ? ".ICS ರಫ್ತು (Google / Apple)" : "Export .ICS (Google / Apple / Outlook)";
+    document.getElementById("btnWaShare").textContent = kn ? "WhatsApp ನಲ್ಲಿ ಶೇರ್ ಮಾಡಿ" : "Share on WhatsApp";
+    document.getElementById("stCentral").textContent = kn ? "ಕೇಂದ್ರ ಸರ್ಕಾರಿ ರಜೆಗಳು" : "Central Govt Gazetted";
+    document.getElementById("stKa").textContent = kn ? "ಕರ್ನಾಟಕ ಸಾರ್ವತ್ರಿಕ ರಜೆಗಳು" : "Karnataka General";
+    document.getElementById("stRh").textContent = kn ? "ನಿರ್ಬಂಧಿತ / ಹಬ್ಬಗಳು" : "Restricted / Festivals";
+    document.getElementById("stBank").textContent = kn ? "2/4ನೇ ಶನಿವಾರ ಬ್ಯಾಂಕ್ ರಜೆ" : "Saturday Bank Offs";
+    document.getElementById("bdBadge").textContent = kn ? "ಉಚಿತ · 1 ನಿಮಿಷದಲ್ಲಿ ಸಿದ್ಧ" : "Free · Ready in 1 Minute";
+    document.getElementById("bdTitle").textContent = kn ? "ನಿಮ್ಮದೇ ಲೋಗೋ ಹೊಂದಿರುವ 2027 ಕ್ಯಾಲೆಂಡರ್ ಬೇಕೇ?" : "Want Your Own Branded 2027 Calendar?";
+    document.getElementById("bdSub").textContent = kn ? "ನಿಮ್ಮ ಅಂಗಡಿ/ಕಂಪನಿ ಲೋಗೋ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ ಮತ್ತು QR ಕೋಡ್ ಸಹಿತ 12 ತಿಂಗಳ PDF ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ!" : "Upload your shop or company logo, enter your details, and download all 12 months in ONE printable PDF (with auto QR code)!";
+    document.getElementById("btnBuilderPdf").textContent = kn ? "ನನ್ನ 12 ತಿಂಗಳ PDF ಡೌನ್‌ಲೋಡ್" : "Download My 12-Month PDF";
+    document.getElementById("btnBuilderPng").textContent = kn ? "ನನ್ನ ತಿಂಗಳ PNG ಡೌನ್‌ಲೋಡ್" : "Download My Month PNG";
+    document.getElementById("lwHeading").textContent = kn ? "2027 ರ ಪ್ರಮುಖ ದೀರ್ಘ ವಾರಾಂತ್ಯಗಳು" : "Key Long Weekends in 2027 (Karnataka & India)";
+    document.getElementById("growHeading").textContent = kn ? "2027 ರಲ್ಲಿ ನಿಮ್ಮ ವ್ಯವಹಾರವನ್ನು ಆನ್‌ಲೈನ್‌ನಲ್ಲಿ ಬೆಳೆಸಿ" : "Grow Your Business Online in 2027";
+    document.getElementById("topWaShare").href = waShareUrl();
+    document.getElementById("btnWaShare").href = waShareUrl();
+    populateMonthSelect();
+  }
+
   var monthSelect = document.getElementById("monthSelect");
-  MONTHS.forEach(function(m, i){
-    var opt = document.createElement("option");
-    opt.value = i;
-    opt.textContent = m + " 2027";
-    monthSelect.appendChild(opt);
-  });
+  function populateMonthSelect(){
+    var ms = getMonths();
+    monthSelect.innerHTML = "";
+    ms.forEach(function(m, i){
+      var opt = document.createElement("option");
+      opt.value = i;
+      opt.textContent = m + " 2027";
+      monthSelect.appendChild(opt);
+    });
+    monthSelect.value = state.month;
+  }
 
   function renderBrand(){
     var t = THEMES[state.brand.themeKey] || THEMES.navy;
@@ -664,20 +765,22 @@
     document.getElementById("previewLogo").src = state.brand.logoSrc;
     document.getElementById("previewName").textContent = state.brand.name;
     document.getElementById("previewTagline").textContent = state.brand.tagline;
-    var contactParts = [];
-    if (state.brand.phone) contactParts.push(state.brand.phone);
-    if (state.brand.website) contactParts.push(state.brand.website);
-    document.getElementById("previewContact").textContent = contactParts.join(" · ");
+    var parts = [];
+    if (state.brand.phone) parts.push(state.brand.phone);
+    if (state.brand.website) parts.push(state.brand.website);
+    document.getElementById("previewContact").textContent = parts.join(" · ");
+    refreshInlineQr();
   }
 
   function renderMonth(){
     var m = state.month;
-    document.getElementById("monthTitle").textContent = MONTHS[m] + " 2027";
+    var ms = getMonths(), sm = getShortMonths(), ds = getDays();
+    document.getElementById("monthTitle").textContent = ms[m] + " 2027";
     monthSelect.value = m;
 
     var grid = document.getElementById("calGrid");
     grid.innerHTML = "";
-    DAYS.forEach(function(d, idx){
+    ds.forEach(function(d, idx){
       var el = document.createElement("div");
       el.className = "dow" + (idx === 0 ? " sun" : "");
       el.textContent = d;
@@ -721,7 +824,7 @@
       if (isSatBank){
         var st = document.createElement("span");
         st.className = "sat-tag";
-        st.textContent = "Bank";
+        st.textContent = state.lang === "kn" ? "ಬ್ಯಾಂಕ್" : "Bank";
         numRow.appendChild(st);
       }
       cell.appendChild(numRow);
@@ -729,19 +832,18 @@
       hs.slice(0, 2).forEach(function(h){
         var bd = document.createElement("div");
         bd.className = "cell-badge bg-" + primaryCat(h.cats);
-        bd.textContent = h.name;
-        bd.title = h.name;
+        bd.textContent = hName(h);
+        bd.title = hName(h);
         cell.appendChild(bd);
       });
       grid.appendChild(cell);
     }
 
-    /* Side holiday list */
     var listEl = document.getElementById("monthHolidayList");
     document.getElementById("monthCount").textContent = monthItems.length;
     listEl.innerHTML = "";
     if (!monthItems.length){
-      listEl.innerHTML = '<div class="empty-note">No holidays in this filter for ' + MONTHS[m] + ' 2027.</div>';
+      listEl.innerHTML = '<div class="empty-note">' + (state.lang === "kn" ? "ಈ ಫಿಲ್ಟರ್‌ನಲ್ಲಿ ರಜೆಗಳಿಲ್ಲ." : "No holidays in this filter for " + ms[m] + " 2027.") + '</div>';
     } else {
       monthItems.forEach(function(h){
         var dayNum = Number(h.d.slice(8, 10));
@@ -751,8 +853,8 @@
           return '<span class="h-tag bg-' + c + '">' + catLabel(c) + '</span>';
         }).join("");
         item.innerHTML =
-          '<div class="h-date"><strong>' + dayNum + '</strong><small>' + SHORT_MONTHS[m] + '</small></div>' +
-          '<div class="h-body"><p class="h-name">' + h.name + '</p><div class="h-tags">' + tagsHtml + '</div></div>' +
+          '<div class="h-date"><strong>' + dayNum + '</strong><small>' + sm[m] + '</small></div>' +
+          '<div class="h-body"><p class="h-name">' + hName(h) + '</p><div class="h-tags">' + tagsHtml + '</div></div>' +
           '<a class="h-gcal" href="' + gcalUrl(h) + '" target="_blank" rel="noopener" title="Add to Google Calendar">+ GCal</a>';
         listEl.appendChild(item);
       });
@@ -762,6 +864,7 @@
   function renderYear(){
     var yearGrid = document.getElementById("yearGrid");
     yearGrid.innerHTML = "";
+    var ms = getMonths();
     var list = filteredHolidays();
     var map = holidaysByDate(list);
 
@@ -770,10 +873,10 @@
       card.className = "mini-month";
       var h4 = document.createElement("h4");
       var titleSpan = document.createElement("span");
-      titleSpan.textContent = MONTHS[m] + " 2027";
+      titleSpan.textContent = ms[m] + " 2027";
       var openBtn = document.createElement("button");
       openBtn.type = "button";
-      openBtn.textContent = "Open →";
+      openBtn.textContent = state.lang === "kn" ? "ತೆರೆಯಿರಿ →" : "Open →";
       (function(idx){
         openBtn.addEventListener("click", function(){
           state.month = idx;
@@ -786,7 +889,8 @@
 
       var mg = document.createElement("div");
       mg.className = "mini-grid";
-      ["S","M","T","W","T","F","S"].forEach(function(dw, idx){
+      var tinyDays = state.lang === "kn" ? ["ಭಾ","ಸೋ","ಮಂ","ಬು","ಗು","ಶು","ಶ"] : ["S","M","T","W","T","F","S"];
+      tinyDays.forEach(function(dw, idx){
         var dwe = document.createElement("div");
         dwe.className = "mini-dow" + (idx === 0 ? " sun" : "");
         dwe.textContent = dw;
@@ -795,9 +899,7 @@
 
       var first = new Date(2027, m, 1).getDay();
       var dim = new Date(2027, m + 1, 0).getDate();
-      for (var b = 0; b < first; b++){
-        mg.appendChild(document.createElement("div"));
-      }
+      for (var b = 0; b < first; b++) mg.appendChild(document.createElement("div"));
       var mh = [];
       for (var d = 1; d <= dim; d++){
         var key = dateKey(2027, m, d);
@@ -805,7 +907,7 @@
         var hs = map[key] || [];
         var cell = document.createElement("div");
         var cls = "mini-day";
-        if (hs.length){ cls += " hol"; hs.forEach(function(h){ mh.push(dayStr(d) + " " + h.name); }); }
+        if (hs.length){ cls += " hol"; hs.forEach(function(h){ mh.push(pad(d) + " " + hName(h)); }); }
         else if (dt.getDay() === 0) cls += " sun";
         else if (state.showSatBank && isSecondOrFourthSat(2027, m, d)) cls += " sat-bank";
         cell.className = cls;
@@ -828,9 +930,9 @@
       yearGrid.appendChild(card);
     }
   }
-  function dayStr(d){ return pad(d); }
 
   function render(){
+    applyLanguageUI();
     renderBrand();
     renderMonth();
     if (state.view === "year") renderYear();
@@ -843,6 +945,233 @@
     document.getElementById("viewMonthBtn").classList.toggle("active", v === "month");
     document.getElementById("viewYearBtn").classList.toggle("active", v === "year");
     if (v === "year") renderYear();
+  }
+
+  /* Shared high-res Canvas Renderer for a single month (used by PNG AND 12-page PDF!) */
+  function renderMonthToCanvas(m, logoImg){
+    var canvas = document.createElement("canvas");
+    var W = 1200, H = 1697; /* Exact A4 ratio! */
+    canvas.width = W; canvas.height = H;
+    var ctx = canvas.getContext("2d");
+    var t = THEMES[state.brand.themeKey] || THEMES.navy;
+    var ms = getMonths(), sm = getShortMonths(), ds = getDays();
+
+    ctx.fillStyle = "#f4f8fc";
+    ctx.fillRect(0, 0, W, H);
+
+    /* Branded Header */
+    var grad = ctx.createLinearGradient(0, 0, W, 220);
+    grad.addColorStop(0, t.primary);
+    grad.addColorStop(1, t.dark);
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, W, 220);
+    ctx.fillStyle = t.highlight;
+    ctx.fillRect(0, 212, W, 8);
+
+    /* Logo Card */
+    ctx.fillStyle = "#ffffff";
+    roundRect(ctx, 56, 46, 126, 126, 22);
+    ctx.fill();
+    if (logoImg){
+      var iw = logoImg.naturalWidth || 1, ih = logoImg.naturalHeight || 1;
+      var sc = Math.min(106 / iw, 106 / ih);
+      var dw = iw * sc, dh = ih * sc;
+      ctx.drawImage(logoImg, 56 + (126 - dw) / 2, 46 + (126 - dh) / 2, dw, dh);
+    }
+
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "900 44px Archivo, 'Noto Sans Kannada', Arial, sans-serif";
+    ctx.textAlign = "left";
+    ctx.fillText(state.brand.name, 208, 104);
+
+    ctx.fillStyle = t.highlight;
+    ctx.font = "700 22px Archivo, 'Noto Sans Kannada', Arial, sans-serif";
+    ctx.fillText(state.brand.tagline, 208, 142);
+
+    ctx.textAlign = "right";
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "900 36px Archivo, 'Noto Sans Kannada', Arial, sans-serif";
+    ctx.fillText(ms[m], W - 56, 104);
+    ctx.fillStyle = "#cfe2f5";
+    ctx.font = "700 24px Archivo, Arial, sans-serif";
+    ctx.fillText("2027", W - 56, 140);
+
+    /* Weekday Headers */
+    var startX = 56, startY = 264, gridW = W - 112, cellW = gridW / 7, cellH = 136;
+    ctx.textAlign = "center";
+    ctx.font = "900 21px Archivo, 'Noto Sans Kannada', Arial, sans-serif";
+    ds.forEach(function(dw, idx){
+      ctx.fillStyle = idx === 0 ? "#dc2626" : "#4b6278";
+      ctx.fillText(dw, startX + idx * cellW + cellW / 2, startY + 26);
+    });
+
+    var list = filteredHolidays();
+    var map = holidaysByDate(list);
+    var firstDay = new Date(2027, m, 1).getDay();
+    var dim = new Date(2027, m + 1, 0).getDate();
+    var monthItems = [];
+
+    var gy = startY + 46;
+    for (var d = 1; d <= dim; d++){
+      var idx = firstDay + d - 1;
+      var col = idx % 7;
+      var row = Math.floor(idx / 7);
+      var cx = startX + col * cellW + 4;
+      var cy = gy + row * cellH + 4;
+      var cw = cellW - 8, ch = cellH - 8;
+      var key = dateKey(2027, m, d);
+      var isSun = col === 0;
+      var isSatB = state.showSatBank && isSecondOrFourthSat(2027, m, d);
+      var hs = map[key] || [];
+      if (hs.length) hs.forEach(function(h){ monthItems.push(h); });
+
+      ctx.fillStyle = isSun ? "#fff1f2" : (hs.length ? "#e6f2ff" : (isSatB ? "#fff8e6" : "#ffffff"));
+      roundRect(ctx, cx, cy, cw, ch, 14);
+      ctx.fill();
+      ctx.strokeStyle = hs.length ? t.accent : (isSun ? "#fecaca" : "rgba(10,37,64,0.12)");
+      ctx.lineWidth = hs.length ? 2.5 : 1.5;
+      ctx.stroke();
+
+      ctx.textAlign = "left";
+      ctx.fillStyle = isSun ? "#dc2626" : t.primary;
+      ctx.font = "900 30px Archivo, Arial, sans-serif";
+      ctx.fillText(String(d), cx + 14, cy + 38);
+
+      if (isSatB && !hs.length){
+        ctx.fillStyle = "#b45309";
+        ctx.font = "800 13px Archivo, 'Noto Sans Kannada', Arial, sans-serif";
+        ctx.fillText(state.lang === "kn" ? "ಬ್ಯಾಂಕ್ ರಜೆ" : "BANK OFF", cx + 14, cy + ch - 18);
+      }
+      if (hs.length){
+        var lbl = hName(hs[0]);
+        if (lbl.length > 22) lbl = lbl.slice(0, 20) + "…";
+        ctx.fillStyle = t.accent;
+        roundRect(ctx, cx + 8, cy + 54, cw - 16, 52, 8);
+        ctx.fill();
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "800 13.5px Archivo, 'Noto Sans Kannada', Arial, sans-serif";
+        wrapText(ctx, lbl, cx + 14, cy + 74, cw - 28, 18, 2);
+      }
+    }
+
+    /* Holidays list box */
+    var ly = gy + 6 * cellH + 28;
+    ctx.fillStyle = "#ffffff";
+    roundRect(ctx, 56, ly, W - 112, 340, 20);
+    ctx.fill();
+    ctx.strokeStyle = "rgba(10,37,64,0.12)";
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    ctx.textAlign = "left";
+    ctx.fillStyle = t.primary;
+    ctx.font = "900 24px Archivo, 'Noto Sans Kannada', Arial, sans-serif";
+    ctx.fillText(ms[m] + " 2027 — " + (state.lang === "kn" ? "ಪ್ರಮುಖ ರಜೆಗಳು" : "Key Holidays"), 84, ly + 44);
+
+    ctx.font = "700 18.5px Archivo, 'Noto Sans Kannada', Arial, sans-serif";
+    var maxShow = Math.min(monthItems.length, 12);
+    for (var i = 0; i < maxShow; i++){
+      var hx = i < 6 ? 84 : 610;
+      var hy = ly + 88 + (i % 6) * 40;
+      var dn = monthItems[i].d.slice(8, 10);
+      ctx.fillStyle = t.accent;
+      ctx.fillText(dn + " " + sm[m], hx, hy);
+      ctx.fillStyle = "#1e3a5f";
+      var nm = hName(monthItems[i]);
+      if (nm.length > 34) nm = nm.slice(0, 32) + "…";
+      ctx.fillText("— " + nm, hx + 86, hy);
+    }
+    if (!monthItems.length){
+      ctx.fillStyle = "#64748b";
+      ctx.fillText(state.lang === "kn" ? "ಈ ಫಿಲ್ಟರ್‌ನಲ್ಲಿ ರಜೆಗಳಿಲ್ಲ." : "No holidays in the selected filter for this month.", 84, ly + 94);
+    }
+
+    /* Footer with QR code + Rashi Tech Solutions promo */
+    ctx.fillStyle = t.dark;
+    ctx.fillRect(0, H - 175, W, 175);
+    ctx.fillStyle = t.highlight;
+    ctx.fillRect(0, H - 175, W, 7);
+
+    var qrC = document.createElement("canvas");
+    qrC.width = 128; qrC.height = 128;
+    drawQrOnCanvas(qrC, qrUrl(), "#06182b");
+    ctx.fillStyle = "#ffffff";
+    roundRect(ctx, W - 180, H - 150, 124, 124, 12);
+    ctx.fill();
+    ctx.drawImage(qrC, W - 174, H - 144, 112, 112);
+
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "900 26px Archivo, Arial, sans-serif";
+    ctx.fillText(state.brand.phone + (state.brand.website ? "  ·  " + state.brand.website : ""), 56, H - 104);
+
+    ctx.fillStyle = t.highlight;
+    ctx.font = "700 20px Archivo, 'Noto Sans Kannada', Arial, sans-serif";
+    ctx.fillText("Powered by Rashi Tech Solutions · Websites & Local Online Setup · Hubli", 56, H - 64);
+
+    ctx.fillStyle = "#cfe2f5";
+    ctx.font = "600 17px Archivo, Arial, sans-serif";
+    ctx.fillText("Scan QR → " + qrUrl().replace(/^https?:\/\//, "") + "  ·  Page " + (m + 1) + " of 12", 56, H - 34);
+
+    return canvas;
+  }
+
+  function loadLogoImage(cb){
+    var img = new Image();
+    img.crossOrigin = "anonymous";
+    img.onload = function(){ cb(img); };
+    img.onerror = function(){ cb(null); };
+    img.src = state.brand.logoSrc;
+  }
+
+  function slugify(s){
+    return (s || "rashi-tech-solutions").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "calendar";
+  }
+
+  /* Download Single Month PNG */
+  function downloadMonthPNG(){
+    loadLogoImage(function(logoImg){
+      var canvas = renderMonthToCanvas(state.month, logoImg);
+      var a = document.createElement("a");
+      a.href = canvas.toDataURL("image/png");
+      a.download = "2027-" + MONTHS_EN[state.month].toLowerCase() + "-" + slugify(state.brand.name) + ".png";
+      a.click();
+    });
+  }
+
+  /* Download ALL 12 Months in ONE Single A4 PDF (NO print dialog!) */
+  function downloadFullPDF(){
+    var status = document.getElementById("pdfStatus");
+    var b1 = document.getElementById("btnPdf");
+    var b2 = document.getElementById("btnBuilderPdf");
+    if (!window.jspdf || !window.jspdf.jsPDF){
+      status.textContent = "PDF library is still loading — please try again in a second.";
+      return;
+    }
+    b1.disabled = true; b2.disabled = true;
+    status.textContent = state.lang === "kn" ? "12 ತಿಂಗಳ PDF ಸಿದ್ಧಪಡಿಸಲಾಗುತ್ತಿದೆ..." : "Preparing 12-month PDF...";
+
+    loadLogoImage(function(logoImg){
+      var pdf = new window.jspdf.jsPDF({ orientation: "portrait", unit: "mm", format: "a4", compress: true });
+      var m = 0;
+      function nextPage(){
+        status.textContent = (state.lang === "kn" ? "PDF ರಚಿಸಲಾಗುತ್ತಿದೆ (" : "Generating PDF (") + (m + 1) + "/12)...";
+        var canvas = renderMonthToCanvas(m, logoImg);
+        var dataUrl = canvas.toDataURL("image/jpeg", 0.9);
+        if (m > 0) pdf.addPage("a4", "portrait");
+        pdf.addImage(dataUrl, "JPEG", 0, 0, 210, 297, undefined, "FAST");
+        m++;
+        if (m < 12){
+          setTimeout(nextPage, 20);
+        } else {
+          pdf.save("2027-calendar-" + slugify(state.brand.name) + "-12-months.pdf");
+          status.textContent = state.lang === "kn" ? "12 ತಿಂಗಳ PDF ಡೌನ್‌ಲೋಡ್ ಆಗಿದೆ!" : "Downloaded 12-month PDF!";
+          b1.disabled = false; b2.disabled = false;
+          setTimeout(function(){ status.textContent = ""; }, 4000);
+        }
+      }
+      setTimeout(nextPage, 20);
+    });
   }
 
   /* Export .ICS */
@@ -881,174 +1210,6 @@
     setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1000);
   }
 
-  /* Export Current Month as high-res Shareable PNG (1200 x 1500) */
-  function downloadMonthPNG(){
-    var canvas = document.createElement("canvas");
-    var W = 1200, H = 1500;
-    canvas.width = W; canvas.height = H;
-    var ctx = canvas.getContext("2d");
-    var t = THEMES[state.brand.themeKey] || THEMES.navy;
-    var m = state.month;
-
-    function finishDraw(logoImg){
-      ctx.fillStyle = "#f4f8fc";
-      ctx.fillRect(0, 0, W, H);
-
-      /* Branded Header */
-      var grad = ctx.createLinearGradient(0, 0, W, 210);
-      grad.addColorStop(0, t.primary);
-      grad.addColorStop(1, t.dark);
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, W, 210);
-      ctx.fillStyle = t.highlight;
-      ctx.fillRect(0, 202, W, 8);
-
-      /* Logo Card */
-      ctx.fillStyle = "#ffffff";
-      roundRect(ctx, 56, 44, 120, 120, 22);
-      ctx.fill();
-      if (logoImg){
-        var iw = logoImg.naturalWidth || 1, ih = logoImg.naturalHeight || 1;
-        var sc = Math.min(100 / iw, 100 / ih);
-        var dw = iw * sc, dh = ih * sc;
-        ctx.drawImage(logoImg, 56 + (120 - dw) / 2, 44 + (120 - dh) / 2, dw, dh);
-      }
-
-      ctx.fillStyle = "#ffffff";
-      ctx.font = "900 44px Archivo, Arial, sans-serif";
-      ctx.textAlign = "left";
-      ctx.fillText(state.brand.name, 204, 102);
-
-      ctx.fillStyle = t.highlight;
-      ctx.font = "700 22px Archivo, Arial, sans-serif";
-      ctx.fillText(state.brand.tagline, 204, 138);
-
-      ctx.textAlign = "right";
-      ctx.fillStyle = "#ffffff";
-      ctx.font = "900 32px Archivo, Arial, sans-serif";
-      ctx.fillText(MONTHS[m].toUpperCase(), W - 56, 98);
-      ctx.fillStyle = "#cfe2f5";
-      ctx.font = "700 22px Archivo, Arial, sans-serif";
-      ctx.fillText("2027", W - 56, 132);
-
-      /* Weekday Headers */
-      var startX = 56, startY = 250, gridW = W - 112, cellW = gridW / 7, cellH = 122;
-      ctx.textAlign = "center";
-      ctx.font = "900 20px Archivo, Arial, sans-serif";
-      DAYS.forEach(function(dw, idx){
-        ctx.fillStyle = idx === 0 ? "#dc2626" : "#4b6278";
-        ctx.fillText(dw.toUpperCase(), startX + idx * cellW + cellW / 2, startY + 26);
-      });
-
-      var list = filteredHolidays();
-      var map = holidaysByDate(list);
-      var firstDay = new Date(2027, m, 1).getDay();
-      var dim = new Date(2027, m + 1, 0).getDate();
-      var monthItems = [];
-
-      var gy = startY + 46;
-      for (var d = 1; d <= dim; d++){
-        var idx = firstDay + d - 1;
-        var col = idx % 7;
-        var row = Math.floor(idx / 7);
-        var cx = startX + col * cellW + 4;
-        var cy = gy + row * cellH + 4;
-        var cw = cellW - 8, ch = cellH - 8;
-        var key = dateKey(2027, m, d);
-        var isSun = col === 0;
-        var isSatB = state.showSatBank && isSecondOrFourthSat(2027, m, d);
-        var hs = map[key] || [];
-        if (hs.length) hs.forEach(function(h){ monthItems.push(h); });
-
-        ctx.fillStyle = isSun ? "#fff1f2" : (hs.length ? "#e6f2ff" : (isSatB ? "#fff8e6" : "#ffffff"));
-        roundRect(ctx, cx, cy, cw, ch, 14);
-        ctx.fill();
-        ctx.strokeStyle = hs.length ? t.accent : (isSun ? "#fecaca" : "rgba(10,37,64,0.12)");
-        ctx.lineWidth = hs.length ? 2.5 : 1.5;
-        ctx.stroke();
-
-        ctx.textAlign = "left";
-        ctx.fillStyle = isSun ? "#dc2626" : t.primary;
-        ctx.font = "900 28px Archivo, Arial, sans-serif";
-        ctx.fillText(String(d), cx + 14, cy + 36);
-
-        if (isSatB && !hs.length){
-          ctx.fillStyle = "#b45309";
-          ctx.font = "800 13px Archivo, Arial, sans-serif";
-          ctx.fillText("BANK OFF", cx + 14, cy + ch - 16);
-        }
-        if (hs.length){
-          var lbl = hs[0].name;
-          if (lbl.length > 22) lbl = lbl.slice(0, 20) + "…";
-          ctx.fillStyle = t.accent;
-          roundRect(ctx, cx + 8, cy + 48, cw - 16, 48, 8);
-          ctx.fill();
-          ctx.fillStyle = "#ffffff";
-          ctx.font = "800 13px Archivo, Arial, sans-serif";
-          wrapText(ctx, lbl, cx + 14, cy + 68, cw - 28, 17, 2);
-        }
-      }
-
-      /* Holidays list box */
-      var ly = gy + 6 * cellH + 22;
-      ctx.fillStyle = "#ffffff";
-      roundRect(ctx, 56, ly, W - 112, 260, 18);
-      ctx.fill();
-      ctx.strokeStyle = "rgba(10,37,64,0.12)";
-      ctx.lineWidth = 1.5;
-      ctx.stroke();
-
-      ctx.textAlign = "left";
-      ctx.fillStyle = t.primary;
-      ctx.font = "900 22px Archivo, Arial, sans-serif";
-      ctx.fillText(MONTHS[m] + " 2027 — Key Holidays", 82, ly + 38);
-
-      ctx.font = "700 18px Archivo, Arial, sans-serif";
-      var maxShow = Math.min(monthItems.length, 8);
-      for (var i = 0; i < maxShow; i++){
-        var hx = i < 4 ? 82 : 610;
-        var hy = ly + 78 + (i % 4) * 40;
-        var dn = monthItems[i].d.slice(8, 10);
-        ctx.fillStyle = t.accent;
-        ctx.fillText(dn + " " + SHORT_MONTHS[m], hx, hy);
-        ctx.fillStyle = "#1e3a5f";
-        var nm = monthItems[i].name;
-        if (nm.length > 34) nm = nm.slice(0, 32) + "…";
-        ctx.fillText("— " + nm, hx + 86, hy);
-      }
-      if (!monthItems.length){
-        ctx.fillStyle = "#64748b";
-        ctx.fillText("No holidays in the selected filter for this month.", 82, ly + 88);
-      }
-
-      /* Promotional Footer */
-      ctx.fillStyle = t.dark;
-      ctx.fillRect(0, H - 150, W, 150);
-      ctx.fillStyle = t.highlight;
-      ctx.fillRect(0, H - 150, W, 6);
-
-      ctx.textAlign = "left";
-      ctx.fillStyle = "#ffffff";
-      ctx.font = "900 24px Archivo, Arial, sans-serif";
-      ctx.fillText(state.brand.phone + (state.brand.website ? "  ·  " + state.brand.website : ""), 56, H - 92);
-
-      ctx.fillStyle = t.highlight;
-      ctx.font = "700 19px Archivo, Arial, sans-serif";
-      ctx.fillText("Powered by Rashi Tech Solutions · Websites & Local Online Setup · rashitechsolution.in", 56, H - 52);
-
-      var a = document.createElement("a");
-      a.href = canvas.toDataURL("image/png");
-      a.download = "2027-" + MONTHS[m].toLowerCase() + "-calendar.png";
-      a.click();
-    }
-
-    var img = new Image();
-    img.crossOrigin = "anonymous";
-    img.onload = function(){ finishDraw(img); };
-    img.onerror = function(){ finishDraw(null); };
-    img.src = state.brand.logoSrc;
-  }
-
   function roundRect(ctx, x, y, w, h, r){
     ctx.beginPath();
     ctx.moveTo(x + r, y);
@@ -1076,12 +1237,17 @@
   }
 
   /* Wire events */
+  document.getElementById("btnLang").addEventListener("click", function(){
+    state.lang = state.lang === "en" ? "kn" : "en";
+    render();
+  });
   document.querySelectorAll(".pill[data-filter]").forEach(function(btn){
     btn.addEventListener("click", function(){
       document.querySelectorAll(".pill[data-filter]").forEach(function(b){ b.classList.remove("active"); });
       btn.classList.add("active");
       state.filter = btn.getAttribute("data-filter");
-      render();
+      renderMonth();
+      if (state.view === "year") renderYear();
     });
   });
 
@@ -1097,15 +1263,13 @@
     state.month = Number(monthSelect.value); renderMonth();
   });
   document.getElementById("toggleSatBank").addEventListener("change", function(e){
-    state.showSatBank = e.target.checked; render();
+    state.showSatBank = e.target.checked; renderMonth(); if (state.view === "year") renderYear();
   });
 
   document.getElementById("btnIcs").addEventListener("click", downloadICS);
-  document.getElementById("btnIcsHero").addEventListener("click", downloadICS);
-  document.getElementById("btnPrint").addEventListener("click", function(){ window.print(); });
-  document.getElementById("btnBuilderPrint").addEventListener("click", function(){ window.print(); });
+  document.getElementById("btnPdf").addEventListener("click", downloadFullPDF);
+  document.getElementById("btnBuilderPdf").addEventListener("click", downloadFullPDF);
   document.getElementById("btnPng").addEventListener("click", downloadMonthPNG);
-  document.getElementById("btnPngHero").addEventListener("click", downloadMonthPNG);
   document.getElementById("btnBuilderPng").addEventListener("click", downloadMonthPNG);
 
   /* Custom brand builder */
@@ -1158,6 +1322,7 @@
   });
 
   render();
+  window.addEventListener("load", refreshInlineQr);
 })();
 </script>
 </body>
