@@ -871,10 +871,12 @@
   var _edKey = ((_urlParams.get("key") || _urlParams.get("edition") || "").trim().toLowerCase());
   var IS_HH_EDITION = (_edKey === "hubballihunters" || _edKey === "hublihunters" || _edKey === "hh");
   var IS_UK_EDITION = (_edKey === "uknaturestay" || _edKey === "uknature" || _edKey === "uk");
+  var IS_KUSHI_EDITION = (_edKey === "kushitravels" || _edKey === "khushitravels" || _edKey === "kushi" || _edKey === "khushi");
   var IS_AVETO_EDITION = (_edKey === "avetoconsulting" || _edKey === "avitoconsulting" || _edKey === "aveto" || _edKey === "avito");
-  var IS_VIP_EDITION = IS_HH_EDITION || IS_UK_EDITION || IS_AVETO_EDITION;
+  var IS_VIP_EDITION = IS_HH_EDITION || IS_UK_EDITION || IS_KUSHI_EDITION || IS_AVETO_EDITION;
   var HH_URL = "https://hubballihunters.in/";
   var UK_URL = "https://uknaturestay.com/";
+  var KUSHI_URL = "https://kushitravels.com/";
 
   var HH_LOGO_SVG = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">' +
@@ -977,6 +979,13 @@
     website: "uknaturestay.com",
     logoSrc: "assets/uk/logo.png",
     themeKey: "emerald"
+  } : IS_KUSHI_EDITION ? {
+    name: "Kushi Tours & Travels",
+    tagline: "Journey Beyond Your Imagination · Hubli · 2000+ Cities",
+    phone: "+91 99455 99193",
+    website: "kushitravels.com",
+    logoSrc: "assets/kushi/logo.png",
+    themeKey: "navy"
   } : IS_AVETO_EDITION ? {
     name: "Rashi Tech Solutions",
     tagline: "2027 India & Karnataka Holiday Calendar",
@@ -992,6 +1001,21 @@
     logoSrc: "logo.png",
     themeKey: "navy"
   };
+
+  var KUSHI_SPOTS = [
+    { en:"Local & Outstation Taxi Service", kn:"ಸ್ಥಳೀಯ ಮತ್ತು ಹೊರವಲಯ ಟ್ಯಾಕ್ಸಿ ಸೇವೆ", desc:"Reliable 24/7 cab service across Hubli & 2000+ cities.", descKn:"ಹುಬ್ಬಳ್ಳಿ ಮತ್ತು 2000+ ನಗರಗಳಲ್ಲಿ 24/7 ನಂಬಿಕಸ್ಥ ಕ್ಯಾಬ್ ಸೇವೆ.", img:"assets/kushi/kushi-01.webp" },
+    { en:"Toyota Innova — Family Comfort", kn:"ಟೊಯೊಟಾ ಇನೋವಾ — ಕುಟುಂಬ ಪ್ರಯಾಣ", desc:"Clean, hygienic & spacious SUVs for long journeys.", descKn:"ದೂರದ ಪ್ರಯಾಣಗಳಿಗೆ ಸ್ವಚ್ಛ ಮತ್ತು ವಿಶಾಲ SUV ಕಾರುಗಳು.", img:"assets/kushi/kushi-02.webp" },
+    { en:"Toyota Innova Hycross — Luxury", kn:"ಇನೋವಾ ಹೈಕ್ರಾಸ್ — ಐಷಾರಾಮಿ ಸವಾರಿ", desc:"Executive comfort for corporate & VIP travel.", descKn:"ಕಾರ್ಪೊರೇಟ್ ಮತ್ತು VIP ಪ್ರಯಾಣಕ್ಕೆ ಐಷಾರಾಮಿ ಸೌಕರ್ಯ.", img:"assets/kushi/kushi-03.webp" },
+    { en:"Our Complete Premium Fleet", kn:"ನಮ್ಮ ಪ್ರೀಮಿಯಂ ವಾಹನಗಳ ಸಮೂಹ", desc:"Sedans, SUVs, Travellers & Luxury Coaches on demand.", descKn:"ಸೆಡಾನ್, SUV, ಟ್ರಾವೆಲರ್ ಮತ್ತು ಲಕ್ಸುರಿ ಕೋಚ್‌ಗಳು.", img:"assets/kushi/kushi-04.webp" },
+    { en:"Swift Dzire — City & Highway", kn:"ಸ್ವಿಫ್ಟ್ ಡಿಜೈರ್ — ನಗರ ಮತ್ತು ಹೆದ್ದಾರಿ", desc:"Punctual, budget-friendly rides with expert chauffeurs.", descKn:"ನಂಬಿಕಸ್ಥ ಚಾಲಕರೊಂದಿಗೆ ಸಮಯಕ್ಕೆ ಸರಿಯಾದ ಸೇವೆ.", img:"assets/kushi/kushi-05.webp" },
+    { en:"Maruti Ertiga — Group Rides", kn:"ಮಾರುತಿ ಎರ್ಟಿಗಾ — ಗುಂಪು ಪ್ರಯಾಣ", desc:"Perfect 6-7 seater for family tours & airport drops.", descKn:"ಕುಟುಂಬ ಪ್ರವಾಸ ಮತ್ತು ಏರ್‌ಪೋರ್ಟ್ ಡ್ರಾಪ್‌ಗಳಿಗೆ ಸೂಕ್ತ.", img:"assets/kushi/kushi-06.webp" },
+    { en:"Kia Carens — Modern MPV", kn:"ಕಿಯಾ ಕ್ಯಾರೆನ್ಸ್ — ಆಧುನಿಕ MPV", desc:"Smooth rides with transparent billing & zero hidden fees.", descKn:"ಪಾರದರ್ಶಕ ಬಿಲ್ಲಿಂಗ್‌ನೊಂದಿಗೆ ಆರಾಮದಾಯಕ ಸವಾರಿ.", img:"assets/kushi/kushi-07.webp" },
+    { en:"Tempo Traveller (13 Seater)", kn:"ಟೆಂಪೊ ಟ್ರಾವೆಲರ್ (13 ಆಸನ)", desc:"Ideal for corporate outings, weddings & pilgrimage trips.", descKn:"ಕಾರ್ಪೊರೇಟ್ ಪ್ರವಾಸ, ಮದುವೆ ಮತ್ತು ತೀರ್ಥಯಾತ್ರೆಗಳಿಗೆ ಸೂಕ್ತ.", img:"assets/kushi/kushi-08.webp" },
+    { en:"Toyota Etios — Prime Sedan", kn:"ಟೊಯೊಟಾ ಎಟಿಯೋಸ್ — ಪ್ರೈಮ್ ಸೆಡಾನ್", desc:"Dependable one-way & round-trip outstation drops.", descKn:"ಒನ್-ವೇ ಮತ್ತು ರೌಂಡ್-ಟ್ರಿಪ್ ಹೊರವಲಯ ಪ್ರಯಾಣ.", img:"assets/kushi/kushi-09.webp" },
+    { en:"Toyota Glanza — Smart Hatch", kn:"ಟೊಯೊಟಾ ಗ್ಲಾಂಜಾ — ಸ್ಮಾರ್ಟ್ ಹ್ಯಾಚ್", desc:"Comfortable city commutes around Hubli-Dharwad.", descKn:"ಹುಬ್ಬಳ್ಳಿ-ಧಾರವಾಡದಲ್ಲಿ ಸುಗಮ ನಗರ ಸಂಚಾರ.", img:"assets/kushi/kushi-10.webp" },
+    { en:"Innova Crysta — Signature Ride", kn:"ಇನೋವಾ ಕ್ರಿಸ್ಟಾ — ಸಿಗ್ನೇಚರ್ ರೈಡ್", desc:"Trusted choice for families, events & business guests.", descKn:"ಕುಟುಂಬ, ಸಮಾರಂಭ ಮತ್ತು ವ್ಯವಹಾರ ಅತಿಥಿಗಳ ಮೊದಲ ಆಯ್ಕೆ.", img:"assets/kushi/kushi-11.webp" },
+    { en:"Airport Transfers & Packages", kn:"ಏರ್‌ಪೋರ್ಟ್ ಟ್ರಾನ್ಸ್‌ಫರ್ ಮತ್ತು ಪ್ಯಾಕೇಜ್", desc:"Punctual pickups, holiday packages & visa support.", descKn:"ಸಮಯಕ್ಕೆ ಸರಿಯಾದ ಪಿಕಪ್, ಪ್ರವಾಸ ಪ್ಯಾಕೇಜ್ ಮತ್ತು ವೀಸಾ ಸಹಾಯ.", img:"assets/kushi/kushi-12.webp" }
+  ];
 
   if (IS_HH_EDITION){
     for (var _hi = 0; _hi < 12; _hi++){
@@ -1023,6 +1047,22 @@
         c1: "#064e3b",
         c2: "#10b981",
         sun: "#fbbf24"
+      };
+    }
+  } else if (IS_KUSHI_EDITION){
+    for (var _ki = 0; _ki < 12; _ki++){
+      var _ks = KUSHI_SPOTS[_ki];
+      SPOTS[_ki] = {
+        en: _ks.en,
+        kn: _ks.kn,
+        desc: _ks.desc,
+        descKn: _ks.descKn,
+        map: "Kushi Tours and Travels Court Circle Hubli",
+        img: _ks.img,
+        kind: "hills",
+        c1: "#0a2540",
+        c2: "#0b6fe0",
+        sun: "#ffd21f"
       };
     }
   }
@@ -1301,10 +1341,12 @@
       ? (kn ? "ಹುಬ್ಬಳ್ಳಿ ಹಂಟರ್ಸ್ · ಚಿತ್ರದ ಝಲಕ್" : "Hubballi Hunters · Film Promo Glimpse")
       : IS_UK_EDITION
         ? (kn ? "UK Nature Stay · ಯಲ್ಲಾಪುರ ರೆಸಾರ್ಟ್" : "UK Nature Stay · Yellapur Eco Resort")
-        : (kn ? "ಹುಬ್ಬಳ್ಳಿ-ಧಾರವಾಡ · ಈ ತಿಂಗಳ ಸ್ಥಳ" : "Explore Hubli-Dharwad · Place of the Month");
-    document.getElementById("spotMapLink").textContent = (IS_HH_EDITION || IS_UK_EDITION) ? (kn ? "ಅಧಿಕೃತ ವೆಬ್‌ಸೈಟ್ →" : "Official Site →") : (kn ? "ನಕ್ಷೆಯಲ್ಲಿ ತೆರೆಯಿರಿ →" : "Open in Maps →");
+        : IS_KUSHI_EDITION
+          ? (kn ? "ಖುಷಿ ಟೂರ್ಸ್ & ಟ್ರಾವೆಲ್ಸ್ · ಹುಬ್ಬಳ್ಳಿ" : "Kushi Tours & Travels · Hubli")
+          : (kn ? "ಹುಬ್ಬಳ್ಳಿ-ಧಾರವಾಡ · ಈ ತಿಂಗಳ ಸ್ಥಳ" : "Explore Hubli-Dharwad · Place of the Month");
+    document.getElementById("spotMapLink").textContent = (IS_HH_EDITION || IS_UK_EDITION || IS_KUSHI_EDITION) ? (kn ? "ಅಧಿಕೃತ ವೆಬ್‌ಸೈಟ್ →" : "Official Site →") : (kn ? "ನಕ್ಷೆಯಲ್ಲಿ ತೆರೆಯಿರಿ →" : "Open in Maps →");
     document.getElementById("spotAllLink").textContent = kn ? "ಎಲ್ಲಾ 63 ಸ್ಥಳಗಳು" : "All 63 Spots";
-    document.getElementById("spotQrCap").textContent = IS_HH_EDITION ? (kn ? "ಚಿತ್ರದ ಲಿಂಕ್" : "Scan Film") : IS_UK_EDITION ? (kn ? "ಬುಕ್ ಮಾಡಿ" : "Book Stay") : (kn ? "ಸ್ಕ್ಯಾನ್ ಮಾಡಿ" : "Scan Place");
+    document.getElementById("spotQrCap").textContent = IS_HH_EDITION ? (kn ? "ಚಿತ್ರದ ಲಿಂಕ್" : "Scan Film") : IS_UK_EDITION ? (kn ? "ಬುಕ್ ಮಾಡಿ" : "Book Stay") : IS_KUSHI_EDITION ? (kn ? "ಬುಕ್ ಮಾಡಿ" : "Book Ride") : (kn ? "ಸ್ಕ್ಯಾನ್ ಮಾಡಿ" : "Scan Place");
     document.getElementById("lgCentral").textContent = kn ? "ಕೇಂದ್ರ ಸರ್ಕಾರ (ಗೆಜೆಟೆಡ್)" : "Central Govt (Gazetted)";
     document.getElementById("lgKa").textContent = kn ? "ಕರ್ನಾಟಕ ಸರ್ಕಾರ (ಸಾರ್ವತ್ರಿಕ)" : "Karnataka Govt (General)";
     document.getElementById("lgBank").textContent = kn ? "ಬ್ಯಾಂಕ್ ರಜೆ (2/4ನೇ ಶನಿವಾರ)" : "Bank Holiday (incl. 2nd/4th Sat)";
@@ -1404,6 +1446,15 @@
       if (qrWrap) qrWrap.style.display = "";
       var sqUk = document.getElementById("spotQr");
       if (sqUk) drawQrOnCanvas(sqUk, UK_URL, "#064e3b");
+    } else if (IS_KUSHI_EDITION){
+      if (kickerEl) kickerEl.textContent = kn ? "ಖುಷಿ ಟೂರ್ಸ್ & ಟ್ರಾವೆಲ್ಸ್ · ಹುಬ್ಬಳ್ಳಿ" : "Kushi Tours & Travels · Hubli";
+      document.getElementById("spotName").textContent = kn ? spot.kn : spot.en;
+      document.getElementById("spotDesc").textContent = kn ? spot.descKn : spot.desc;
+      if (mapLink){ mapLink.href = KUSHI_URL; mapLink.textContent = kn ? "ಅಧಿಕೃತ ವೆಬ್‌ಸೈಟ್ →" : "Official Site →"; mapLink.style.display = ""; }
+      if (allLink) allLink.style.display = "none";
+      if (qrWrap) qrWrap.style.display = "";
+      var sqKu = document.getElementById("spotQr");
+      if (sqKu) drawQrOnCanvas(sqKu, KUSHI_URL, "#0a2540");
     } else {
       if (kickerEl) kickerEl.textContent = kn ? "ಹುಬ್ಬಳ್ಳಿ-ಧಾರವಾಡ · ಈ ತಿಂಗಳ ಸ್ಥಳ" : "Explore Hubli-Dharwad · Place of the Month";
       document.getElementById("spotName").textContent = kn ? spot.kn : spot.en;
@@ -1627,7 +1678,7 @@
     var custom = hasCustomPhoto(m);
     var heroSrc = monthBannerSrc(m);
     var heroAlt = custom ? (state.brand.name + " - " + ms[m] + " 2027") : (state.lang === "kn" ? spot.kn : spot.en);
-    var heroKicker = custom ? (ms[m].toUpperCase() + " 2027") : (IS_HH_EDITION ? (state.lang === "kn" ? "ಹುಬ್ಬಳ್ಳಿ ಹಂಟರ್ಸ್ · ಚಿತ್ರದ ಝಲಕ್" : "FILM PROMO · HUBBALLI HUNTERS") : IS_UK_EDITION ? (state.lang === "kn" ? "ಯಲ್ಲಾಪುರ · ಉತ್ತರ ಕನ್ನಡ" : "YELLAPUR · ECO RESORT") : (state.lang === "kn" ? "ಹುಬ್ಬಳ್ಳಿ-ಧಾರವಾಡ" : "HUBLI-DHARWAD"));
+    var heroKicker = custom ? (ms[m].toUpperCase() + " 2027") : (IS_HH_EDITION ? (state.lang === "kn" ? "ಹುಬ್ಬಳ್ಳಿ ಹಂಟರ್ಸ್ · ಚಿತ್ರದ ಝಲಕ್" : "FILM PROMO · HUBBALLI HUNTERS") : IS_UK_EDITION ? (state.lang === "kn" ? "ಯಲ್ಲಾಪುರ · ಉತ್ತರ ಕನ್ನಡ" : "YELLAPUR · ECO RESORT") : IS_KUSHI_EDITION ? (state.lang === "kn" ? "ಖುಷಿ ಟ್ರಾವೆಲ್ಸ್ · ಹುಬ್ಬಳ್ಳಿ" : "KUSHI TRAVELS · HUBLI") : (state.lang === "kn" ? "ಹುಬ್ಬಳ್ಳಿ-ಧಾರವಾಡ" : "HUBLI-DHARWAD"));
     var heroTitle = custom ? state.brand.name : (state.lang === "kn" ? spot.kn : spot.en);
 
     return '<div class="dp-hero">' +
@@ -1826,7 +1877,7 @@
     } else {
       ctx.fillStyle = t.highlight;
       ctx.font = "900 15px Archivo, 'Noto Sans Kannada', Arial, sans-serif";
-      ctx.fillText(IS_HH_EDITION ? (state.lang === "kn" ? "ಹುಬ್ಬಳ್ಳಿ ಹಂಟರ್ಸ್ · ಚಿತ್ರದ ಝಲಕ್" : "HUBBALLI HUNTERS · FILM PROMO GLIMPSE") : IS_UK_EDITION ? (state.lang === "kn" ? "UK NATURE STAY · ಯಲ್ಲಾಪುರ ರೆಸಾರ್ಟ್" : "UK NATURE STAY · YELLAPUR ECO RESORT") : (state.lang === "kn" ? "ಹುಬ್ಬಳ್ಳಿ-ಧಾರವಾಡ · ಈ ತಿಂಗಳ ಸ್ಥಳ" : "EXPLORE HUBLI-DHARWAD · PLACE OF THE MONTH"), 82, sy + sh - 78);
+      ctx.fillText(IS_HH_EDITION ? (state.lang === "kn" ? "ಹುಬ್ಬಳ್ಳಿ ಹಂಟರ್ಸ್ · ಚಿತ್ರದ ಝಲಕ್" : "HUBBALLI HUNTERS · FILM PROMO GLIMPSE") : IS_UK_EDITION ? (state.lang === "kn" ? "UK NATURE STAY · ಯಲ್ಲಾಪುರ ರೆಸಾರ್ಟ್" : "UK NATURE STAY · YELLAPUR ECO RESORT") : IS_KUSHI_EDITION ? (state.lang === "kn" ? "ಖುಷಿ ಟೂರ್ಸ್ & ಟ್ರಾವೆಲ್ಸ್ · ಹುಬ್ಬಳ್ಳಿ" : "KUSHI TOURS & TRAVELS · HUBLI") : (state.lang === "kn" ? "ಹುಬ್ಬಳ್ಳಿ-ಧಾರವಾಡ · ಈ ತಿಂಗಳ ಸ್ಥಳ" : "EXPLORE HUBLI-DHARWAD · PLACE OF THE MONTH"), 82, sy + sh - 78);
       ctx.fillStyle = "#ffffff";
       ctx.font = "900 32px Archivo, 'Noto Sans Kannada', Arial, sans-serif";
       ctx.fillText(state.lang === "kn" ? spot.kn : spot.en, 82, sy + sh - 44);
@@ -1836,7 +1887,7 @@
 
       var sqC = document.createElement("canvas");
       sqC.width = 96; sqC.height = 96;
-      drawQrOnCanvas(sqC, IS_HH_EDITION ? HH_URL : IS_UK_EDITION ? UK_URL : OTTAM_URL, IS_HH_EDITION ? "#6b1026" : IS_UK_EDITION ? "#064e3b" : "#0a2540");
+      drawQrOnCanvas(sqC, IS_HH_EDITION ? HH_URL : IS_UK_EDITION ? UK_URL : IS_KUSHI_EDITION ? KUSHI_URL : OTTAM_URL, IS_HH_EDITION ? "#6b1026" : IS_UK_EDITION ? "#064e3b" : "#0a2540");
       ctx.fillStyle = "#ffffff";
       roundRect(ctx, W - 180, sy + sh - 122, 102, 102, 12);
       ctx.fill();
@@ -2522,6 +2573,18 @@
     if (rbUk) rbUk.textContent = "Reset to UK Nature Stay Edition";
     document.querySelectorAll(".swatch[data-theme]").forEach(function(s){
       s.classList.toggle("active", s.getAttribute("data-theme") === "emerald");
+    });
+  } else if (IS_KUSHI_EDITION){
+    document.title = "Kushi Tours & Travels · Special 2027 3D Calendar | Rashi Tech Solutions";
+    var vbKu = document.getElementById("vipBanner");
+    if (vbKu){
+      vbKu.innerHTML = '<span>★ <strong>KUSHI TOURS &amp; TRAVELS · SPECIAL 2027 3D EDITION</strong> &nbsp;|&nbsp; Hubli · Official Client Edition</span><span class="vip-credit">Crafted by Rashi Tech Solutions · kushitravels.com</span>';
+      vbKu.style.display = "flex";
+    }
+    var rbKu = document.getElementById("btnResetBrand");
+    if (rbKu) rbKu.textContent = "Reset to Kushi Tours & Travels Edition";
+    document.querySelectorAll(".swatch[data-theme]").forEach(function(s){
+      s.classList.toggle("active", s.getAttribute("data-theme") === "navy");
     });
   } else if (IS_AVETO_EDITION){
     document.body.classList.add("aveto-mode");
