@@ -306,13 +306,19 @@
   .legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
 
   /* ---------- Promo Footer with Auto QR Code ---------- */
-  .cal-promo{background:linear-gradient(90deg,var(--primary-dark) 0%,var(--primary) 100%);color:#fff;padding:14px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
-  .cal-promo-left{display:flex;align-items:center;gap:12px;min-width:0;flex:1}
+  .cal-promo{background:linear-gradient(90deg,var(--primary-dark) 0%,var(--primary) 100%);color:#fff;padding:14px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
+  .cal-promo-left{display:flex;align-items:center;gap:12px;min-width:0;flex:1 1 280px}
+  .cal-promo-left > div:last-child{min-width:0;flex:1}
   .qr-box{width:62px;height:62px;border-radius:10px;background:#fff;padding:4px;flex:none;display:grid;place-items:center;box-shadow:0 4px 12px rgba(0,0,0,.25)}
   .qr-box canvas{width:100%;height:100%;display:block;image-rendering:pixelated}
-  .cal-promo strong{color:var(--highlight);font-size:14px;display:block}
+  .cal-promo strong{color:var(--highlight);font-size:14px;display:block;line-height:1.3}
   .cal-promo p{margin:3px 0 0;font-size:12px;color:#cfe2f5;font-weight:600;line-height:1.4}
-  .cal-promo a.promo-btn{background:var(--highlight);color:#06182b;text-decoration:none;font-weight:900;font-size:12.5px;padding:9px 15px;border-radius:999px;white-space:nowrap}
+  .cal-promo a.promo-btn{background:var(--highlight);color:#06182b;text-decoration:none;font-weight:900;font-size:12.5px;padding:10px 16px;border-radius:999px;white-space:nowrap;flex:none;text-align:center}
+  @media(max-width:760px){
+    .cal-promo{flex-direction:column;align-items:stretch;padding:16px;gap:12px}
+    .cal-promo-left{flex:none;width:100%;align-items:flex-start}
+    .cal-promo a.promo-btn{width:100%;white-space:normal;padding:11px 16px}
+  }
 
   /* ---------- Action / Download Options Strip (BELOW CALENDAR) ---------- */
   .actions-card{margin-top:18px;background:#fff;border:1.5px solid var(--line);border-radius:22px;padding:18px 20px;box-shadow:0 10px 28px rgba(6,24,43,.06)}
@@ -1278,12 +1284,13 @@
     document.getElementById("fRh").textContent = kn ? "ಹಬ್ಬಗಳು" : "Festivals";
     document.getElementById("viewMonthBtn").textContent = kn ? "12 ತಿಂಗಳು" : "12 Months";
     var _deckBtn = document.getElementById("viewDeckBtn");
+    _deckBtn.style.display = "";
     if (IS_VIP_EDITION){
-      _deckBtn.style.display = "";
       _deckBtn.classList.add("vip-tab");
       _deckBtn.textContent = kn ? "★ 3D ಡೆಸ್ಕ್" : "★ 3D Desk Flip";
     } else {
-      _deckBtn.style.display = "none";
+      _deckBtn.classList.remove("vip-tab");
+      _deckBtn.textContent = kn ? "3D ಡೆಸ್ಕ್" : "3D Desk Flip";
     }
     document.getElementById("viewYearBtn").textContent = kn ? "1 ಪುಟ" : "Single Page";
     document.getElementById("deckHint").textContent = kn ? "ನಿಜವಾದ ಡೆಸ್ಕ್ ಕ್ಯಾಲೆಂಡರ್‌ನಂತೆ ಪುಟಗಳನ್ನು ತಿರುಗಿಸಲು ಎಡ/ಬಲಕ್ಕೆ ಸ್ವೈಪ್ ಮಾಡಿ ಅಥವಾ ಬಟನ್ ಒತ್ತಿ!" : "Swipe left / right on the calendar (or tap buttons below) to flip pages like a real desk stand!";
@@ -1709,7 +1716,6 @@
   }
 
   function setView(v){
-    if (v === "deck" && !IS_VIP_EDITION) v = "month";
     state.view = v;
     document.getElementById("monthView").style.display = v === "month" ? "grid" : "none";
     document.getElementById("deckView").style.display = v === "deck" ? "block" : "none";
