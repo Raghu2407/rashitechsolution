@@ -1,0 +1,8 @@
+{
+  "name": "rashitechsolution",
+  "compatibility_date": "2027-01-02",
+  "assets": {
+    "directory": ".",
+    "not_found_handling": "404-page"
+  }
+}
