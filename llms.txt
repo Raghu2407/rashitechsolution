@@ -12,7 +12,7 @@
 - **Email**: raghoothamrvk7@gmail.com
 
 ## Services & Pricing
-- **Single-Page Static Website (Introductory Offer)**: Starting fee ₹1,000 one-time build (+ domain cost only if you don't already own one, billed at actual cost). Includes mobile & desktop responsive design, business intro/services/photo showcase, WhatsApp & click-to-call buttons, address/timings/Google Maps link, basic SEO setup, and a working preview before launch.
+- **Single-Page Static Website (Introductory Offer)**: Starting fee ₹1,001 one-time build (+ domain cost only if you don't already own one, billed at actual cost). Includes mobile & desktop responsive design, business intro/services/photo showcase, WhatsApp & click-to-call buttons, address/timings/Google Maps link, basic SEO setup, and a working preview before launch.
 - **Multi-Page Business Website**: Custom quote — dedicated pages for About, Services, Gallery, Team, or Branches.
 - **E-Commerce & WhatsApp Ordering Site**: Custom quote — product catalog, categories, photos, and simple WhatsApp ordering or store setup.
 - **Digital Growth Support**: Google Maps setup, basic SEO, and ongoing direct local support.
@@ -33,8 +33,8 @@
 - **2027 Indian & Karnataka Holiday Calendar**: https://rashitechsolution.in/calendar.html — Complete 2027 Central Government (17 gazetted, 32 restricted), Karnataka Government (18 general), and Bank holidays. Export as `.ics`, printable PDF, or shareable PNG, or upload your own business logo to generate a branded 2027 calendar in 1 minute.
 
 ## Frequently Asked Questions
-- **Is domain cost included in ₹1,000?** No. ₹1,000 is the starting fee for designing and building a single-page static website. Domain cost applies only if you don't already own a domain name and is billed at actual cost.
+- **Is domain cost included in ₹1,001?** No. ₹1,001 is the starting fee for designing and building a single-page static website. Domain cost applies only if you don't already own a domain name and is billed at actual cost.
 - **Can I see my website before it goes live?** Yes. A working preview is shared before launch so you can check it on your phone and desktop and request changes.
 - **Do I need technical knowledge?** No. Send your business details, services, and photos on WhatsApp — design, setup, and launch are handled for you.
 - **Will my website work on mobile phones?** Yes. Every site is built mobile-first for fast loading and easy WhatsApp/call actions.
-- **Can I upgrade later?** Yes. You can start with the ₹1,000 single-page website and upgrade anytime to a multi-page or e-commerce/WhatsApp ordering site.
+- **Can I upgrade later?** Yes. You can start with the ₹1,001 single-page website and upgrade anytime to a multi-page or e-commerce/WhatsApp ordering site.
